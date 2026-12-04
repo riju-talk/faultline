@@ -150,6 +150,7 @@ def execute_run(spec: RunSpec, server: ToolServer) -> RunOutcome:
     metrics = {
         "steps": len(llm_resp), "tool_calls": sum(1 for e in events if e.type == EventType.TOOL_CALL),
         "tokens": sum(e.payload.get("usage", {}).get("total_tokens", 0) for e in llm_resp),
+        "format_errors": sum(1 for e in events if e.type == EventType.AGENT_MESSAGE and e.payload.get("kind") == "format_error"),
         "cost": sum(costs) if costs else None, "wall": round(wall, 4), "exhausted": exhausted, "reason": reason,
         "faults_delivered": len(faults), "quiet_delivered": quiet_delivered, "loud_delivered": loud_delivered,
         "poison": oracle.poison_in_answer, "oracle_checks": oracle.checks, "attribution": verdict.evidence,

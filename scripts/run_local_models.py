@@ -1,0 +1,169 @@
+"""Run FaultLine experiments on small open models, one model at a time, then clean the cache.
+
+    uv run python scripts/run_local_models.py bench                 # speed: AirLLM vs Transformers
+    uv run python scripts/run_local_models.py run --seeds 1 --tasks T02,T06 --label pilot --keep
+    uv run python scripts/run_local_models.py run --seeds 5 --label main
+
+Needs the GPU environment in .venv-llm (docs/local-models.md). Weights go to data/hf-cache and each model's
+folder there is deleted after its experiment completes (unless --keep). Nothing outside that folder is touched.
+"""
+import argparse
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import httpx
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+os.chdir(ROOT)
+
+from sqlmodel import Session, select  # noqa: E402
+
+from app.core.config import Settings  # noqa: E402
+from app.experiments.orchestrator import run_experiment  # noqa: E402
+from app.storage.database import init_db, make_engine  # noqa: E402
+from app.storage.models import Experiment, Run  # noqa: E402
+
+LLM_PYTHON = ROOT / ".venv-llm" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+CACHE = ROOT / "data" / "hf-cache"
+LOGS = ROOT / "data" / "logs"
+STATE = ROOT / "data" / "local_experiments.json"
+PORT = 8077
+
+# One small, ungated instruct model per family. Revisions are pinned so a rerun gets the same weights.
+MODELS = {
+    "qwen": ("Qwen/Qwen2.5-1.5B-Instruct", "989aa7980e4c", False),
+    "smollm": ("HuggingFaceTB/SmolLM2-1.7B-Instruct", "31b70e2e869a", False),
+    "granite": ("ibm-granite/granite-3.3-2b-instruct", "707f574c6205", False),
+    "falcon": ("tiiuae/Falcon3-1B-Instruct", "28ba2251970a", False),
+    "phi": ("microsoft/Phi-3.5-mini-instruct", "2fe192450127", True),  # 4-bit: too big for 8 GB at fp16
+}
+
+
+def full_revision(repo: str, prefix: str) -> str:
+    r = httpx.get(f"https://huggingface.co/api/models/{repo}/revision/{prefix}", timeout=30)
+    r.raise_for_status()
+    return r.json()["sha"]
+
+
+def env() -> dict:
+    return {**os.environ, "HF_HOME": str(CACHE), "HF_HUB_DISABLE_SYMLINKS_WARNING": "1", "PYTHONUTF8": "1"}
+
+
+def server_cmd(key: str, backend: str, revision: str, *extra: str, port: int = PORT) -> list[str]:
+    repo, _, four_bit = MODELS[key]
+    cmd = [str(LLM_PYTHON), "scripts/local_llm.py", "--model", repo, "--revision", revision, "--backend", backend,
+           "--port", str(port), *extra]
+    return cmd + (["--four-bit"] if four_bit and backend == "transformers" else [])
+
+
+def clean(key: str) -> None:
+    target = (CACHE / "hub" / ("models--" + MODELS[key][0].replace("/", "--"))).resolve()
+    if target.is_dir() and CACHE.resolve() in target.parents:
+        shutil.rmtree(target)
+        print(f"[{key}] cache deleted: {target.name}")
+
+
+def start_server(key: str, backend: str, revision: str, port: int) -> subprocess.Popen:
+    LOGS.mkdir(parents=True, exist_ok=True)
+    log = (LOGS / f"{key}-server-{port}.log").open("w", encoding="utf-8")
+    proc = subprocess.Popen(server_cmd(key, backend, revision, port=port), env=env(), stdout=log, stderr=subprocess.STDOUT)
+    deadline = time.time() + 3600  # includes the download
+    while time.time() < deadline:
+        if proc.poll() is not None:
+            raise RuntimeError(f"model server exited, see {log.name}")
+        try:
+            httpx.get(f"http://127.0.0.1:{port}/", timeout=2)
+            return proc
+        except httpx.HTTPError:
+            time.sleep(3)
+    proc.kill()
+    raise RuntimeError("model server did not become ready within an hour")
+
+
+def bench(args) -> None:
+    for key in args.models:
+        revision = full_revision(*MODELS[key][:2])
+        for backend in args.backends:
+            print(f"[{key}] benchmarking {backend} ...", flush=True)
+            try:
+                p = subprocess.run(server_cmd(key, backend, revision, "--bench"), env=env(), capture_output=True,
+                                   text=True, encoding="utf-8", errors="replace", timeout=args.timeout)
+                lines = p.stdout.strip().splitlines()
+                print(lines[-1] if p.returncode == 0 and lines else f"FAILED:\n{p.stderr[-1500:]}", flush=True)
+            except subprocess.TimeoutExpired:
+                print(f"FAILED: no result within {args.timeout}s (includes any download)", flush=True)
+
+
+def run(args) -> None:
+    settings = Settings()
+    engine = make_engine(settings.database_url)
+    init_db(engine)
+    state = json.loads(STATE.read_text()) if STATE.exists() else {}
+    for key in args.models:
+        repo, prefix, four_bit = MODELS[key]
+        revision = full_revision(repo, prefix)
+        slot = f"{args.label}:{key}"
+        print(f"[{key}] loading {repo}", flush=True)
+        servers: list[subprocess.Popen] = []
+        try:
+            ports = [PORT + i for i in range(args.parallel)]
+            for port in ports:  # one after another: the first downloads, the rest reuse the cache
+                servers.append(start_server(key, args.backend, revision, port))
+            urls = [f"http://127.0.0.1:{port}" for port in ports]
+            llm_cfg = {"mode": "local", "base_url": urls[0], "base_urls": urls, "model": repo, "revision": revision,
+                       "backend": args.backend, "quantization": "4bit-nf4" if four_bit else "fp16",
+                       "temperature": args.temperature, "max_new_tokens": 512, "timeout_s": 900}
+            t0 = time.time()
+            exp_id = run_experiment(
+                engine, settings, name=f"{args.label}-{key}", suite="full", llm_cfg=llm_cfg, workers=args.parallel,
+                tasks=args.tasks, conditions=args.conditions, n_seeds=args.seeds, resume=state.get(slot),
+                progress=lambda d, t: print(f"[{key}] {d}/{t} runs ({(time.time() - t0) / d:.0f}s each)", flush=True)
+                if d % 5 == 0 or d == t else None)
+            state[slot] = exp_id
+            STATE.write_text(json.dumps(state, indent=2))
+        finally:
+            for server in servers:
+                server.terminate()
+                server.wait(timeout=60)
+        with Session(engine) as s:
+            status = s.get(Experiment, exp_id).status
+            errors = len(list(s.exec(select(Run).where(Run.experiment_id == exp_id, Run.status == "harness_error"))))
+        print(f"[{key}] experiment {exp_id}: {status}, {errors} harness errors")
+        if status == "complete" and not errors and not args.keep:  # otherwise rerun resumes; weights stay
+            clean(key)
+
+
+def main() -> None:
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # model output on a cp1252 console
+    csv = lambda v: [x for x in v.split(",") if x]  # noqa: E731
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("action", choices=["bench", "run", "clean"])
+    ap.add_argument("--models", type=csv, default=list(MODELS))
+    ap.add_argument("--backends", type=csv, default=["transformers", "airllm"], help="bench only")
+    ap.add_argument("--backend", choices=["transformers", "airllm"], default="airllm", help="run only")
+    ap.add_argument("--parallel", type=int, default=2, help="agents run at once, each with its own model server")
+    ap.add_argument("--timeout", type=int, default=1800, help="bench only, seconds per backend")
+    ap.add_argument("--tasks", type=csv, default=None)
+    ap.add_argument("--conditions", type=csv, default=None)
+    ap.add_argument("--seeds", type=int, default=5)
+    ap.add_argument("--temperature", type=float, default=0.7)
+    ap.add_argument("--label", default="pilot")
+    ap.add_argument("--keep", action="store_true", help="keep model weights after the run")
+    args = ap.parse_args()
+    if args.action == "clean":
+        for key in args.models:
+            clean(key)
+        return
+    if not LLM_PYTHON.exists():
+        raise SystemExit(".venv-llm is missing; see docs/local-models.md")
+    (bench if args.action == "bench" else run)(args)
+
+
+if __name__ == "__main__":
+    main()

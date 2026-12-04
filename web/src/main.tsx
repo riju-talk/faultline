@@ -6,6 +6,7 @@ import "@fontsource/jetbrains-mono/400.css";
 import "@fontsource/jetbrains-mono/600.css";
 import { StrictMode, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
+import { ComparePage } from "./pages/Compare";
 import { ExperimentPage } from "./pages/Experiment";
 import { Home } from "./pages/Home";
 import { RunPage } from "./pages/Run";
@@ -28,18 +29,22 @@ function App() {
   return (
     <>
       <header className="nav">
-        <a className="logo" href="#/">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2 6 13h5l-2 9 9-12h-5z" /></svg>
-          <span>Fault<b>Line</b></span>
-        </a>
-        <nav>
-          <a href="#/" aria-current={!page ? "page" : undefined}>Overview</a>
-          <a href={REPO}>GitHub</a>
-        </nav>
+        <div className="wrap">
+          <a className="logo" href="#/">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l6-5 5 4 7-5M3 18l6-5 5 4 7-5" /></svg>
+            FaultLine
+          </a>
+          <nav>
+            <a href="#/" aria-current={!page ? "page" : undefined}>Overview</a>
+            <a href="#/compare" aria-current={page === "compare" ? "page" : undefined}>Comparison</a>
+            <a href={REPO}>GitHub ↗</a>
+          </nav>
+        </div>
       </header>
       <main>
         {page === "experiment" && id ? <ExperimentPage id={id} />
           : page === "run" && id ? <RunPage id={id} />
+          : page === "compare" ? <ComparePage />
           : <Home />}
       </main>
     </>

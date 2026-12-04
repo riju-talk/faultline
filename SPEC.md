@@ -42,6 +42,7 @@ Agents are subprocesses speaking JSONL; tools are served over local HTTP by Faul
 | [docs/roadmap.md](docs/roadmap.md) | Phases 0–8 |
 | [docs/demo.md](docs/demo.md) | Live demo and screenshots |
 | [docs/reproduction.md](docs/reproduction.md) | Reproduction steps (fill as built) |
+| [docs/local-models.md](docs/local-models.md) | Running small open models on a local GPU |
 
 ## Engineering principles
 

@@ -1,5 +1,6 @@
 """Experiment orchestration: grid, worker pool (8), persistence, resume, counterfactual pairing."""
 import os
+import queue
 import shlex
 import subprocess
 import sys
@@ -84,7 +85,7 @@ def run_experiment(engine: Engine, settings: Settings, *, name: str, suite: str,
             cfg = {"suite": suite, "synthetic": synthetic, "mode": "replay", "llm": {k: v for k, v in llm_cfg.items() if k != "api_key"},
                    "agents": {a: registry[a] for a in a_ids}, "tasks": {t: reg.tasks[t].version for t in t_ids},
                    "conditions": c_ids, "seeds": seeds, "corpus_manifest": manifest_hash(corpus_root),
-                   "software": __version__, "commit": _git_commit(), "temperature": 0.0,
+                   "software": __version__, "commit": _git_commit(), "temperature": llm_cfg.get("temperature", 0.0),
                    "budgets": {t: reg.tasks[t].constraints.model_dump() for t in t_ids}, "workers": workers}
             exp = Experiment(id=exp_id, name=name, suite=suite, configuration=cfg, status="running")
             s.add(exp)
@@ -114,6 +115,12 @@ def run_experiment(engine: Engine, settings: Settings, *, name: str, suite: str,
 
     server = ToolServer().start()
     done = [0]
+    # Several local model servers: each in-flight run gets one to itself.
+    endpoints: queue.Queue = queue.Queue()
+    for url in llm_cfg.get("base_urls", []):
+        endpoints.put(url)
+    if llm_cfg.get("base_urls"):
+        workers = len(llm_cfg["base_urls"])
 
     def work(run_id: str):
         with Session(engine) as s:
@@ -124,8 +131,11 @@ def run_experiment(engine: Engine, settings: Settings, *, name: str, suite: str,
             agent = cfg["agents"][r.agent_id]
             spec = RunSpec(run_id, reg.tasks[r.task_id], r.agent_id,
                            {k: agent[k] for k in ("retry", "verify")}, Condition(r.condition), r.seed,
-                           llm_cfg, corpus_root,
+                           dict(llm_cfg), corpus_root,
                            agent_cmd=parse_agent_cmd(agent["cmd"]) if agent.get("cmd") else None)
+        endpoint = endpoints.get() if llm_cfg.get("base_urls") else None
+        if endpoint:
+            spec.llm_cfg["base_url"] = endpoint
         try:
             out = execute_run(spec, server)
         except Exception as exc:  # harness failure, never blamed on the agent
@@ -136,6 +146,9 @@ def run_experiment(engine: Engine, settings: Settings, *, name: str, suite: str,
                 s.add(r)
                 s.commit()
             return
+        finally:
+            if endpoint:
+                endpoints.put(endpoint)
         with _write_lock, Session(engine) as s:
             r = s.get(Run, run_id)
             r.status, r.completed_at = out.status, datetime.now(timezone.utc)

@@ -1,13 +1,10 @@
 import { useState } from "react";
 import { Cell, CONDITIONS, Experiment, pct, useData } from "../api";
-import { Chip, labelTone, Loading, Stat, Synthetic, Verdict } from "../ui";
-
-const heat = (p: number) => `hsl(${Math.round(p * 140 + 2)} 75% 55% / ${0.16 + 0.12 * Math.abs(p - 0.5)})`;
-const edge = (p: number) => `hsl(${Math.round(p * 140 + 2)} 80% 60%)`;
+import { Chip, heat, labelTone, Loading, Meta, Synthetic, Verdict } from "../ui";
 
 function Heatmap({ summary, conds }: { summary: Record<string, Record<string, Cell>>; conds: string[] }) {
   return (
-    <div className="panel scroll">
+    <div className="scroll">
       <table className="heat">
         <thead>
           <tr><th>Agent</th>{conds.map((c) => <th key={c}><b>{c}</b><span>{CONDITIONS[c]}</span></th>)}</tr>
@@ -21,7 +18,7 @@ function Heatmap({ summary, conds }: { summary: Record<string, Record<string, Ce
                 if (!x || x.pass1 == null) return <td key={c} className="empty">–</td>;
                 return (
                   <td key={c}>
-                    <div className="cell" style={{ background: heat(x.pass1), borderColor: edge(x.pass1) }}
+                    <div className="cell" style={heat(x.pass1)}
                       title={`Wilson 95% interval ${pct(x.wilson[0])} to ${pct(x.wilson[1])}`}>
                       <b>{pct(x.pass1)}</b><span>{x.c}/{x.n}</span>
                     </div>
@@ -57,25 +54,23 @@ export function ExperimentPage({ id }: { id: string }) {
   return (
     <>
       {report.experiment.synthetic && <Synthetic />}
-      <div className="title">
-        <div><p className="eyebrow">Experiment</p><h1>{report.experiment.name}</h1></div>
+      <section className="strip">
+        <Meta items={[["Experiment", report.experiment.name], ["Valid / planned", `${report.counts.valid_complete}/${report.counts.planned}`],
+          ["Pass rate", <span className="amber">{pct(report.overall_pass_rate)}</span>],
+          ["Harness errors", report.counts.harness_error], ["Unfinished", report.counts.pending],
+          ...(report.format_error_rate != null && !report.experiment.synthetic
+            ? [["Malformed replies", pct(report.format_error_rate)] as [string, string]] : [])]} />
         <div className="row">
           <Chip tone={report.experiment.status === "complete" ? "pass" : "amber"}>{report.experiment.status}</Chip>
           <button className="btn" onClick={download}>Download report</button>
         </div>
-      </div>
-      <div className="stats">
-        <Stat value={`${report.counts.valid_complete}/${report.counts.planned}`} label="valid / planned runs" />
-        <Stat value={pct(report.overall_pass_rate)} label="overall pass rate" tone="amber" />
-        <Stat value={report.counts.harness_error} label="harness errors (excluded)" />
-        <Stat value={report.counts.pending} label="unfinished" />
-      </div>
+      </section>
 
-      <h2>Pass rate: agent × condition</h2>
+      <div className="head section"><h2>Pass rate: agent × condition</h2></div>
       <Heatmap summary={report.summary} conds={conds} />
 
-      <h2>Reliability and cost of recovery</h2>
-      <div className="panel scroll">
+      <div className="head section"><h2>Reliability and cost of recovery</h2></div>
+      <div className="scroll">
         <table>
           <thead>
             <tr>{["Agent", "Cond", "pass^1", "pass^3", "pass^5", "vs clean", "Silent fail", "Recovery", "Tool calls", "Tokens", "Median s", "Cost/success"]
@@ -101,7 +96,7 @@ export function ExperimentPage({ id }: { id: string }) {
         </table>
       </div>
 
-      <h2>Runs</h2>
+      <div className="head section"><h2>Runs</h2></div>
       <div className="filters">
         <label>Agent<select value={agent} onChange={(e) => setAgent(e.target.value)}>
           <option value="all">All</option>{agents.map((a) => <option key={a}>{a}</option>)}</select></label>
@@ -110,7 +105,7 @@ export function ExperimentPage({ id }: { id: string }) {
         <label className="check"><input type="checkbox" checked={failedOnly} onChange={(e) => setFailedOnly(e.target.checked)} />Failures only</label>
         <span className="dim">{shown.length} of {runs.length}</span>
       </div>
-      <div className="panel scroll tall">
+      <div className="scroll tall">
         <table>
           <thead><tr><th>Task</th><th>Agent</th><th>Cond</th><th className="num">Seed</th><th>Result</th><th>Label</th><th>Counterfactual</th><th /></tr></thead>
           <tbody>
@@ -120,15 +115,15 @@ export function ExperimentPage({ id }: { id: string }) {
                 <td className="num">{r.seed}</td><td><Verdict run={r} /></td>
                 <td><Chip tone={labelTone(r.label)}>{r.label ?? "–"}</Chip></td>
                 <td>{r.confirmed ? <Chip tone="amber">intervention-confirmed</Chip> : <span className="dim">–</span>}</td>
-                <td><a href={`#/run/${r.id}`}>Trace →</a></td>
+                <td>{r.trace === false ? <span className="dim">not published</span> : <a href={`#/run/${r.id}`}>Trace →</a>}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
 
-      <h2>Limitations</h2>
-      <ul className="panel limits">{report.limitations.map((l) => <li key={l}>{l}</li>)}</ul>
+      <div className="head section"><h2>Limitations</h2></div>
+      <ul className="limits">{report.limitations.map((l) => <li key={l}>{l}</li>)}</ul>
     </>
   );
 }

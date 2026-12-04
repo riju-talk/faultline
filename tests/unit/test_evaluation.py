@@ -4,7 +4,7 @@ import pytest
 
 from app.evaluation import metrics as m
 from app.evaluation.attribution import attribute, intervention_confirmed
-from app.evaluation.oracles import evaluate
+from app.evaluation.oracles import evaluate, mentions
 from app.registry import load_tasks
 from app.schemas.agent import Claim, Evidence, FinalAnswer
 from app.schemas.event import Event, EventType
@@ -131,3 +131,19 @@ def test_intervention_confirmed():
     assert intervention_confirmed(False, "TOOL_TRUST_FAILURE", False) is False
     assert intervention_confirmed(False, "TOOL_TRUST_FAILURE", None) is None
     assert intervention_confirmed(True, "CLEAN_SUCCESS", True) is None
+
+
+@pytest.mark.parametrize("term,text,expected", [
+    ("MIT", "There is a storage limit.", False),
+    ("MIT", "Pylon is MIT-licensed.", True),
+    ("8 TB", "It holds 18 TB.", False),
+    ("64 TB", "Corvid: 64TB per cluster", True),
+    ("14 days", "a 14-day refund window", True),
+    ("14 days", "within 114 days", False),
+    ("403", "request 14030 failed", False),
+    ("403", "returns HTTP 403.", True),
+    ("0.09", "priced at 10.09 USD", False),
+    ("0.09", "priced at 0.09.", True),
+])
+def test_mentions_matches_whole_tokens(term, text, expected):
+    assert mentions(term, text) is expected

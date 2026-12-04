@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 
 export type RunRow = {
   id: string; task: string; agent: string; condition: string; seed: number;
-  status: string; success: boolean | null; label: string | null; confirmed: boolean | null;
+  status: string; success: boolean | null; label: string | null; confirmed: boolean | null; trace?: boolean;
 };
 export type Ev = { seq: number; type: string; payload: Record<string, any> };
 export type RunDetail = RunRow & {
@@ -24,6 +24,7 @@ export type Experiment = {
     counts: { planned: number; valid_complete: number; harness_error: number; pending: number };
     overall_pass_rate: number | null;
     summary: Record<string, Record<string, Cell>>;
+    format_error_rate?: number | null;
     limitations: string[];
   };
   markdown: string;

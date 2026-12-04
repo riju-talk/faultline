@@ -91,6 +91,13 @@ Have: Tavily key, Anthropic key, Bifrost installed. **Missing: Gemini AI Studio 
 
 See [open-questions.md](open-questions.md) §A.
 
+### ADR-025 — Local small models, sampled repeats, whole-token scoring
+**Context:** no hosted API key was available. **Decision:** run one small open model per family on the local GPU
+(AirLLM or Transformers, two agents at a time, one server each); repeats sample at temperature > 0 with a recorded
+seed per call; oracles match whole tokens instead of substrings, changed before any real data was collected.
+**Alternatives:** hosted APIs (Groq, Bifrost) remain supported. **Deviation:** agents are no longer limited to
+hosted non-Claude models, and temperature is not 0 for these runs.
+
 ## Template
 
 ```

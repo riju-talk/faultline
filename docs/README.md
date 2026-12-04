@@ -21,6 +21,7 @@ Living documentation. Add new docs here as the project grows.
 | [roadmap.md](roadmap.md) | Phases |
 | [demo.md](demo.md) | Live demo, screenshots, real command output |
 | [reproduction.md](reproduction.md) | Reproduction instructions |
+| [local-models.md](local-models.md) | Small open models on a local GPU |
 | [decisions.md](decisions.md) | Decision log / spec deviations |
 | [open-questions.md](open-questions.md) | Open questions and risks |
 

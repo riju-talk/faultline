@@ -12,6 +12,7 @@ import httpx
 
 from app.integrations.bifrost import BifrostClient, BifrostError, LLMResult
 from app.integrations.groq import GroqClient
+from app.integrations.local import LocalClient
 from app.integrations.simulated import SimulatedLLM
 from app.schemas.agent import AgentInput
 
@@ -72,24 +73,26 @@ def parse_action(text: str) -> dict | None:
     return None
 
 
-def make_llm(cfg: dict):
+def make_llm(cfg: dict, seed: int = 0):
     llm = cfg.get("llm", {})
     if llm.get("mode") == "simulated":
         return SimulatedLLM()
     if llm.get("mode") == "groq":
         return GroqClient(llm.get("api_key", ""), llm["model"])
+    if llm.get("mode") == "local":
+        return LocalClient(llm["base_url"], llm["model"], llm.get("temperature", 0.0), seed)
     return BifrostClient(llm["base_url"], llm.get("api_key", ""), llm["model"])
 
 
 def main() -> int:
     sys.stdin.reconfigure(encoding="utf-8")
     sys.stdout.reconfigure(encoding="utf-8")
-    inp =AgentInput.model_validate_json(sys.stdin.read())
+    inp = AgentInput.model_validate_json(sys.stdin.read())
     cfg, task = inp.config, inp.task
     run_id = task.run_context.run_id
     retry, verify = bool(cfg.get("retry")), bool(cfg.get("verify"))
     tools = ToolClient(inp.tools_url, run_id, retry, float(cfg.get("backoff_base", 0.05)))
-    llm = make_llm(cfg)
+    llm = make_llm(cfg, task.run_context.seed)
     outage = int(cfg.get("llm_outage_calls", 0))  # F5: harness-driven simulated gateway outage
     fallback_model = cfg.get("llm", {}).get("fallback_model")
     system = SYSTEM + (VERIFY_GUARD if verify else "")
@@ -171,6 +174,7 @@ def main() -> int:
         messages.append({"role": "assistant", "content": res.content})
         act = parse_action(res.content)
         if not act or "action" not in act:
+            emit("agent_message", {"kind": "format_error"})
             messages.append({"role": "user", "content": "TOOL_ERROR format: reply with one valid JSON action."})
             continue
         a = act["action"]

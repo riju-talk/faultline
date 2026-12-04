@@ -2,10 +2,7 @@ import type { ReactNode } from "react";
 import type { RunRow } from "./api";
 
 export const Synthetic = () => (
-  <div className="synthetic" role="note">
-    <span className="dot" /> <b>Synthetic data.</b> A scripted stand-in drove these runs, not a language model.
-    They show how the harness works, not how any real agent performs.
-  </div>
+  <div className="banner" role="note">Synthetic data: scripted stand-in, not a language model. It shows how the harness works, not how any agent performs.</div>
 );
 
 export const Chip = ({ tone = "mute", children }: { tone?: "pass" | "fail" | "amber" | "cyan" | "mute"; children: ReactNode }) => (
@@ -21,11 +18,18 @@ export const labelTone = (label: string | null) =>
     : /LUCKY|HARNESS/.test(label) ? "amber" : "fail";
 
 export const Loading = ({ error }: { error?: string }) => (
-  <div className="panel center" role="status">
+  <div className="empty-state" role="status">
     {error ? <>Could not load data: {error}. Locally, run <code>uv run faultline serve</code>.</> : "Loading…"}
   </div>
 );
 
-export const Stat = ({ value, label, tone }: { value: ReactNode; label: string; tone?: string }) => (
-  <div className={`stat ${tone ?? ""}`}><b>{value}</b><span>{label}</span></div>
+/** A hairline-separated strip of label/value pairs. */
+export const Meta = ({ items, big }: { items: [string, ReactNode][]; big?: boolean }) => (
+  <dl className={big ? "meta big" : "meta"}>
+    {items.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v ?? "–"}</dd></div>)}
+  </dl>
 );
+
+export const heat = (p: number) => ({
+  background: `hsl(${Math.round(p * 150)} 55% 45% / .18)`, borderColor: `hsl(${Math.round(p * 150)} 60% 55% / .35)`,
+});

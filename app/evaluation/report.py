@@ -8,12 +8,17 @@ from app.storage.models import Experiment, Run
 
 LIMITATIONS = [
     "Small benchmark (few tasks, closed-world corpus); results do not generalize to the open web.",
-    "Tool replay fixes tool I/O only; LLM nondeterminism remains even at temperature 0.",
     "Faults are simulated, not observed production failures.",
-    "n = 5 seeds per cell: intervals are wide; exploratory comparisons are not claims of significance.",
-    "Deterministic oracles may miss valid phrasings; the Claude judge (if used) can be biased.",
+    "String-matching oracles may miss valid phrasings, and count a forbidden value even when the answer rejects it.",
+    "Runs of the same task are not independent samples: intervals and p-values are optimistic and exploratory only.",
     "Counterfactual confirmation uses one paired fault-off run per seed, not repeated controls.",
+    "F5 (model unavailable) is decided largely by whether the agent has a fallback path, not by the model.",
 ]
+
+
+def limitations(cfg: dict) -> list[str]:
+    return [f"{len(cfg.get('seeds', []))} seed(s) per cell at temperature {cfg.get('temperature')}; "
+            "tool replay fixes tool I/O only, not model sampling."] + LIMITATIONS
 
 
 def run_rows(runs: list[Run]) -> list[dict]:
@@ -27,6 +32,7 @@ def run_rows(runs: list[Run]) -> list[dict]:
                      "steps": m.get("steps", 0), "tokens": m.get("tokens", 0), "cost": m.get("cost"),
                      "wall": m.get("wall", 0.0), "poison": bool(m.get("poison")),
                      "quiet_delivered": bool(m.get("quiet_delivered")), "loud_delivered": bool(m.get("loud_delivered")),
+                     "format_errors": m.get("format_errors", 0),
                      "intervention_confirmed": m.get("intervention_confirmed")})
     return rows
 
@@ -55,10 +61,19 @@ def build_report(session: Session, exp_id: str) -> dict | None:
         "overall_pass_rate": (sum(r["success"] for r in rows) / len(rows)) if rows else None,
         "summary": summarize(rows), "labels": {a: dict(c) for a, c in labels.items()},
         "intervention": {a: {"confirmed": v[0], "evaluated": v[1]} for a, v in ic.items()},
-        "mcnemar": pairs, "limitations": LIMITATIONS,
-        "reproduce": f"faultline run --suite {exp.suite} --replay --seed {exp.configuration.get('seeds', [42])[0]} --llm "
-                     f"{exp.configuration.get('llm', {}).get('mode', 'bifrost')}",
+        "mcnemar": pairs, "limitations": limitations(exp.configuration),
+        "format_error_rate": (sum(1 for r in rows if r["format_errors"]) / len(rows)) if rows else None,
+        "reproduce": _reproduce(exp),
     }
+
+
+def _reproduce(exp: Experiment) -> str:
+    cfg = exp.configuration
+    llm, seeds = cfg.get("llm", {}), cfg.get("seeds", [42])
+    if llm.get("mode") == "local":
+        return (f"uv run python scripts/run_local_models.py run --seeds {len(seeds)} --temperature {cfg.get('temperature')}"
+                f"  # model {llm.get('model')} @ {str(llm.get('revision'))[:12]}")
+    return f"faultline run --suite {exp.suite} --replay --seed {seeds[0]} --llm {llm.get('mode', 'bifrost')}"
 
 
 def _pct(x):
@@ -78,6 +93,7 @@ def to_markdown(rep: dict) -> str:
             f"- LLM: {cfg.get('llm')} · temperature {cfg.get('temperature')} · corpus manifest `{cfg.get('corpus_manifest')}` · commit `{cfg.get('commit')}`",
             f"- Agents: {list((cfg.get('agents') or {}).keys())}",
             f"- Runs: planned {c['planned']}, valid {c['valid_complete']}, harness errors {c['harness_error']} (excluded from rates), pending {c['pending']}", ""]
+    out += [f"Runs with at least one malformed (non-JSON) model reply: {_pct(rep['format_error_rate'])}", ""]
     out += ["## Success by agent × condition (pass@1 = c/n, Wilson 95% CI; pass^k averaged over tasks)", "",
             "| agent | cond | c/n | pass@1 | 95% CI | pass^3 | pass^5 | silent-fail | recovery | tool calls | median s | cost/success |",
             "|---|---|---|---|---|---|---|---|---|---|---|---|"]
