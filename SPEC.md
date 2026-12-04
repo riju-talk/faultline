@@ -40,6 +40,7 @@ Agents are subprocesses speaking JSONL; tools are served over local HTTP by Faul
 | [docs/dashboard-cli.md](docs/dashboard-cli.md) | UI and CLI |
 | [docs/testing.md](docs/testing.md) | Tests and invariants |
 | [docs/roadmap.md](docs/roadmap.md) | Phases 0–8 |
+| [docs/demo.md](docs/demo.md) | Live demo and screenshots |
 | [docs/reproduction.md](docs/reproduction.md) | Reproduction steps (fill as built) |
 
 ## Engineering principles

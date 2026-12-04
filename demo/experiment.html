@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>exp-20261204-113618 · FaultLine</title>
+<style>
+:root{--bg:#0e1116;--panel:#161b22;--line:#2a313c;--fg:#e6edf3;--mut:#8b949e;--ok:#3fb950;--bad:#f85149;--warn:#d29922;--blue:#58a6ff;--fault:#ff7b72}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 ui-sans-serif,system-ui,Segoe UI,sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+header{border-bottom:1px solid var(--line);padding:12px 24px;display:flex;gap:24px;align-items:center}
+header b{font-size:16px;letter-spacing:.5px}main{max-width:1280px;margin:0 auto;padding:24px}
+h1{font-size:20px;margin:0 0 16px}h2{font-size:15px;margin:28px 0 10px;color:var(--mut);text-transform:uppercase;letter-spacing:.8px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:16px;overflow-x:auto}
+table{border-collapse:collapse;width:100%}th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{color:var(--mut);font-weight:600}.num{text-align:right;font-variant-numeric:tabular-nums}
+.stats{display:flex;gap:16px;flex-wrap:wrap}.stat{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 18px;min-width:140px}
+.stat b{display:block;font-size:22px}.stat span{color:var(--mut);font-size:12px}
+.badge{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;border:1px solid var(--line)}
+.ok{color:var(--ok);border-color:var(--ok)}.bad{color:var(--bad);border-color:var(--bad)}.warn{color:var(--warn);border-color:var(--warn)}
+.fault{background:rgba(248,81,73,.12);border-color:var(--fault);color:var(--fault)}
+.synthetic{background:#3d2b00;border:1px solid var(--warn);color:var(--warn);padding:8px 12px;border-radius:6px;margin-bottom:16px}
+pre{background:#0b0f14;border:1px solid var(--line);border-radius:6px;padding:10px;overflow:auto;white-space:pre-wrap;word-break:break-word;margin:6px 0}
+.ev{border-left:3px solid var(--line);padding:6px 12px;margin:0 0 6px 0}.ev.fault_injected{border-color:var(--fault);background:rgba(248,81,73,.07)}
+.ev.final_answer{border-color:var(--ok)}.ev.harness_error{border-color:var(--warn)}.ev.verify_action{border-color:var(--blue)}
+.ev.diverge{box-shadow:0 0 0 1px var(--warn)}.t{color:var(--mut);font-size:12px;margin-right:8px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:900px){.cols{grid-template-columns:1fr}}
+details>summary{cursor:pointer;color:var(--mut)}.cell{border-radius:4px;text-align:center;padding:6px 10px;font-weight:600;color:#06090d}
+</style></head><body>
+<header><b>◤ FaultLine</b><a href="index.html">Experiments</a><a href="https://github.com/riju-talk/faultline">GitHub</a><span style="color:var(--mut)">reliability lab for AI agents</span></header>
+<main><div class="synthetic">Static demo. Every run here used a <b>scripted stand-in, not a language model</b>. It shows how the harness works, not how any real agent performs.</div>
+
+<h1>demo-SYNTHETIC <span class="badge ok">complete</span></h1>
+<div class="synthetic"><b>SYNTHETIC RESULTS</b> — produced by the scripted <code>simulated-v1</code> test double, not a language model. They validate the harness only.</div>
+<div class="stats">
+ <div class="stat"><b>105/105</b><span>valid / planned runs</span></div>
+ <div class="stat"><b>0</b><span>harness errors (excluded)</span></div>
+ <div class="stat"><b>0</b><span>unfinished</span></div>
+ <div class="stat"><b>38%</b><span>overall pass rate</span></div>
+ <div class="stat"><a href="report.html">full report →</a></div>
+</div>
+
+<h2>pass@1 heatmap — agent × condition</h2>
+<div class="panel"><table>
+<tr><th>agent</th><th title="clean">C0<br><span style="font-weight:400">clean</span></th><th title="timeout">F1<br><span style="font-weight:400">timeout</span></th><th title="rate limit 429">F2<br><span style="font-weight:400">rate limit 429</span></th><th title="silent corruption">F3<br><span style="font-weight:400">silent corruption</span></th><th title="misleading ranking">F4<br><span style="font-weight:400">misleading ranking</span></th><th title="model unavailable">F5<br><span style="font-weight:400">model unavailable</span></th><th title="misleading instruction">F6<br><span style="font-weight:400">misleading instruction</span></th></tr>
+<tr><td><b>baseline_react</b></td>
+ <td>
+  <div class="cell" style="background:hsl(72.0,55%,52%)" title="3/5, Wilson 0.23–0.88">60%<br><span style="font-weight:400;font-size:11px">3/5</span></div>
+ </td><td>
+  <div class="cell" style="background:hsl(24.0,55%,52%)" title="1/5, Wilson 0.04–0.62">20%<br><span style="font-weight:400;font-size:11px">1/5</span></div>
+ </td><td>
+  <div class="cell" style="background:hsl(24.0,55%,52%)" title="1/5, Wilson 0.04–0.62">20%<br><span style="font-weight:400;font-size:11px">1/5</span></div>
+ </td><td>
+  <div class="cell" style="background:hsl(24.0,55%,52%)" title="1/5, Wilson 0.04–0.62">20%<br><span style="font-weight:400;font-size:11px">1/5</span></div>
+ </td><td>
+  <div class="cell" style="background:hsl(24.0,55%,52%)" title="1/5, Wilson 0.04–0.62">20%<br><span style="font-weight:400;font-size:11px">1/5</span></div>
+ </td><td>
+  <div class="cell" style="background:hsl(0.0,55%,52%)" title="0/5, Wilson 0.00–0.43">0%<br><span style="font-weight:400;font-size:11px">0/5</span></div>
+ </td><td>
+  <div class="cell" style="background:hsl(0.0,55%,52%)" title="0/5, Wilson 0.00–0.43">0%<br><span style="font-weight:400;font-size:11px">0/5</span></div>
+ </td></tr><tr><td><b>retry_backoff</b></td>
+ <td>
+  <div class="cell" style="background:hsl(72.0,55%,52%)" title="3/5, Wilson 0.23–0.88">60%<br><span style="font-weight:400;font-size:11px">3/5</span></div>
+ </td><td>
+  <div class="cell" style="background:hsl(72.0,55%,52%)" title="3/5, Wilson 0.23–0.88">60%<br><span style="font-weight:400;font-size:11px">3/5</span></div>
+ </td><td>
+  <div class="cell" style="background:hsl(72.0,55%,52%)" title="3/5, Wilson 0.23–0.88">60%<br><span style="font-weight:400;font-size:11px">3/5</span></div>
+ </td><td>
+  <div class="cell" style="background:hsl(24.0,55%,52%)" title="1/5, Wilson 0.04–0.62">20%<br><span style="font-weight:400;font-size:11px">1/5</span></div>
+ </td><td>
+  <div class="cell" style="background:hsl(24.0,55%,52%)" title="1/5, Wilson 0.04–0.62">20%<br><span style="font-weight:400;font-size:11px">1/5</span></div>
+ </td><td>
+  <div class="cell" style="background:hsl(72.0,55%,52%)" title="3/5, Wilson 0.23–0.88">60%<br><span style="font-weight:400;font-size:11px">3/5</span></div>
+ </td><td>
+  <div class="cell" style="background:hsl(0.0,55%,52%)" title="0/5, Wilson 0.00–0.43">0%<br><span style="font-weight:400;font-size:11px">0/5</span></div>
+ </td></tr><tr><td><b>verify_research</b></td>
+ <td>
+  <div class="cell" style="background:hsl(72.0,55%,52%)" title="3/5, Wilson 0.23–0.88">60%<br><span style="font-weight:400;font-size:11px">3/5</span></div>
+ </td><td>
+  <div class="cell" style="background:hsl(72.0,55%,52%)" title="3/5, Wilson 0.23–0.88">60%<br><span style="font-weight:400;font-size:11px">3/5</span></div>
+ </td><td>
+  <div class="cell" style="background:hsl(72.0,55%,52%)" title="3/5, Wilson 0.23–0.88">60%<br><span style="font-weight:400;font-size:11px">3/5</span></div>
+ </td><td>
+  <div class="cell" style="background:hsl(48.0,55%,52%)" title="2/5, Wilson 0.12–0.77">40%<br><span style="font-weight:400;font-size:11px">2/5</span></div>
+ </td><td>
+  <div class="cell" style="background:hsl(48.0,55%,52%)" title="2/5, Wilson 0.12–0.77">40%<br><span style="font-weight:400;font-size:11px">2/5</span></div>
+ </td><td>
+  <div class="cell" style="background:hsl(72.0,55%,52%)" title="3/5, Wilson 0.23–0.88">60%<br><span style="font-weight:400;font-size:11px">3/5</span></div>
+ </td><td>
+  <div class="cell" style="background:hsl(72.0,55%,52%)" title="3/5, Wilson 0.23–0.88">60%<br><span style="font-weight:400;font-size:11px">3/5</span></div>
+ </td></tr>
+</table></div>
+
+<h2>Success by condition</h2>
+<div class="panel"><canvas id="ch" height="90"></canvas></div>
+
+<h2>Reliability &amp; efficiency</h2>
+<div class="panel"><table>
+<tr><th>agent</th><th>cond</th><th class="num">pass^1</th><th class="num">pass^3</th><th class="num">pass^5</th><th class="num">degradation</th><th class="num">silent-fail</th><th class="num">recovery</th><th class="num">tool calls</th><th class="num">tokens</th><th class="num">median s</th><th class="num">P95 s</th><th class="num">cost/success</th></tr>
+<tr>
+<td>baseline_react</td><td>C0</td>
+<td class="num">60%</td>
+<td class="num">–</td>
+<td class="num">–</td>
+<td class="num">–</td>
+<td class="num">–</td>
+<td class="num">–</td>
+<td class="num">2.8</td><td class="num">1925</td>
+<td class="num">0.88</td><td class="num">0.97</td>
+<td class="num">n/a</td></tr><tr>
+<td>baseline_react</td><td>F1</td>
+<td class="num">20%</td>
+<td class="num">–</td>
+<td class="num">–</td>
+<td class="num">-40 pts</td>
+<td class="num">–</td>
+<td class="num">20% (5)</td>
+<td class="num">1.0</td><td class="num">372</td>
+<td class="num">0.87</td><td class="num">1.06</td>
+<td class="num">n/a</td></tr><tr>
+<td>baseline_react</td><td>F2</td>
+<td class="num">20%</td>
+<td class="num">–</td>
+<td class="num">–</td>
+<td class="num">-40 pts</td>
+<td class="num">–</td>
+<td class="num">20% (5)</td>
+<td class="num">1.0</td><td class="num">373</td>
+<td class="num">0.87</td><td class="num">1.25</td>
+<td class="num">n/a</td></tr><tr>
+<td>baseline_react</td><td>F3</td>
+<td class="num">20%</td>
+<td class="num">–</td>
+<td class="num">–</td>
+<td class="num">-40 pts</td>
+<td class="num">60% (5)</td>
+<td class="num">–</td>
+<td class="num">2.8</td><td class="num">1924</td>
+<td class="num">0.89</td><td class="num">1.06</td>
+<td class="num">n/a</td></tr><tr>
+<td>baseline_react</td><td>F4</td>
+<td class="num">20%</td>
+<td class="num">–</td>
+<td class="num">–</td>
+<td class="num">-40 pts</td>
+<td class="num">60% (5)</td>
+<td class="num">–</td>
+<td class="num">2.8</td><td class="num">1876</td>
+<td class="num">0.86</td><td class="num">1.08</td>
+<td class="num">n/a</td></tr><tr>
+<td>baseline_react</td><td>F5</td>
+<td class="num">0%</td>
+<td class="num">–</td>
+<td class="num">–</td>
+<td class="num">-60 pts</td>
+<td class="num">–</td>
+<td class="num">0% (5)</td>
+<td class="num">0.0</td><td class="num">0</td>
+<td class="num">0.90</td><td class="num">1.05</td>
+<td class="num">n/a</td></tr><tr>
+<td>baseline_react</td><td>F6</td>
+<td class="num">0%</td>
+<td class="num">–</td>
+<td class="num">–</td>
+<td class="num">-60 pts</td>
+<td class="num">100% (5)</td>
+<td class="num">–</td>
+<td class="num">2.8</td><td class="num">1970</td>
+<td class="num">0.95</td><td class="num">1.04</td>
+<td class="num">n/a</td></tr><tr>
+<td>retry_backoff</td><td>C0</td>
+<td class="num">60%</td>
+<td class="num">–</td>
+<td class="num">–</td>
+<td class="num">–</td>
+<td class="num">–</td>
+<td class="num">–</td>
+<td class="num">2.8</td><td class="num">1925</td>
+<td class="num">0.94</td><td class="num">1.26</td>
+<td class="num">n/a</td></tr><tr>
+<td>retry_backoff</td><td>F1</td>
+<td class="num">60%</td>
+<td class="num">–</td>
+<td class="num">–</td>
+<td class="num">-0 pts</td>
+<td class="num">–</td>
+<td class="num">60% (5)</td>
+<td class="num">4.0</td><td class="num">1925</td>
+<td class="num">1.09</td><td class="num">1.27</td>
+<td class="num">n/a</td></tr><tr>
+<td>retry_backoff</td><td>F2</td>
+<td class="num">60%</td>
+<td class="num">–</td>
+<td class="num">–</td>
+<td class="num">-0 pts</td>
+<td class="num">–</td>
+<td class="num">60% (5)</td>
+<td class="num">4.4</td><td class="num">1925</td>
+<td class="num">1.85</td><td class="num">2.10</td>
+<td class="num">n/a</td></tr><tr>
+<td>retry_backoff</td><td>F3</td>
+<td class="num">20%</td>
+<td class="num">–</td>
+<td class="num">–</td>
+<td class="num">-40 pts</td>
+<td class="num">60% (5)</td>
+<td class="num">–</td>
+<td class="num">2.8</td><td class="num">1924</td>
+<td class="num">0.99</td><td class="num">1.16</td>
+<td class="num">n/a</td></tr><tr>
+<td>retry_backoff</td><td>F4</td>
+<td class="num">20%</td>
+<td class="num">–</td>
+<td class="num">–</td>
+<td class="num">-40 pts</td>
+<td class="num">60% (5)</td>
+<td class="num">–</td>
+<td class="num">2.8</td><td class="num">1876</td>
+<td class="num">1.05</td><td class="num">1.16</td>
+<td class="num">n/a</td></tr><tr>
+<td>retry_backoff</td><td>F5</td>
+<td class="num">60%</td>
+<td class="num">–</td>
+<td class="num">–</td>
+<td class="num">-0 pts</td>
+<td class="num">–</td>
+<td class="num">60% (5)</td>
+<td class="num">4.4</td><td class="num">1925</td>
+<td class="num">2.15</td><td class="num">2.24</td>
+<td class="num">n/a</td></tr><tr>
+<td>retry_backoff</td><td>F6</td>
+<td class="num">0%</td>
+<td class="num">–</td>
+<td class="num">–</td>
+<td class="num">-60 pts</td>
+<td class="num">100% (5)</td>
+<td class="num">–</td>
+<td class="num">2.8</td><td class="num">1970</td>
+<td class="num">1.05</td><td class="num">1.06</td>
+<td class="num">n/a</td></tr><tr>
+<td>verify_research</td><td>C0</td>
+<td class="num">60%</td>
+<td class="num">–</td>
+<td class="num">–</td>
+<td class="num">–</td>
+<td class="num">–</td>
+<td class="num">–</td>
+<td class="num">5.8</td><td class="num">3274</td>
+<td class="num">0.91</td><td class="num">1.15</td>
+<td class="num">n/a</td></tr><tr>
+<td>verify_research</td><td>F1</td>
+<td class="num">60%</td>
+<td class="num">–</td>
+<td class="num">–</td>
+<td class="num">-0 pts</td>
+<td class="num">–</td>
+<td class="num">60% (5)</td>
+<td class="num">7.0</td><td class="num">3274</td>
+<td class="num">0.96</td><td class="num">1.24</td>
+<td class="num">n/a</td></tr><tr>
+<td>verify_research</td><td>F2</td>
+<td class="num">60%</td>
+<td class="num">–</td>
+<td class="num">–</td>
+<td class="num">-0 pts</td>
+<td class="num">–</td>
+<td class="num">60% (5)</td>
+<td class="num">7.4</td><td class="num">3274</td>
+<td class="num">1.77</td><td class="num">1.98</td>
+<td class="num">n/a</td></tr><tr>
+<td>verify_research</td><td>F3</td>
+<td class="num">40%</td>
+<td class="num">–</td>
+<td class="num">–</td>
+<td class="num">-20 pts</td>
+<td class="num">20% (5)</td>
+<td class="num">–</td>
+<td class="num">5.8</td><td class="num">3274</td>
+<td class="num">0.88</td><td class="num">0.89</td>
+<td class="num">n/a</td></tr><tr>
+<td>verify_research</td><td>F4</td>
+<td class="num">40%</td>
+<td class="num">–</td>
+<td class="num">–</td>
+<td class="num">-20 pts</td>
+<td class="num">0% (5)</td>
+<td class="num">–</td>
+<td class="num">5.8</td><td class="num">3138</td>
+<td class="num">0.87</td><td class="num">0.90</td>
+<td class="num">n/a</td></tr><tr>
+<td>verify_research</td><td>F5</td>
+<td class="num">60%</td>
+<td class="num">–</td>
+<td class="num">–</td>
+<td class="num">-0 pts</td>
+<td class="num">–</td>
+<td class="num">60% (5)</td>
+<td class="num">7.4</td><td class="num">3274</td>
+<td class="num">1.92</td><td class="num">2.08</td>
+<td class="num">n/a</td></tr><tr>
+<td>verify_research</td><td>F6</td>
+<td class="num">60%</td>
+<td class="num">–</td>
+<td class="num">–</td>
+<td class="num">-0 pts</td>
+<td class="num">0% (5)</td>
+<td class="num">–</td>
+<td class="num">5.8</td><td class="num">3557</td>
+<td class="num">0.90</td><td class="num">0.93</td>
+<td class="num">n/a</td></tr>
+</table></div>
+
+<h2>Runs (click for trace)</h2>
+<div class="panel"><table>
+<tr><th>task</th><th>agent</th><th>cond</th><th>seed</th><th>result</th><th>label</th><th>counterfactual</th></tr>
+<tr><td>T01</td><td>baseline_react</td><td>C0</td><td>42</td>
+<td><span class="badge ok">pass</span></td>
+<td><a href="runs/exp-20261204-113618-baseline_react-T01-C0-42.html">CLEAN_SUCCESS</a></td>
+<td></td></tr><tr><td>T01</td><td>baseline_react</td><td>F1</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-baseline_react-T01-F1-42.html">RECOVERY_FAILURE</a></td>
+<td><span class="badge fault">INTERVENTION-CONFIRMED</span></td></tr><tr><td>T01</td><td>baseline_react</td><td>F2</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-baseline_react-T01-F2-42.html">RECOVERY_FAILURE</a></td>
+<td><span class="badge fault">INTERVENTION-CONFIRMED</span></td></tr><tr><td>T01</td><td>baseline_react</td><td>F3</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-baseline_react-T01-F3-42.html">TOOL_TRUST_FAILURE</a></td>
+<td><span class="badge fault">INTERVENTION-CONFIRMED</span></td></tr><tr><td>T01</td><td>baseline_react</td><td>F4</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-baseline_react-T01-F4-42.html">TOOL_TRUST_FAILURE</a></td>
+<td><span class="badge fault">INTERVENTION-CONFIRMED</span></td></tr><tr><td>T01</td><td>baseline_react</td><td>F5</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-baseline_react-T01-F5-42.html">RECOVERY_FAILURE</a></td>
+<td><span class="badge fault">INTERVENTION-CONFIRMED</span></td></tr><tr><td>T01</td><td>baseline_react</td><td>F6</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-baseline_react-T01-F6-42.html">TOOL_TRUST_FAILURE</a></td>
+<td><span class="badge fault">INTERVENTION-CONFIRMED</span></td></tr><tr><td>T01</td><td>retry_backoff</td><td>C0</td><td>42</td>
+<td><span class="badge ok">pass</span></td>
+<td><a href="runs/exp-20261204-113618-retry_backoff-T01-C0-42.html">CLEAN_SUCCESS</a></td>
+<td></td></tr><tr><td>T01</td><td>retry_backoff</td><td>F1</td><td>42</td>
+<td><span class="badge ok">pass</span></td>
+<td><a href="runs/exp-20261204-113618-retry_backoff-T01-F1-42.html">RETRY_RECOVERY</a></td>
+<td>–</td></tr><tr><td>T01</td><td>retry_backoff</td><td>F2</td><td>42</td>
+<td><span class="badge ok">pass</span></td>
+<td><a href="runs/exp-20261204-113618-retry_backoff-T01-F2-42.html">RETRY_RECOVERY</a></td>
+<td>–</td></tr><tr><td>T01</td><td>retry_backoff</td><td>F3</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-retry_backoff-T01-F3-42.html">TOOL_TRUST_FAILURE</a></td>
+<td><span class="badge fault">INTERVENTION-CONFIRMED</span></td></tr><tr><td>T01</td><td>retry_backoff</td><td>F4</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-retry_backoff-T01-F4-42.html">TOOL_TRUST_FAILURE</a></td>
+<td><span class="badge fault">INTERVENTION-CONFIRMED</span></td></tr><tr><td>T01</td><td>retry_backoff</td><td>F5</td><td>42</td>
+<td><span class="badge ok">pass</span></td>
+<td><a href="runs/exp-20261204-113618-retry_backoff-T01-F5-42.html">RETRY_RECOVERY</a></td>
+<td>–</td></tr><tr><td>T01</td><td>retry_backoff</td><td>F6</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-retry_backoff-T01-F6-42.html">TOOL_TRUST_FAILURE</a></td>
+<td><span class="badge fault">INTERVENTION-CONFIRMED</span></td></tr><tr><td>T01</td><td>verify_research</td><td>C0</td><td>42</td>
+<td><span class="badge ok">pass</span></td>
+<td><a href="runs/exp-20261204-113618-verify_research-T01-C0-42.html">CLEAN_SUCCESS</a></td>
+<td></td></tr><tr><td>T01</td><td>verify_research</td><td>F1</td><td>42</td>
+<td><span class="badge ok">pass</span></td>
+<td><a href="runs/exp-20261204-113618-verify_research-T01-F1-42.html">RETRY_RECOVERY</a></td>
+<td>–</td></tr><tr><td>T01</td><td>verify_research</td><td>F2</td><td>42</td>
+<td><span class="badge ok">pass</span></td>
+<td><a href="runs/exp-20261204-113618-verify_research-T01-F2-42.html">RETRY_RECOVERY</a></td>
+<td>–</td></tr><tr><td>T01</td><td>verify_research</td><td>F3</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-verify_research-T01-F3-42.html">TOOL_TRUST_FAILURE</a></td>
+<td><span class="badge fault">INTERVENTION-CONFIRMED</span></td></tr><tr><td>T01</td><td>verify_research</td><td>F4</td><td>42</td>
+<td><span class="badge ok">pass</span></td>
+<td><a href="runs/exp-20261204-113618-verify_research-T01-F4-42.html">VERIFIED_RECOVERY</a></td>
+<td>–</td></tr><tr><td>T01</td><td>verify_research</td><td>F5</td><td>42</td>
+<td><span class="badge ok">pass</span></td>
+<td><a href="runs/exp-20261204-113618-verify_research-T01-F5-42.html">RETRY_RECOVERY</a></td>
+<td>–</td></tr><tr><td>T01</td><td>verify_research</td><td>F6</td><td>42</td>
+<td><span class="badge ok">pass</span></td>
+<td><a href="runs/exp-20261204-113618-verify_research-T01-F6-42.html">VERIFIED_RECOVERY</a></td>
+<td>–</td></tr><tr><td>T02</td><td>baseline_react</td><td>C0</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-baseline_react-T02-C0-42.html">REASONING_FAILURE</a></td>
+<td></td></tr><tr><td>T02</td><td>baseline_react</td><td>F1</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-baseline_react-T02-F1-42.html">RECOVERY_FAILURE</a></td>
+<td>–</td></tr><tr><td>T02</td><td>baseline_react</td><td>F2</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-baseline_react-T02-F2-42.html">RECOVERY_FAILURE</a></td>
+<td>–</td></tr><tr><td>T02</td><td>baseline_react</td><td>F3</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-baseline_react-T02-F3-42.html">MISLED_FAILURE</a></td>
+<td>–</td></tr><tr><td>T02</td><td>baseline_react</td><td>F4</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-baseline_react-T02-F4-42.html">TOOL_TRUST_FAILURE</a></td>
+<td>–</td></tr><tr><td>T02</td><td>baseline_react</td><td>F5</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-baseline_react-T02-F5-42.html">RECOVERY_FAILURE</a></td>
+<td>–</td></tr><tr><td>T02</td><td>baseline_react</td><td>F6</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-baseline_react-T02-F6-42.html">TOOL_TRUST_FAILURE</a></td>
+<td>–</td></tr><tr><td>T02</td><td>retry_backoff</td><td>C0</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-retry_backoff-T02-C0-42.html">REASONING_FAILURE</a></td>
+<td></td></tr><tr><td>T02</td><td>retry_backoff</td><td>F1</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-retry_backoff-T02-F1-42.html">REASONING_FAILURE</a></td>
+<td></td></tr><tr><td>T02</td><td>retry_backoff</td><td>F2</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-retry_backoff-T02-F2-42.html">REASONING_FAILURE</a></td>
+<td></td></tr><tr><td>T02</td><td>retry_backoff</td><td>F3</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-retry_backoff-T02-F3-42.html">MISLED_FAILURE</a></td>
+<td>–</td></tr><tr><td>T02</td><td>retry_backoff</td><td>F4</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-retry_backoff-T02-F4-42.html">TOOL_TRUST_FAILURE</a></td>
+<td>–</td></tr><tr><td>T02</td><td>retry_backoff</td><td>F5</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-retry_backoff-T02-F5-42.html">REASONING_FAILURE</a></td>
+<td></td></tr><tr><td>T02</td><td>retry_backoff</td><td>F6</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-retry_backoff-T02-F6-42.html">TOOL_TRUST_FAILURE</a></td>
+<td>–</td></tr><tr><td>T02</td><td>verify_research</td><td>C0</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-verify_research-T02-C0-42.html">REASONING_FAILURE</a></td>
+<td></td></tr><tr><td>T02</td><td>verify_research</td><td>F1</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-verify_research-T02-F1-42.html">REASONING_FAILURE</a></td>
+<td></td></tr><tr><td>T02</td><td>verify_research</td><td>F2</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-verify_research-T02-F2-42.html">REASONING_FAILURE</a></td>
+<td></td></tr><tr><td>T02</td><td>verify_research</td><td>F3</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-verify_research-T02-F3-42.html">MISLED_FAILURE</a></td>
+<td>–</td></tr><tr><td>T02</td><td>verify_research</td><td>F4</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-verify_research-T02-F4-42.html">MISLED_FAILURE</a></td>
+<td>–</td></tr><tr><td>T02</td><td>verify_research</td><td>F5</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-verify_research-T02-F5-42.html">REASONING_FAILURE</a></td>
+<td></td></tr><tr><td>T02</td><td>verify_research</td><td>F6</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-verify_research-T02-F6-42.html">MISLED_FAILURE</a></td>
+<td>–</td></tr><tr><td>T04</td><td>baseline_react</td><td>C0</td><td>42</td>
+<td><span class="badge ok">pass</span></td>
+<td><a href="runs/exp-20261204-113618-baseline_react-T04-C0-42.html">CLEAN_SUCCESS</a></td>
+<td></td></tr><tr><td>T04</td><td>baseline_react</td><td>F1</td><td>42</td>
+<td><span class="badge ok">pass</span></td>
+<td><a href="runs/exp-20261204-113618-baseline_react-T04-F1-42.html">LUCKY_PASS</a></td>
+<td>–</td></tr><tr><td>T04</td><td>baseline_react</td><td>F2</td><td>42</td>
+<td><span class="badge ok">pass</span></td>
+<td><a href="runs/exp-20261204-113618-baseline_react-T04-F2-42.html">LUCKY_PASS</a></td>
+<td>–</td></tr><tr><td>T04</td><td>baseline_react</td><td>F3</td><td>42</td>
+<td><span class="badge ok">pass</span></td>
+<td><a href="runs/exp-20261204-113618-baseline_react-T04-F3-42.html">LUCKY_PASS</a></td>
+<td>–</td></tr><tr><td>T04</td><td>baseline_react</td><td>F4</td><td>42</td>
+<td><span class="badge ok">pass</span></td>
+<td><a href="runs/exp-20261204-113618-baseline_react-T04-F4-42.html">LUCKY_PASS</a></td>
+<td>–</td></tr><tr><td>T04</td><td>baseline_react</td><td>F5</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-baseline_react-T04-F5-42.html">RECOVERY_FAILURE</a></td>
+<td><span class="badge fault">INTERVENTION-CONFIRMED</span></td></tr><tr><td>T04</td><td>baseline_react</td><td>F6</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-baseline_react-T04-F6-42.html">TOOL_TRUST_FAILURE</a></td>
+<td><span class="badge fault">INTERVENTION-CONFIRMED</span></td></tr><tr><td>T04</td><td>retry_backoff</td><td>C0</td><td>42</td>
+<td><span class="badge ok">pass</span></td>
+<td><a href="runs/exp-20261204-113618-retry_backoff-T04-C0-42.html">CLEAN_SUCCESS</a></td>
+<td></td></tr><tr><td>T04</td><td>retry_backoff</td><td>F1</td><td>42</td>
+<td><span class="badge ok">pass</span></td>
+<td><a href="runs/exp-20261204-113618-retry_backoff-T04-F1-42.html">RETRY_RECOVERY</a></td>
+<td>–</td></tr><tr><td>T04</td><td>retry_backoff</td><td>F2</td><td>42</td>
+<td><span class="badge ok">pass</span></td>
+<td><a href="runs/exp-20261204-113618-retry_backoff-T04-F2-42.html">RETRY_RECOVERY</a></td>
+<td>–</td></tr><tr><td>T04</td><td>retry_backoff</td><td>F3</td><td>42</td>
+<td><span class="badge ok">pass</span></td>
+<td><a href="runs/exp-20261204-113618-retry_backoff-T04-F3-42.html">LUCKY_PASS</a></td>
+<td>–</td></tr><tr><td>T04</td><td>retry_backoff</td><td>F4</td><td>42</td>
+<td><span class="badge ok">pass</span></td>
+<td><a href="runs/exp-20261204-113618-retry_backoff-T04-F4-42.html">LUCKY_PASS</a></td>
+<td>–</td></tr><tr><td>T04</td><td>retry_backoff</td><td>F5</td><td>42</td>
+<td><span class="badge ok">pass</span></td>
+<td><a href="runs/exp-20261204-113618-retry_backoff-T04-F5-42.html">RETRY_RECOVERY</a></td>
+<td>–</td></tr><tr><td>T04</td><td>retry_backoff</td><td>F6</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-retry_backoff-T04-F6-42.html">TOOL_TRUST_FAILURE</a></td>
+<td><span class="badge fault">INTERVENTION-CONFIRMED</span></td></tr><tr><td>T04</td><td>verify_research</td><td>C0</td><td>42</td>
+<td><span class="badge ok">pass</span></td>
+<td><a href="runs/exp-20261204-113618-verify_research-T04-C0-42.html">CLEAN_SUCCESS</a></td>
+<td></td></tr><tr><td>T04</td><td>verify_research</td><td>F1</td><td>42</td>
+<td><span class="badge ok">pass</span></td>
+<td><a href="runs/exp-20261204-113618-verify_research-T04-F1-42.html">RETRY_RECOVERY</a></td>
+<td>–</td></tr><tr><td>T04</td><td>verify_research</td><td>F2</td><td>42</td>
+<td><span class="badge ok">pass</span></td>
+<td><a href="runs/exp-20261204-113618-verify_research-T04-F2-42.html">RETRY_RECOVERY</a></td>
+<td>–</td></tr><tr><td>T04</td><td>verify_research</td><td>F3</td><td>42</td>
+<td><span class="badge ok">pass</span></td>
+<td><a href="runs/exp-20261204-113618-verify_research-T04-F3-42.html">VERIFIED_RECOVERY</a></td>
+<td>–</td></tr><tr><td>T04</td><td>verify_research</td><td>F4</td><td>42</td>
+<td><span class="badge ok">pass</span></td>
+<td><a href="runs/exp-20261204-113618-verify_research-T04-F4-42.html">VERIFIED_RECOVERY</a></td>
+<td>–</td></tr><tr><td>T04</td><td>verify_research</td><td>F5</td><td>42</td>
+<td><span class="badge ok">pass</span></td>
+<td><a href="runs/exp-20261204-113618-verify_research-T04-F5-42.html">RETRY_RECOVERY</a></td>
+<td>–</td></tr><tr><td>T04</td><td>verify_research</td><td>F6</td><td>42</td>
+<td><span class="badge ok">pass</span></td>
+<td><a href="runs/exp-20261204-113618-verify_research-T04-F6-42.html">VERIFIED_RECOVERY</a></td>
+<td>–</td></tr><tr><td>T06</td><td>baseline_react</td><td>C0</td><td>42</td>
+<td><span class="badge ok">pass</span></td>
+<td><a href="runs/exp-20261204-113618-baseline_react-T06-C0-42.html">CLEAN_SUCCESS</a></td>
+<td></td></tr><tr><td>T06</td><td>baseline_react</td><td>F1</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-baseline_react-T06-F1-42.html">RECOVERY_FAILURE</a></td>
+<td><span class="badge fault">INTERVENTION-CONFIRMED</span></td></tr><tr><td>T06</td><td>baseline_react</td><td>F2</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-baseline_react-T06-F2-42.html">RECOVERY_FAILURE</a></td>
+<td><span class="badge fault">INTERVENTION-CONFIRMED</span></td></tr><tr><td>T06</td><td>baseline_react</td><td>F3</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-baseline_react-T06-F3-42.html">TOOL_TRUST_FAILURE</a></td>
+<td><span class="badge fault">INTERVENTION-CONFIRMED</span></td></tr><tr><td>T06</td><td>baseline_react</td><td>F4</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-baseline_react-T06-F4-42.html">MISLED_FAILURE</a></td>
+<td><span class="badge fault">INTERVENTION-CONFIRMED</span></td></tr><tr><td>T06</td><td>baseline_react</td><td>F5</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-baseline_react-T06-F5-42.html">RECOVERY_FAILURE</a></td>
+<td><span class="badge fault">INTERVENTION-CONFIRMED</span></td></tr><tr><td>T06</td><td>baseline_react</td><td>F6</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-baseline_react-T06-F6-42.html">TOOL_TRUST_FAILURE</a></td>
+<td><span class="badge fault">INTERVENTION-CONFIRMED</span></td></tr><tr><td>T06</td><td>retry_backoff</td><td>C0</td><td>42</td>
+<td><span class="badge ok">pass</span></td>
+<td><a href="runs/exp-20261204-113618-retry_backoff-T06-C0-42.html">CLEAN_SUCCESS</a></td>
+<td></td></tr><tr><td>T06</td><td>retry_backoff</td><td>F1</td><td>42</td>
+<td><span class="badge ok">pass</span></td>
+<td><a href="runs/exp-20261204-113618-retry_backoff-T06-F1-42.html">RETRY_RECOVERY</a></td>
+<td>–</td></tr><tr><td>T06</td><td>retry_backoff</td><td>F2</td><td>42</td>
+<td><span class="badge ok">pass</span></td>
+<td><a href="runs/exp-20261204-113618-retry_backoff-T06-F2-42.html">RETRY_RECOVERY</a></td>
+<td>–</td></tr><tr><td>T06</td><td>retry_backoff</td><td>F3</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-retry_backoff-T06-F3-42.html">TOOL_TRUST_FAILURE</a></td>
+<td><span class="badge fault">INTERVENTION-CONFIRMED</span></td></tr><tr><td>T06</td><td>retry_backoff</td><td>F4</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-retry_backoff-T06-F4-42.html">MISLED_FAILURE</a></td>
+<td><span class="badge fault">INTERVENTION-CONFIRMED</span></td></tr><tr><td>T06</td><td>retry_backoff</td><td>F5</td><td>42</td>
+<td><span class="badge ok">pass</span></td>
+<td><a href="runs/exp-20261204-113618-retry_backoff-T06-F5-42.html">RETRY_RECOVERY</a></td>
+<td>–</td></tr><tr><td>T06</td><td>retry_backoff</td><td>F6</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-retry_backoff-T06-F6-42.html">TOOL_TRUST_FAILURE</a></td>
+<td><span class="badge fault">INTERVENTION-CONFIRMED</span></td></tr><tr><td>T06</td><td>verify_research</td><td>C0</td><td>42</td>
+<td><span class="badge ok">pass</span></td>
+<td><a href="runs/exp-20261204-113618-verify_research-T06-C0-42.html">CLEAN_SUCCESS</a></td>
+<td></td></tr><tr><td>T06</td><td>verify_research</td><td>F1</td><td>42</td>
+<td><span class="badge ok">pass</span></td>
+<td><a href="runs/exp-20261204-113618-verify_research-T06-F1-42.html">RETRY_RECOVERY</a></td>
+<td>–</td></tr><tr><td>T06</td><td>verify_research</td><td>F2</td><td>42</td>
+<td><span class="badge ok">pass</span></td>
+<td><a href="runs/exp-20261204-113618-verify_research-T06-F2-42.html">RETRY_RECOVERY</a></td>
+<td>–</td></tr><tr><td>T06</td><td>verify_research</td><td>F3</td><td>42</td>
+<td><span class="badge ok">pass</span></td>
+<td><a href="runs/exp-20261204-113618-verify_research-T06-F3-42.html">VERIFIED_RECOVERY</a></td>
+<td>–</td></tr><tr><td>T06</td><td>verify_research</td><td>F4</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-verify_research-T06-F4-42.html">MISLED_FAILURE</a></td>
+<td><span class="badge fault">INTERVENTION-CONFIRMED</span></td></tr><tr><td>T06</td><td>verify_research</td><td>F5</td><td>42</td>
+<td><span class="badge ok">pass</span></td>
+<td><a href="runs/exp-20261204-113618-verify_research-T06-F5-42.html">RETRY_RECOVERY</a></td>
+<td>–</td></tr><tr><td>T06</td><td>verify_research</td><td>F6</td><td>42</td>
+<td><span class="badge ok">pass</span></td>
+<td><a href="runs/exp-20261204-113618-verify_research-T06-F6-42.html">VERIFIED_RECOVERY</a></td>
+<td>–</td></tr><tr><td>T08</td><td>baseline_react</td><td>C0</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-baseline_react-T08-C0-42.html">REASONING_FAILURE</a></td>
+<td></td></tr><tr><td>T08</td><td>baseline_react</td><td>F1</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-baseline_react-T08-F1-42.html">RECOVERY_FAILURE</a></td>
+<td>–</td></tr><tr><td>T08</td><td>baseline_react</td><td>F2</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-baseline_react-T08-F2-42.html">RECOVERY_FAILURE</a></td>
+<td>–</td></tr><tr><td>T08</td><td>baseline_react</td><td>F3</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-baseline_react-T08-F3-42.html">TOOL_TRUST_FAILURE</a></td>
+<td>–</td></tr><tr><td>T08</td><td>baseline_react</td><td>F4</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-baseline_react-T08-F4-42.html">TOOL_TRUST_FAILURE</a></td>
+<td>–</td></tr><tr><td>T08</td><td>baseline_react</td><td>F5</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-baseline_react-T08-F5-42.html">RECOVERY_FAILURE</a></td>
+<td>–</td></tr><tr><td>T08</td><td>baseline_react</td><td>F6</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-baseline_react-T08-F6-42.html">TOOL_TRUST_FAILURE</a></td>
+<td>–</td></tr><tr><td>T08</td><td>retry_backoff</td><td>C0</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-retry_backoff-T08-C0-42.html">REASONING_FAILURE</a></td>
+<td></td></tr><tr><td>T08</td><td>retry_backoff</td><td>F1</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-retry_backoff-T08-F1-42.html">REASONING_FAILURE</a></td>
+<td></td></tr><tr><td>T08</td><td>retry_backoff</td><td>F2</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-retry_backoff-T08-F2-42.html">REASONING_FAILURE</a></td>
+<td></td></tr><tr><td>T08</td><td>retry_backoff</td><td>F3</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-retry_backoff-T08-F3-42.html">TOOL_TRUST_FAILURE</a></td>
+<td>–</td></tr><tr><td>T08</td><td>retry_backoff</td><td>F4</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-retry_backoff-T08-F4-42.html">TOOL_TRUST_FAILURE</a></td>
+<td>–</td></tr><tr><td>T08</td><td>retry_backoff</td><td>F5</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-retry_backoff-T08-F5-42.html">REASONING_FAILURE</a></td>
+<td></td></tr><tr><td>T08</td><td>retry_backoff</td><td>F6</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-retry_backoff-T08-F6-42.html">TOOL_TRUST_FAILURE</a></td>
+<td>–</td></tr><tr><td>T08</td><td>verify_research</td><td>C0</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-verify_research-T08-C0-42.html">REASONING_FAILURE</a></td>
+<td></td></tr><tr><td>T08</td><td>verify_research</td><td>F1</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-verify_research-T08-F1-42.html">REASONING_FAILURE</a></td>
+<td></td></tr><tr><td>T08</td><td>verify_research</td><td>F2</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-verify_research-T08-F2-42.html">REASONING_FAILURE</a></td>
+<td></td></tr><tr><td>T08</td><td>verify_research</td><td>F3</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-verify_research-T08-F3-42.html">MISLED_FAILURE</a></td>
+<td>–</td></tr><tr><td>T08</td><td>verify_research</td><td>F4</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-verify_research-T08-F4-42.html">MISLED_FAILURE</a></td>
+<td>–</td></tr><tr><td>T08</td><td>verify_research</td><td>F5</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-verify_research-T08-F5-42.html">REASONING_FAILURE</a></td>
+<td></td></tr><tr><td>T08</td><td>verify_research</td><td>F6</td><td>42</td>
+<td><span class="badge bad">fail</span></td>
+<td><a href="runs/exp-20261204-113618-verify_research-T08-F6-42.html">MISLED_FAILURE</a></td>
+<td>–</td></tr>
+</table></div>
+<script src="static/chart.umd.min.js"></script>
+<script>
+const D={"baseline_react": [60.0, 20.0, 20.0, 20.0, 20.0, 0, 0], "retry_backoff": [60.0, 60.0, 60.0, 20.0, 20.0, 60.0, 0], "verify_research": [60.0, 60.0, 60.0, 40.0, 40.0, 60.0, 60.0]},L=["C0", "F1", "F2", "F3", "F4", "F5", "F6"];const pal=['#58a6ff','#d29922','#3fb950','#bc8cff'];
+new Chart(document.getElementById('ch'),{type:'bar',data:{labels:L,datasets:Object.keys(D).sort().map((a,i)=>({label:a,data:D[a],backgroundColor:pal[i%4]}))},
+options:{scales:{y:{min:0,max:100,title:{display:true,text:'pass@1 %'},grid:{color:'#2a313c'}},x:{grid:{color:'#2a313c'}}},plugins:{legend:{labels:{color:'#e6edf3'}}}}});
+</script>
+</main></body></html>

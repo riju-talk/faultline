@@ -6,7 +6,9 @@ FaultLine is a reliability lab for AI research agents. It replays frozen tool re
 
 **Status: early, built in the open.** The harness works end to end and is tested. **No results from a real language model have been published yet.**
 
-**[Live demo](https://riju-talk.github.io/faultline/)**: browse traces and counterfactual diffs (synthetic data from a scripted stand-in).
+**[Live demo](https://faultline-demo-beta.vercel.app)** · **[Walkthrough with screenshots](docs/demo.md)**: synthetic data from a scripted stand-in.
+
+![A corrupted tool result, shown next to the same run with the fault off](docs/screenshots/03-trace-baseline-fooled.png)
 
 ## Try it (no API keys)
 

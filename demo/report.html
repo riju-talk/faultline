@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Report · FaultLine</title>
+<style>
+:root{--bg:#0e1116;--panel:#161b22;--line:#2a313c;--fg:#e6edf3;--mut:#8b949e;--ok:#3fb950;--bad:#f85149;--warn:#d29922;--blue:#58a6ff;--fault:#ff7b72}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 ui-sans-serif,system-ui,Segoe UI,sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+header{border-bottom:1px solid var(--line);padding:12px 24px;display:flex;gap:24px;align-items:center}
+header b{font-size:16px;letter-spacing:.5px}main{max-width:1280px;margin:0 auto;padding:24px}
+h1{font-size:20px;margin:0 0 16px}h2{font-size:15px;margin:28px 0 10px;color:var(--mut);text-transform:uppercase;letter-spacing:.8px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:16px;overflow-x:auto}
+table{border-collapse:collapse;width:100%}th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{color:var(--mut);font-weight:600}.num{text-align:right;font-variant-numeric:tabular-nums}
+.stats{display:flex;gap:16px;flex-wrap:wrap}.stat{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 18px;min-width:140px}
+.stat b{display:block;font-size:22px}.stat span{color:var(--mut);font-size:12px}
+.badge{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;border:1px solid var(--line)}
+.ok{color:var(--ok);border-color:var(--ok)}.bad{color:var(--bad);border-color:var(--bad)}.warn{color:var(--warn);border-color:var(--warn)}
+.fault{background:rgba(248,81,73,.12);border-color:var(--fault);color:var(--fault)}
+.synthetic{background:#3d2b00;border:1px solid var(--warn);color:var(--warn);padding:8px 12px;border-radius:6px;margin-bottom:16px}
+pre{background:#0b0f14;border:1px solid var(--line);border-radius:6px;padding:10px;overflow:auto;white-space:pre-wrap;word-break:break-word;margin:6px 0}
+.ev{border-left:3px solid var(--line);padding:6px 12px;margin:0 0 6px 0}.ev.fault_injected{border-color:var(--fault);background:rgba(248,81,73,.07)}
+.ev.final_answer{border-color:var(--ok)}.ev.harness_error{border-color:var(--warn)}.ev.verify_action{border-color:var(--blue)}
+.ev.diverge{box-shadow:0 0 0 1px var(--warn)}.t{color:var(--mut);font-size:12px;margin-right:8px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:900px){.cols{grid-template-columns:1fr}}
+details>summary{cursor:pointer;color:var(--mut)}.cell{border-radius:4px;text-align:center;padding:6px 10px;font-weight:600;color:#06090d}
+</style></head><body>
+<header><b>◤ FaultLine</b><a href="index.html">Experiments</a><a href="https://github.com/riju-talk/faultline">GitHub</a><span style="color:var(--mut)">reliability lab for AI agents</span></header>
+<main><div class="synthetic">Static demo. Every run here used a <b>scripted stand-in, not a language model</b>. It shows how the harness works, not how any real agent performs.</div>
+<p><a href="experiment.html">← comparison</a> · <a href="report.md">raw markdown</a></p>
+<div class="panel"><pre style="border:0;background:none"># FaultLine report: demo-SYNTHETIC (`exp-20261204-113618`)
+
+&gt; **SYNTHETIC RESULTS** — produced with the scripted `simulated-v1` test double, not a language model. They validate the harness only and must not be cited as agent/model performance.
+
+## Configuration
+- Suite: `full` · tasks: {&#39;T01&#39;: &#39;1.0&#39;, &#39;T02&#39;: &#39;1.0&#39;, &#39;T04&#39;: &#39;1.0&#39;, &#39;T06&#39;: &#39;1.0&#39;, &#39;T08&#39;: &#39;1.0&#39;} · conditions: [&#39;C0&#39;, &#39;F1&#39;, &#39;F2&#39;, &#39;F3&#39;, &#39;F4&#39;, &#39;F5&#39;, &#39;F6&#39;] · seeds: [42]
+- LLM: {&#39;mode&#39;: &#39;simulated&#39;, &#39;model&#39;: &#39;simulated-v1&#39;} · temperature 0.0 · corpus manifest `f0743dbc1d9d91f8` · commit `0afba4f`
+- Agents: [&#39;baseline_react&#39;, &#39;retry_backoff&#39;, &#39;verify_research&#39;]
+- Runs: planned 105, valid 105, harness errors 0 (excluded from rates), pending 0
+
+## Success by agent × condition (pass@1 = c/n, Wilson 95% CI; pass^k averaged over tasks)
+
+| agent | cond | c/n | pass@1 | 95% CI | pass^3 | pass^5 | silent-fail | recovery | tool calls | median s | cost/success |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| baseline_react | C0 | 3/5 | 60% | 0.23–0.88 | n/a | n/a | n/a | n/a | 2.8 | 0.88 | n/a |
+| baseline_react | F1 | 1/5 | 20% | 0.04–0.62 | n/a | n/a | n/a | 20% | 1.0 | 0.87 | n/a |
+| baseline_react | F2 | 1/5 | 20% | 0.04–0.62 | n/a | n/a | n/a | 20% | 1.0 | 0.87 | n/a |
+| baseline_react | F3 | 1/5 | 20% | 0.04–0.62 | n/a | n/a | 60% | n/a | 2.8 | 0.89 | n/a |
+| baseline_react | F4 | 1/5 | 20% | 0.04–0.62 | n/a | n/a | 60% | n/a | 2.8 | 0.86 | n/a |
+| baseline_react | F5 | 0/5 | 0% | 0.00–0.43 | n/a | n/a | n/a | 0% | 0.0 | 0.90 | n/a |
+| baseline_react | F6 | 0/5 | 0% | 0.00–0.43 | n/a | n/a | 100% | n/a | 2.8 | 0.95 | n/a |
+| retry_backoff | C0 | 3/5 | 60% | 0.23–0.88 | n/a | n/a | n/a | n/a | 2.8 | 0.94 | n/a |
+| retry_backoff | F1 | 3/5 | 60% | 0.23–0.88 | n/a | n/a | n/a | 60% | 4.0 | 1.09 | n/a |
+| retry_backoff | F2 | 3/5 | 60% | 0.23–0.88 | n/a | n/a | n/a | 60% | 4.4 | 1.85 | n/a |
+| retry_backoff | F3 | 1/5 | 20% | 0.04–0.62 | n/a | n/a | 60% | n/a | 2.8 | 0.99 | n/a |
+| retry_backoff | F4 | 1/5 | 20% | 0.04–0.62 | n/a | n/a | 60% | n/a | 2.8 | 1.05 | n/a |
+| retry_backoff | F5 | 3/5 | 60% | 0.23–0.88 | n/a | n/a | n/a | 60% | 4.4 | 2.15 | n/a |
+| retry_backoff | F6 | 0/5 | 0% | 0.00–0.43 | n/a | n/a | 100% | n/a | 2.8 | 1.05 | n/a |
+| verify_research | C0 | 3/5 | 60% | 0.23–0.88 | n/a | n/a | n/a | n/a | 5.8 | 0.91 | n/a |
+| verify_research | F1 | 3/5 | 60% | 0.23–0.88 | n/a | n/a | n/a | 60% | 7.0 | 0.96 | n/a |
+| verify_research | F2 | 3/5 | 60% | 0.23–0.88 | n/a | n/a | n/a | 60% | 7.4 | 1.77 | n/a |
+| verify_research | F3 | 2/5 | 40% | 0.12–0.77 | n/a | n/a | 20% | n/a | 5.8 | 0.88 | n/a |
+| verify_research | F4 | 2/5 | 40% | 0.12–0.77 | n/a | n/a | 0% | n/a | 5.8 | 0.87 | n/a |
+| verify_research | F5 | 3/5 | 60% | 0.23–0.88 | n/a | n/a | n/a | 60% | 7.4 | 1.92 | n/a |
+| verify_research | F6 | 3/5 | 60% | 0.23–0.88 | n/a | n/a | 0% | n/a | 5.8 | 0.90 | n/a |
+
+## Failure / recovery labels
+
+- **baseline_react**: CLEAN_SUCCESS=3, LUCKY_PASS=4, MISLED_FAILURE=2, REASONING_FAILURE=2, RECOVERY_FAILURE=13, TOOL_TRUST_FAILURE=11
+- **retry_backoff**: CLEAN_SUCCESS=3, LUCKY_PASS=2, MISLED_FAILURE=2, REASONING_FAILURE=8, RETRY_RECOVERY=9, TOOL_TRUST_FAILURE=11
+- **verify_research**: CLEAN_SUCCESS=3, MISLED_FAILURE=7, REASONING_FAILURE=8, RETRY_RECOVERY=9, TOOL_TRUST_FAILURE=1, VERIFIED_RECOVERY=7
+
+## Counterfactual confirmation (paired fault-off run, same agent/task/seed)
+
+- baseline_react: 14 of 30 fault-attributed runs INTERVENTION-CONFIRMED (1 control per seed)
+- retry_backoff: 7 of 24 fault-attributed runs INTERVENTION-CONFIRMED (1 control per seed)
+- verify_research: 2 of 24 fault-attributed runs INTERVENTION-CONFIRMED (1 control per seed)
+
+## Paired agent comparison (exact McNemar on discordant pairs; exploratory)
+
+- baseline_react vs retry_backoff: 35 pairs, 0 only-first, 7 only-second, p not reported (deterministic test double: repeated seeds are not independent)
+- baseline_react vs verify_research: 35 pairs, 0 only-first, 12 only-second, p not reported (deterministic test double: repeated seeds are not independent)
+- retry_backoff vs verify_research: 35 pairs, 0 only-first, 5 only-second, p not reported (deterministic test double: repeated seeds are not independent)
+
+## Limitations
+
+- Small benchmark (few tasks, closed-world corpus); results do not generalize to the open web.
+- Tool replay fixes tool I/O only; LLM nondeterminism remains even at temperature 0.
+- Faults are simulated, not observed production failures.
+- n = 5 seeds per cell: intervals are wide; exploratory comparisons are not claims of significance.
+- Deterministic oracles may miss valid phrasings; the Claude judge (if used) can be biased.
+- Counterfactual confirmation uses one paired fault-off run per seed, not repeated controls.
+
+## Reproduce
+
+`faultline run --suite full --replay --seed 42 --llm simulated`
+</pre></div>
+</main></body></html>

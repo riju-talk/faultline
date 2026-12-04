@@ -19,6 +19,7 @@ Living documentation. Add new docs here as the project grows.
 | [dashboard-cli.md](dashboard-cli.md) | UI and CLI |
 | [testing.md](testing.md) | Test strategy and invariants |
 | [roadmap.md](roadmap.md) | Phases |
+| [demo.md](demo.md) | Live demo, screenshots, real command output |
 | [reproduction.md](reproduction.md) | Reproduction instructions |
 | [decisions.md](decisions.md) | Decision log / spec deviations |
 | [open-questions.md](open-questions.md) | Open questions and risks |
