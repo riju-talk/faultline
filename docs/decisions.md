@@ -68,6 +68,9 @@ Without a retry, fallback or successful re-call in the trace, a passing run is `
 ### ADR-022 — Continue as a public open-source project (2026-12-04)
 The original deadline-driven schedule no longer applies. Requirement priorities in the PRD still do.
 
+### ADR-023 — Dashboard rebuilt in React (2026-12-04)
+Replaces Jinja + HTMX + Chart.js with React + Vite + TypeScript in `web/`. One frontend, two data sources with identical paths (`/data/*.json`): live from FastAPI, or static files for the hosted demo. Visual tokens come from a Stitch design system. Supersedes the UI part of ADR-008 (no second frontend stack).
+
 ### Readiness (2026-11-19)
 Have: Tavily key, Anthropic key, Bifrost installed. **Missing: Gemini AI Studio key** → non-Claude agent model must come from another Bifrost-supported non-Claude provider, or get the Gemini key (needed by Phase 2/3, not Phase 1).
 

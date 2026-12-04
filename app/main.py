@@ -28,7 +28,6 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="FaultLine", version=__version__, lifespan=lifespan)
-app.mount("/static", StaticFiles(directory=str(Path(__file__).parent / "dashboard" / "static")), name="static")
 app.include_router(dashboard_router)
 
 
@@ -96,3 +95,15 @@ def get_task(task_id: str):
     if task is None:
         raise HTTPException(status_code=404, detail="task not found")
     return task
+
+
+# The React dashboard (web/). Mounted last so it never shadows the API or data routes.
+WEB_DIST = Path(__file__).resolve().parents[1] / "web" / "dist"
+if (WEB_DIST / "index.html").is_file():
+    # The build ships demo data in dist/data; the live /data routes above take precedence over it.
+    app.mount("/", StaticFiles(directory=str(WEB_DIST), html=True), name="web")
+else:
+
+    @app.get("/")
+    def web_not_built():
+        return {"message": "Dashboard not built. Run: npm --prefix web ci && npm --prefix web run build"}

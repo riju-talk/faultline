@@ -76,26 +76,28 @@ def test_finalize_idempotent_and_resume_skips_done(exp):
     assert {r.id: r.completed_at for r in runs(eng, eid)} == before
 
 
-def test_dashboard_and_api_render(exp, monkeypatch):
+def test_dashboard_data_and_api(exp, monkeypatch):
     eng, eid, db = exp
     monkeypatch.setenv("DATABASE_URL", f"sqlite:///{db.as_posix()}")
     get_settings.cache_clear()
+    from app.dashboard.data import slug
     from app.main import app
 
     with TestClient(app) as c:
-        assert "SYNTHETIC" in c.get("/").text
-        page = c.get(f"/experiments/{eid}")
-        assert page.status_code == 200 and "SYNTHETIC RESULTS" in page.text and "heatmap" in page.text
+        listed = c.get("/data/index.json").json()["experiments"]
+        assert [(e["id"], e["synthetic"]) for e in listed] == [(eid, True)]
+        bundle = c.get(f"/data/experiments/{eid}.json").json()
+        assert bundle["report"]["counts"]["valid_complete"] == 8
+        assert "SYNTHETIC RESULTS" in bundle["markdown"] and "Limitations" in bundle["markdown"]
         rid = next(r.id for r in runs(eng, eid) if r.condition == "F3" and r.agent_id == "baseline_react")
+        run = c.get(f"/data/runs/{slug(rid)}.json").json()
+        assert run["synthetic"] and run["confirmed"] is True and run["control"]["condition"] == "C0"
+        assert run["events"][run["divergence"]]["type"] == "fault_injected"
+        assert not any(e["type"] == "fault_injected" for e in run["control"]["events"])
+        assert c.get("/data/experiments/nope.json").status_code == 404
+        assert c.get("/data/runs/nope.json").status_code == 404
         from urllib.parse import quote
-        t = c.get(f"/runs/{quote(rid, safe='')}")
-        assert t.status_code == 200 and "INJECTED FAULT" in t.text and "Counterfactual diff" in t.text
-        assert "INTERVENTION-CONFIRMED" in t.text
-        rep = c.get(f"/experiments/{eid}/report.md").text
-        assert "SYNTHETIC RESULTS" in rep and "Limitations" in rep
-        assert c.get(f"/api/experiments/{eid}/results").json()["counts"]["valid_complete"] == 8
         assert c.get(f"/api/runs/{quote(rid, safe='')}/events").json()[0]["type"] == "run_start"
-        assert c.get("/experiments/nope").status_code == 404
     get_settings.cache_clear()
 
 

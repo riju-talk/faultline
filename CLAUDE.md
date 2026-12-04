@@ -27,7 +27,7 @@ Read order: [docs/decisions.md](docs/decisions.md) (ADRs win) → [docs/prd.md](
 
 ## Stack
 
-Python 3.12, FastAPI, Pydantic, SQLite (SQLModel/SQLAlchemy), asyncio, httpx, pytest, pydantic-settings, Typer (CLI), Jinja2 + HTMX + Chart.js (UI).
+Python 3.12, FastAPI, Pydantic, SQLite (SQLModel/SQLAlchemy), asyncio, httpx, pytest, pydantic-settings, Typer (CLI), React + Vite + TypeScript in `web/` (UI, ADR-023).
 
 ## Doc conventions
 

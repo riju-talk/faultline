@@ -1,3 +1,7 @@
+## Implementation (ADR-023)
+
+React app in `web/`: Overview, Experiment comparison (heatmap, metrics, run filter, report download) and Trace (counterfactual diff). Data comes from `/data/*.json`.
+
 # Dashboard & CLI
 
 ## Dashboard (clarity, traceability, comparison — not a generic admin panel)

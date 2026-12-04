@@ -1,5 +1,0 @@
-{% extends "base.html" %}{% block title %}Report · FaultLine{% endblock %}
-{% block body %}
-<p><a href="/experiments/{{ rep.experiment.id }}">← comparison</a> · <a href="/experiments/{{ rep.experiment.id }}/report.md">raw markdown</a></p>
-<div class="panel"><pre style="border:0;background:none">{{ md }}</pre></div>
-{% endblock %}

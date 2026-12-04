@@ -18,6 +18,7 @@ Needs [uv](https://docs.astral.sh/uv/). Run from the repo root.
 uv sync --python 3.12
 uv run faultline corpus verify
 uv run faultline run --suite pilot --llm simulated   # 42 runs
+npm --prefix web ci && npm --prefix web run build    # React dashboard (needs Node 22+)
 uv run faultline serve                               # http://127.0.0.1:8000
 ```
 
@@ -85,4 +86,8 @@ Five small closed-world tasks; simulated faults, not observed production failure
 
 ```bash
 uv run pytest -q
+npm --prefix web run dev            # dashboard with hot reload; needs `faultline serve` running
+uv run python scripts/export_demo.py  # regenerate the hosted demo's data (synthetic)
 ```
+
+The dashboard is React + Vite in `web/`, with a visual system designed in Google Stitch.

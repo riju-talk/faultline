@@ -1,4 +1,6 @@
-# Vercel serves only the pre-built static demo.
+# Vercel builds only the React dashboard and its committed demo data.
 /*
-!/demo
+!/web
 !/vercel.json
+web/node_modules
+web/dist
