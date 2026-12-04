@@ -1,5 +1,7 @@
 # Testing Strategy
 
+> **Superseded 2026-12-04** by [experiments.md](experiments.md) section 12.
+
 An evaluation platform must itself be trustworthy.
 
 ## Unit

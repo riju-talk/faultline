@@ -32,7 +32,7 @@ At AirLLM's rate a run needing several hundred output tokens takes over an hour,
 
 ```
 uv run python scripts/run_local_models.py bench                      # speed per backend
-# `run` defaults to AirLLM with 2 agents at once (--backend, --parallel), one model server per agent
+# `run` defaults to Transformers with 2 agents at once (--backend, --parallel), one model server per agent
 uv run python scripts/run_local_models.py run --label pilot --seeds 1 --keep
 uv run python scripts/run_local_models.py run --label main --seeds 5
 uv run python scripts/run_local_models.py clean                      # delete all cached weights

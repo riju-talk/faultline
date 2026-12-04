@@ -1,5 +1,7 @@
 # Pre-Registration
 
+> **Superseded 2026-12-04** by [experiments.md](experiments.md) section 11.
+
 **Freeze this file (commit + hash it) BEFORE launching the main grid.** After freezing, add results only in a separate "Results addendum" section; never edit hypotheses. Status: **DRAFT — not frozen.**
 
 ## Hypotheses

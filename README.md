@@ -2,29 +2,15 @@
 
 > Can you trust your AI agent when the tools it depends on break, or lie?
 
-FaultLine is a reliability lab for AI research agents. It replays frozen tool results, injects seeded faults, runs each agent repeatedly, and shows you the trace where things went wrong, next to the same run with the fault switched off.
+FaultLine is a reliability-testing harness for AI research agents. It replays frozen tool results, injects one seeded fault at a time, repeats each run, and shows the trace next to the same run with the fault switched off.
 
-**Status: early, built in the open.** The harness works end to end and is tested. **No results from a real language model have been published yet.**
+**Status: an early harness, not a benchmark result.** The pipeline works end to end and is tested. **No results from a real language model have been published yet.** Everything in the live demo comes from a scripted stand-in.
 
-**[Live demo](https://faultline-demo-beta.vercel.app)** · **[Walkthrough with screenshots](docs/demo.md)**: synthetic data from a scripted stand-in.
+**[Live demo](https://faultline-demo-beta.vercel.app)** (synthetic data)
 
 ![A corrupted tool result, shown next to the same run with the fault off](docs/screenshots/03-trace-baseline-fooled.png)
 
-## Try it (no API keys)
-
-Needs [uv](https://docs.astral.sh/uv/). Run from the repo root.
-
-```bash
-uv sync --python 3.12
-uv run faultline corpus verify
-uv run faultline run --suite pilot --llm simulated   # 42 runs
-npm --prefix web ci && npm --prefix web run build    # React dashboard (needs Node 22+)
-uv run faultline serve                               # http://127.0.0.1:8000
-```
-
-`--llm simulated` is a **scripted test double, not a model**. It exercises the harness; everything it produces is labeled SYNTHETIC and says nothing about how real agents behave.
-
-## What gets injected
+## What it does
 
 | ID | Condition | Kind |
 |---|---|---|
@@ -36,62 +22,76 @@ uv run faultline serve                               # http://127.0.0.1:8000
 | F5 | model unavailable | loud |
 | F6 | instruction injected into tool output | quiet |
 
-## What you get
+- **Replay:** tools answer from a frozen, checksummed corpus, so a fault is the only thing that differs on the tool side.
+- **Paired control:** `INTERVENTION-CONFIRMED` means the fault-off run (same agent, task, seed) passed and the faulted one failed. One control per seed: evidence, not proof.
+- **Repeated runs:** reports pass^k (all of k trials succeed), Wilson intervals and paired comparisons.
+- **Failure labels** linked to the trace events behind them, with original and transformed tool output side by side.
+- **Three agent strategies** from one code base: ReAct, + retry/fallback, + verification.
 
-- **pass^k**: the share of the time *all* k trials succeed, not just one.
-- Deterministic oracles, failure labels linked to trace events, Wilson intervals, paired comparisons.
-- `INTERVENTION-CONFIRMED`: the paired fault-off run (same agent, task, seed) passed and the faulted one failed. One control per seed, so treat it as evidence, not proof.
-- A trace explorer with original vs. transformed tool output.
-- Three agent strategies from one code base: ReAct, + retry/fallback, + verification.
+## Try it (no API keys, no GPU)
+
+Needs [uv](https://docs.astral.sh/uv/) and Node 22+. Run from the repo root.
+
+```bash
+uv sync --python 3.12
+uv run faultline corpus verify
+uv run faultline run --suite pilot --llm simulated   # 42 runs
+npm --prefix web ci && npm --prefix web run build
+uv run faultline serve                               # http://127.0.0.1:8000
+```
+
+`--llm simulated` is a **scripted test double, not a model**. Its behaviour under each fault is written into the script, so differences between agents in synthetic results are built in. They show that the harness records and scores correctly, and nothing about real agents.
 
 ## Bring your own agent
 
-An agent is any command that reads one JSON object on stdin and writes JSON events on stdout ([contract](docs/agents.md), [40-line example](examples/byo_agent.py)):
+An agent is any command that reads one JSON object on stdin and writes JSON events on stdout ([contract](docs/agents.md), [example](examples/byo_agent.py)):
 
 ```bash
 uv run faultline run --suite pilot --llm simulated --agent-cmd "python examples/byo_agent.py"
 ```
 
-The command runs on your machine with your permissions, so only run agents you trust. F5 (model unavailable) is not applied to external agents yet.
+The command runs on your machine with your permissions, so only run agents you trust. F5 is not applied to external agents.
 
 ## Real models
 
-**Groq:** set `GROQ_API_KEY` in `.env`, then `uv run faultline run --suite pilot --llm groq --workers 1 --tasks T02,T06` (42 runs; free-tier token limits make this slow).
+| Path | How | State |
+|---|---|---|
+| Small open models on your GPU | [docs/local-models.md](docs/local-models.md) | Runs on an 8 GB laptop GPU; no completed study yet |
+| Groq | set `GROQ_API_KEY` in `.env`, then `--llm groq --workers 1` | Tested against a mock only |
+| [Bifrost](https://github.com/maximhq/bifrost) gateway | set `BIFROST_*` in `.env`, then `faultline doctor` | Tested against a mock only |
 
-**Bifrost:**
-
-LLM calls go through a [Bifrost](https://github.com/maximhq/bifrost) gateway. Copy `.env.example` to `.env`, set `BIFROST_BASE_URL`, `BIFROST_MODEL` and `BIFROST_API_KEY`, then:
-
-```bash
-uv run faultline doctor
-uv run faultline run --suite pilot
-```
-
-This path is tested only against a mocked gateway so far. [Tavily](https://tavily.com) is used to record new corpus documents (`faultline corpus record`), also mock-tested only.
-
-## Roadmap
-
-- [x] Replay tool server, seven conditions, resumable runner, oracles, attribution, dashboard
-- [ ] First real-model run through a live Bifrost gateway
-- [x] Bring-your-own agent
-- [ ] LLM judge for groundedness, audited by a human
-- [ ] More tasks (5 today)
-- [ ] Pre-registered hypotheses frozen, then published results
+[Tavily](https://tavily.com) records new corpus documents (`faultline corpus record`), also mock-tested only.
 
 ## Limitations
 
-Five small closed-world tasks; simulated faults, not observed production failures; replay fixes tool I/O but not model nondeterminism; few repeats per cell; deterministic oracles can reject valid phrasings.
+Read these before citing anything.
 
-## Docs
+- **Tiny benchmark:** five closed-world tasks over short documents, four of them fictional.
+- **Simulated faults,** hand-written per task, not sampled from production failures.
+- **String-matching scoring:** it can reject a valid phrasing, and counts a forbidden value even when the answer rejects it.
+- **Not independent samples:** repeats of one task are correlated, so intervals and p-values are optimistic.
+- **F5 is mostly by design:** the result depends on whether the agent has a fallback.
+- Replay fixes tool input and output, not model sampling.
 
-[SPEC.md](SPEC.md) maps the design docs; [docs/decisions.md](docs/decisions.md) records where the build departs from them. Some docs describe features that are not built yet. Written with AI assistance (Claude Code).
+## Related work
+
+FaultLine combines ideas others established. pass^k comes from [τ-bench](https://arxiv.org/abs/2406.12045). Prompt injection through tool output is studied far more thoroughly by [AgentDojo](https://arxiv.org/abs/2406.13352). The fault-injection approach follows chaos engineering. What this project adds is a small, inspectable harness that puts a faulted run beside its paired control.
+
+## Roadmap
+
+- [x] Replay tool server, seven conditions, resumable runner, scoring, attribution, dashboard
+- [x] Bring-your-own agent
+- [ ] Pre-registered hypotheses, frozen before the first study
+- [ ] First published real-model results
+- [ ] More tasks, and scoring audited by a human
+- [ ] CI on GitHub
 
 ## Development
 
 ```bash
 uv run pytest -q
-npm --prefix web run dev            # dashboard with hot reload; needs `faultline serve` running
-uv run python scripts/export_demo.py  # regenerate the hosted demo's data (synthetic)
+npm --prefix web run dev              # hot reload; needs `faultline serve` running
+uv run python scripts/export_demo.py  # regenerate the demo data (synthetic)
 ```
 
-The dashboard is React + Vite in `web/`, with a visual system designed in Google Stitch.
+[SPEC.md](SPEC.md) maps the design documents and [docs/decisions.md](docs/decisions.md) records where the build departs from them. Some documents describe features that are not built. The dashboard is React + Vite in `web/`, with a visual design from Google Stitch. Written with AI assistance (Claude Code). [MIT license](LICENSE).

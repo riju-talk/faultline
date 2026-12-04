@@ -1,5 +1,7 @@
 # Benchmark Suite
 
+> **Superseded 2026-12-04** by [dataset.md](dataset.md).
+
 Eight tasks: small enough to build and audit by hand, diverse enough to expose different failure modes. Define task-specific success criteria **before** running experiments.
 
 | ID | Title | Goal | Tests | Oracle |

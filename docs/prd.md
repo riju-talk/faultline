@@ -1,91 +1,103 @@
-# Product Requirements Document (PRD)
+# Product Requirements and Phases
 
-**Product:** FaultLine · **Version:** 2.0 (reconciles SPEC v1 + Research & Build Plan v2) · **Owner:** solo builder + Claude Code
+**Version 3.0, 2026-12-04.** Replaces PRD 2.0 (in git history), `roadmap.md` and `plan-v2.md`.
+Companions: [experiments.md](experiments.md) (methodology and QA), [dataset.md](dataset.md).
+Status words used throughout: **Built** (in the code and tested), **Partial**, **Planned**.
 
-## 1. One-liner
+## 1. Product
 
-*Benchmark the agent, not the model.* FaultLine is a framework-independent reliability laboratory: run any research agent against frozen tasks under seeded tool faults, and get **pass^k under stress, cost-per-success, and intervention-confirmed failure diagnoses**.
+> A small, inspectable lab for small local agents: paired fault-off controls, every trace browsable, and for each
+> fault, whether the evidence to catch it was visible **before** the agent relied on it.
 
-## 2. Problem & differentiation
+FaultLine is an early open-source harness. It is not a new benchmark and makes no claim about frontier models.
 
-Agents look great on clean runs ("90% success") but fail when tools time out, rate-limit, rank badly, or return plausible-wrong data. FaultLine's focus: **seeded, repeated, counterfactual fault experiments**, with attribution checked against a paired run where the fault is off.
+**Problem.** An agent that works on clean tool output can fail quietly when a tool times out or returns a plausible
+wrong value. A single success rate does not show where or why.
 
-## 3. Users & jobs-to-be-done
+**Prior work.** Tool-fault testing is an active area (for example arXiv 2606.05806, 2610.11514, 2611.20711,
+2611.28341); pass^k comes from τ-bench (2406.12045); injection through tool output is covered by AgentDojo
+(2406.13352). FaultLine's contribution is a small, reproducible, browsable setup.
 
-| Persona | Job |
+## 2. Users
+
+| Who | Needs |
 |---|---|
-| Agent developer | "Show me where my agent breaks when tools break, and why." |
-| Evaluation researcher | "Give me reproducible, paired, uncertainty-aware comparisons." |
-| Skeptical reader | "Let me verify claims offline in one command and see a convincing trace." |
+| Agent developer | See where their own agent breaks, and the trace that shows it |
+| Agent or safety researcher | Reproducible paired runs, stated limits, raw traces |
+| Skeptical reader | Check a claim against the stored trace without running anything |
 
-## 4. Goals / non-goals
+## 3. Goals and non-goals
 
-**Goals (ranked):** (1) trustworthy, reproducible experiment; (2) the trace explorer with counterfactual diff (hero); (3) clear multi-metric comparison; (4) genuine Bifrost + Tavily integration; (5) framework independence demonstrated.
-**Non-goals:** see [product.md](product.md). Also: no composite score, no model leaderboard, no auth, no Postgres/Celery/Redis, no second frontend stack.
+Goals, in order: (1) numbers that can be trusted; (2) a trace view that explains a failure; (3) reliability metrics
+in vocabulary others use; (4) bring-your-own agent.
 
-## 5. Requirements — ranked (MoSCoW)
+Non-goals: model leaderboard, single composite score, claims about production failures, user accounts, distributed
+scheduling, agent sandboxing beyond a subprocess with a timeout.
 
-Priority reasoning: the demo story is *clean vs poisoned replay → counterfactual diff → heatmap → one-command reproduction*. Anything not serving that story or the integrity of the numbers is demoted.
+## 4. Requirements
 
-### MUST (ship-blocking)
+| ID | Requirement | Priority | Status |
+|---|---|---|---|
+| R1 | Frozen, checksummed corpus and task definitions | Must | Built (5 tasks) |
+| R2 | Seeded fault injection at the tool boundary; originals kept | Must | Built |
+| R3 | Agents as subprocesses over a JSON contract; bring-your-own | Must | Built |
+| R4 | Event stream per run, resumable experiments | Must | Built |
+| R5 | Deterministic scoring; harness errors excluded from rates | Must | Built |
+| R6 | pass^k, Wilson intervals, paired McNemar, failure labels | Must | Built |
+| R7 | Paired fault-off control per faulted run | Must | Built (one control per seed) |
+| R8 | Dashboard: overview, experiment, trace diff, model comparison | Must | Built; comparison page never populated with real data |
+| R9 | Real model results | Must | Partial: local pipeline runs, no completed study |
+| R10 | Reliability metrics (consistency, robustness, predictability, safety proxies) | Must | Planned |
+| R11 | Evidence-timing labels (pre, late, absent) with a hand audit | Must | Planned |
+| R12 | Pre-registration frozen and committed before the main run | Must | Planned |
+| R13 | "Answer correct" reported beside strict success | Must | Planned |
+| R14 | CI on GitHub | Should | Written, not pushed (token lacks `workflow` scope) |
+| R15 | Spotlighting agent (marks tool text untrusted) | Must (D3) | Planned |
+| R16 | Publish as an Inspect eval | Could | Planned |
+| R17 | LLM judge | Won't (this release) | ADR-006 superseded by ADR-027 (D5) |
 
-| ID | Requirement | Source |
-|---|---|---|
-| M1 | Frozen task registry T01–T08 with deterministic oracles + per-task fault scripts, corpus committed to repo | spec §9, plan §3.1 |
-| M2 | AgentContract: agent = subprocess; JSONL events on stdout; tools via local HTTP; model via Bifrost OpenAI-compatible endpoint | plan §4 |
-| M3 | Three agent strategies from one codebase via config flags (ReAct / +retry / +verify) | plan §5 |
-| M4 | Content-addressed cassettes; replay default; offline, no keys | spec §7, plan §4 |
-| M5 | Seeded fault middleware wrapping the **tool executor only**; C0, F1–F4; injection log; originals untouched | spec §8, plan §3.2 |
-| M6 | Canonical event stream persisted to SQLite; per-run checkpoint/resume | spec §13, plan §4 |
-| M7 | Deterministic oracle scoring; harness errors excluded from denominators | spec §11, §18 |
-| M8 | Metrics: success, pass@1, **pass^k**, Wilson/bootstrap CIs, cost-per-success, silent-failure, recovery, degradation | plan §3.3 |
-| M9 | Attribution decision tree with evidence links + **counterfactual re-run → INTERVENTION-CONFIRMED** | plan §3.4 |
-| M10 | Bifrost carries *all* LLM traffic (agents + judge), VKs with budgets, metadata for correlation | plan §4 |
-| M11 | Tavily genuinely used (recording phase + live mode behind adapter) | spec §5.3 |
-| M12 | Trace explorer with injection markers + counterfactual diff | spec §16 |
-| M13 | Compare page (heatmap agent × condition, pass^k, cost-per-success, paired deltas) | plan §6 |
-| M14 | `faultline run --suite full --replay --seed 42` reproduces numbers offline | plan §5 |
-| M15 | Pre-registration frozen before the main grid; results report all conditions | plan §3.5 |
-| M16 | README with methodology + limitations; no fabricated/unmarked-synthetic data | spec §22 |
+## 5. What "done" means for the next release
 
-### SHOULD
+1. A committed pre-registration that predates every main-run result.
+2. At least two models that passed the clean gate, all cells complete.
+3. Metrics, evidence-timing labels and audit agreement published with traces.
+4. README, site and data agree; synthetic data stays labelled.
 
-| ID | Requirement |
-|---|---|
-| S1 | Claude judge (temp 0, pinned model, bounded evidence packet, archived) for groundedness; 10% human audit + agreement rate |
-| S2 | One external-framework adapter (LangGraph or OpenAI Agents SDK) + 40-line `byo_agent.py` |
-| S3 | McNemar paired agent comparison |
-| S4 | `/report` page + JSON export |
-| S5 | `faultline doctor`, `tasks validate`, `cassettes verify` |
-| S6 | Pinned price catalog via Bifrost custom pricing |
+## 6. Phases
 
-### COULD
+Each phase ends with tests, a short report, and a stop for review.
 
-OTel export from Bifrost · Bifrost dashboard side-by-side shot · retry-efficiency chart · dark-mode polish · TRAIL category mapping column.
+| Phase | Work | Exit criteria | State |
+|---|---|---|---|
+| 0 Harness | Replay, faults, agents, scoring, dashboard, local models | Tests pass | **Done** |
+| A Metrics | Compute section 4 metrics from stored events | Unit tests match hand-worked values | Next |
+| B Dataset | 8 to 10 tasks, easier single-hop ones, counter-evidence present or absent by design | Validator passes; each task reviewed by a person | Planned |
+| C Gate | Clean runs only, every model, 5 repeats | Keep models with clean answer-correct rate ≥ 40% | Planned |
+| D Evidence timing | Annotate counter-evidence; label runs; audit 30 traces by hand | Agreement reported | Planned |
+| E Freeze | Pre-registration committed | Commit exists before main run | Planned |
+| F Main run | Full grid, one agent at a time unless two is measured faster. Small with 8 tasks: 1,200 runs, about 10 to 20 h at the 30 to 60 s per run seen in trials (old tasks; re-measure at the gate) | All cells complete or reported missing | Planned |
+| G Publish | Results, traces, site, README | Section 5 met | Planned |
 
-### WON'T (this release)
+## 7. Constraints
 
-Distributed scheduler · user accounts · PostgreSQL · arbitrary user-supplied agent sandboxing beyond subprocess + timeout · ML-based diagnosis · composite scores.
-
-## 6. Success metrics 
-
-- Smoke grid (60 runs) passes; full grid (600 runs) completes with checkpoint/resume.
-- Replay of the full suite is bit-identical in **tool inputs/outputs**; remaining LLM nondeterminism documented.
-- ≥10% judge verdicts human-audited, agreement reported.
-- A reader can run one command, offline, and see the same tables.
-- Demo shows at least one `TOOL_TRUST_FAILURE, INTERVENTION-CONFIRMED` trace from real stored data.
-
-## 7. Constraints & assumptions
-
-- Solo builder, ~3 working days; Claude Code quota is limited → spec-first, large coherent scaffolds, small phase gates.
-- Budget cap $30 (agents ≈ $3–8, judge ≈ $10–20, Tavily ≈ 200–400 credits) — enforced by VK budgets + provider console.
-- Agents run on a non-Claude model (Gemini Flash-class) because the judge is Claude (self-preference bias ◇).
-- Bifrost/Tavily API details unverified until [integrations.md](integrations.md) is filled in.
+One maintainer; an RTX 5050 laptop GPU with 8 GB; no paid API assumed. Run time is the binding limit.
 
 ## 8. Risks
 
-See [open-questions.md](open-questions.md) (risk register).
+| Risk | Response |
+|---|---|
+| Small models fail clean tasks, so fault effects cannot be measured | Gate (phase C); a larger quantised model is decision D4 |
+| String scoring misjudges answers | Hand audit; report disagreements |
+| Evidence timing detected by string match is unreliable | Audit a sample; report undecidable cases |
+| Long runs interrupted | Resumable; experiment id recorded before the run starts |
+| Work is not novel | Say so; position as a small inspectable lab |
 
-## 9. Out-of-scope honesty
+## 9. Decisions (made by the maintainer, 2026-12-05; ADR-027)
 
-Simulated faults ≠ real-world faults; n=5 seeds is small; closed-world corpus ≠ open web; LLM nondeterminism persists under tool replay. All stated in README/report.
+| ID | Question | Decision |
+|---|---|---|
+| D1 | Accept the positioning in section 1? | Accepted |
+| D2 | Study size: Small (1,200 runs) or Medium (2,880)? | Small |
+| D3 | Add a spotlighting agent? | Yes; it replaces `retry_backoff` in Small |
+| D4 | May the gate pull in a 3 to 8B model in 4-bit? (new download) | Yes, only if the gate fails, after the maintainer approves the model name and size |
+| D5 | Supersede ADR-006 (Claude judge) and "Bifrost primary" for this release? | Yes: deterministic scoring plus a 30-trace hand audit; the judge stays a later option |

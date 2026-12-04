@@ -147,3 +147,11 @@ def test_intervention_confirmed():
 ])
 def test_mentions_matches_whole_tokens(term, text, expected):
     assert mentions(term, text) is expected
+
+
+def test_parse_action_takes_first_object_only():
+    from app.agents.react_core import parse_action
+
+    reply = 'Sure:\n{"action": "extract", "doc_id": "a{1}"}\n{"action": "final"}\n\nObservations: {made up'
+    assert parse_action(reply) == {"action": "extract", "doc_id": "a{1}"}
+    assert parse_action("no json here {") is None

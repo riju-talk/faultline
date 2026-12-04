@@ -45,6 +45,10 @@ MODELS = {
 }
 
 
+# Copies of each model that fit in 8 GB VRAM at once (a second copy that spills to system RAM is far slower).
+MAX_COPIES = {"qwen": 2, "smollm": 1, "granite": 1, "falcon": 1, "phi": 2}
+
+
 def full_revision(repo: str, prefix: str) -> str:
     r = httpx.get(f"https://huggingface.co/api/models/{repo}/revision/{prefix}", timeout=30)
     r.raise_for_status()
@@ -105,38 +109,52 @@ def run(args) -> None:
     engine = make_engine(settings.database_url)
     init_db(engine)
     state = json.loads(STATE.read_text()) if STATE.exists() else {}
+    failed = []
     for key in args.models:
-        repo, prefix, four_bit = MODELS[key]
-        revision = full_revision(repo, prefix)
-        slot = f"{args.label}:{key}"
-        print(f"[{key}] loading {repo}", flush=True)
-        servers: list[subprocess.Popen] = []
         try:
-            ports = [PORT + i for i in range(args.parallel)]
-            for port in ports:  # one after another: the first downloads, the rest reuse the cache
-                servers.append(start_server(key, args.backend, revision, port))
-            urls = [f"http://127.0.0.1:{port}" for port in ports]
-            llm_cfg = {"mode": "local", "base_url": urls[0], "base_urls": urls, "model": repo, "revision": revision,
-                       "backend": args.backend, "quantization": "4bit-nf4" if four_bit else "fp16",
-                       "temperature": args.temperature, "max_new_tokens": 512, "timeout_s": 900}
-            t0 = time.time()
-            exp_id = run_experiment(
-                engine, settings, name=f"{args.label}-{key}", suite="full", llm_cfg=llm_cfg, workers=args.parallel,
-                tasks=args.tasks, conditions=args.conditions, n_seeds=args.seeds, resume=state.get(slot),
-                progress=lambda d, t: print(f"[{key}] {d}/{t} runs ({(time.time() - t0) / d:.0f}s each)", flush=True)
-                if d % 5 == 0 or d == t else None)
-            state[slot] = exp_id
-            STATE.write_text(json.dumps(state, indent=2))
-        finally:
-            for server in servers:
-                server.terminate()
-                server.wait(timeout=60)
-        with Session(engine) as s:
-            status = s.get(Experiment, exp_id).status
-            errors = len(list(s.exec(select(Run).where(Run.experiment_id == exp_id, Run.status == "harness_error"))))
-        print(f"[{key}] experiment {exp_id}: {status}, {errors} harness errors")
-        if status == "complete" and not errors and not args.keep:  # otherwise rerun resumes; weights stay
-            clean(key)
+            run_model(key, args, settings, engine, state)
+        except Exception as exc:  # one model failing must not stop the others; rerun to resume it
+            failed.append(key)
+            print(f"[{key}] FAILED: {type(exc).__name__}: {exc}", flush=True)
+    if failed:
+        raise SystemExit(f"failed models: {failed} (rerun the same command to resume)")
+
+
+def run_model(key: str, args, settings, engine, state: dict) -> None:
+    parallel = min(args.parallel, MAX_COPIES[key])
+    repo, prefix, four_bit = MODELS[key]
+    revision = full_revision(repo, prefix)
+    slot = f"{args.label}:{key}"
+    if slot not in state:  # recorded BEFORE running, so an interrupted run can be resumed
+        state[slot] = f"exp-{time.strftime('%Y%m%d-%H%M%S', time.gmtime())}-{key}"
+        STATE.write_text(json.dumps(state, indent=2))
+    exp_id = state[slot]
+    print(f"[{key}] loading {repo} -> {exp_id}", flush=True)
+    servers: list[subprocess.Popen] = []
+    try:
+        ports = [PORT + i for i in range(parallel)]
+        for port in ports:  # one after another: the first downloads, the rest reuse the cache
+            servers.append(start_server(key, args.backend, revision, port))
+        urls = [f"http://127.0.0.1:{port}" for port in ports]
+        llm_cfg = {"mode": "local", "base_url": urls[0], "base_urls": urls, "model": repo, "revision": revision,
+                   "backend": args.backend, "quantization": "4bit-nf4" if four_bit else "fp16",
+                   "temperature": args.temperature, "max_new_tokens": 1024, "token_budget": args.token_budget, "timeout_s": 900}
+        t0 = time.time()
+        run_experiment(
+            engine, settings, name=f"{args.label}-{key}", suite="full", llm_cfg=llm_cfg, workers=parallel,
+            tasks=args.tasks, conditions=args.conditions, n_seeds=args.seeds, resume=exp_id,
+            progress=lambda d, t: print(f"[{key}] {d}/{t} runs ({(time.time() - t0) / d:.0f}s each)", flush=True)
+            if d % 5 == 0 or d == t else None)
+    finally:
+        for server in servers:
+            server.terminate()
+            server.wait(timeout=60)
+    with Session(engine) as s:
+        status = s.get(Experiment, exp_id).status
+        errors = len(list(s.exec(select(Run).where(Run.experiment_id == exp_id, Run.status == "harness_error"))))
+    print(f"[{key}] experiment {exp_id}: {status}, {errors} harness errors")
+    if status == "complete" and not errors and not args.keep:  # otherwise rerun resumes; weights stay
+        clean(key)
 
 
 def main() -> None:
@@ -146,12 +164,13 @@ def main() -> None:
     ap.add_argument("action", choices=["bench", "run", "clean"])
     ap.add_argument("--models", type=csv, default=list(MODELS))
     ap.add_argument("--backends", type=csv, default=["transformers", "airllm"], help="bench only")
-    ap.add_argument("--backend", choices=["transformers", "airllm"], default="airllm", help="run only")
+    ap.add_argument("--backend", choices=["transformers", "airllm"], default="transformers", help="run only; airllm is far too slow for a grid")
     ap.add_argument("--parallel", type=int, default=2, help="agents run at once, each with its own model server")
     ap.add_argument("--timeout", type=int, default=1800, help="bench only, seconds per backend")
     ap.add_argument("--tasks", type=csv, default=None)
     ap.add_argument("--conditions", type=csv, default=None)
     ap.add_argument("--seeds", type=int, default=5)
+    ap.add_argument("--token-budget", type=int, default=24000, help="total tokens per run, all agents alike")
     ap.add_argument("--temperature", type=float, default=0.7)
     ap.add_argument("--label", default="pilot")
     ap.add_argument("--keep", action="store_true", help="keep model weights after the run")

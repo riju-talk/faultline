@@ -32,7 +32,7 @@ No Celery/Redis/Postgres/second frontend. ORM: **SQLModel** (v2 names it).
 v2 wrote T1–T8; v1 wrote T01–T08. Use T01–T08. Task content follows v2 table.
 
 ### ADR-010 — Pre-registration frozen before main grid
-[pre-registration.md](pre-registration.md). Contradicting results are reported.
+[experiments.md](experiments.md) section 11 (was pre-registration.md). Contradicting results are reported.
 
 ### ADR-011 — Project name: FaultLine
 Already the repo/directory name; v2's alternatives (AgentCrucible, TrialRun) dropped unless user objects.
@@ -97,6 +97,18 @@ See [open-questions.md](open-questions.md) §A.
 seed per call; oracles match whole tokens instead of substrings, changed before any real data was collected.
 **Alternatives:** hosted APIs (Groq, Bifrost) remain supported. **Deviation:** agents are no longer limited to
 hosted non-Claude models, and temperature is not 0 for these runs.
+
+### ADR-026 — Consolidate plans into three documents
+**Context:** plans were spread over seven documents that disagreed. **Decision:** prd.md (product, phases),
+experiments.md (methodology, QA) and dataset.md are current; the older files carry a superseded note and are kept.
+**Deviation:** reading order in CLAUDE.md still starts with decisions.md and prd.md, which remains correct; its
+phase pointer now names prd.md §6.
+
+### ADR-027 — Next-study decisions D1 to D5 (2026-12-05)
+**Decision (maintainer):** positioning as a small inspectable lab; Small study (1,200 runs); a spotlighting agent
+replaces `retry_backoff` in it; a 3 to 8B 4-bit model may be added only if the gate fails and only after approval of
+name and size; **supersedes ADR-006** for this release: no LLM judge, deterministic scoring plus a 30-trace hand
+audit. **Deviation:** CLAUDE.md updated (judge, primary gateway). Details in prd.md section 9.
 
 ## Template
 

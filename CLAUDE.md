@@ -1,14 +1,14 @@
 # CLAUDE.md — Working Agreement for FaultLine
 
-FaultLine is a framework-independent reliability-testing platform for AI research agents (controlled fault injection, deterministic tool replay, repeated-run evaluation, trace inspection). Bifrost = LLM gateway (primary). Tavily = research retrieval (secondary). Start at [SPEC.md](SPEC.md); details live in [docs/](docs/README.md).
+FaultLine is a framework-independent reliability-testing platform for AI research agents (controlled fault injection, deterministic tool replay, repeated-run evaluation, trace inspection). Models: local open models (current study), Groq or the Bifrost gateway. Tavily = research retrieval (optional). Start at [SPEC.md](SPEC.md); details live in [docs/](docs/README.md).
 
 ## Precedence & context
 
-Read order: [docs/decisions.md](docs/decisions.md) (ADRs win) → [docs/prd.md](docs/prd.md) → topic docs. Headline metric is **pass^k**, agents are subprocesses speaking JSONL, faults wrap the tool executor only, judge is Claude and agents are non-Claude. Ask the user about anything in [docs/open-questions.md](docs/open-questions.md) §A before depending on it.
+Read order: [docs/decisions.md](docs/decisions.md) (ADRs win) → [docs/prd.md](docs/prd.md) → topic docs. Headline metric is **pass^k**, agents are subprocesses speaking JSONL, faults wrap the tool executor only, scoring is deterministic with a hand audit (no LLM judge this release, ADR-027). Ask the user about anything in [docs/open-questions.md](docs/open-questions.md) §A before depending on it.
 
 ## How to work
 
-- **Phase-gated.** Implement only the phase the user asks for ([docs/roadmap.md](docs/roadmap.md)). After each phase: run tests, show repo structure, explain key decisions, list deviations from spec, then **wait**.
+- **Phase-gated.** Implement only the phase the user asks for ([docs/prd.md](docs/prd.md) §6; `roadmap.md` is superseded). After each phase: run tests, show repo structure, explain key decisions, list deviations from spec, then **wait**.
 - **Vertical slice first.** One task flowing agent → tool → events → evaluation → UI beats many disconnected modules.
 - **Inspect before modifying.** Read the repo and relevant docs first. No empty placeholder modules.
 - **Verify integrations.** Do not guess Bifrost or Tavily endpoints, auth, or request formats — check current official docs and record findings in [docs/integrations.md](docs/integrations.md).

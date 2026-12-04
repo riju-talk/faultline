@@ -61,15 +61,15 @@ class ToolClient:
 
 
 def parse_action(text: str) -> dict | None:
-    try:
-        return json.loads(text)
-    except ValueError:
-        m = re.search(r"\{.*\}", text, re.S)
-        if m:
-            try:
-                return json.loads(m.group(0))
-            except ValueError:
-                return None
+    """The FIRST complete JSON object in the reply. Models often keep writing (more actions, invented
+    observations); only the first action is theirs to take."""
+    decoder = json.JSONDecoder()
+    for m in re.finditer(r"\{", text):
+        try:
+            value, _ = decoder.raw_decode(text, m.start())
+        except ValueError:
+            continue
+        return value if isinstance(value, dict) else None
     return None
 
 
@@ -155,7 +155,7 @@ def main() -> int:
         return f"OBSERVATION extract {d['doc_id']}:\n{d['text']}"
 
     def do_verify(draft: dict) -> str:
-        q = (draft.get("answer") or task.question)[:200]
+        q = str(draft.get("answer") or task.question)[:200]  # a model may answer with an object
         r = tools.call("search", {"query": q})
         sources = []
         if r["ok"]:
@@ -171,8 +171,9 @@ def main() -> int:
         res = call_llm()
         if res is None:
             return 0
-        messages.append({"role": "assistant", "content": res.content})
         act = parse_action(res.content)
+        # Keep only the action taken in the history; the raw reply is preserved in the llm_response event.
+        messages.append({"role": "assistant", "content": json.dumps(act) if act and "action" in act else res.content})
         if not act or "action" not in act:
             emit("agent_message", {"kind": "format_error"})
             messages.append({"role": "user", "content": "TOOL_ERROR format: reply with one valid JSON action."})

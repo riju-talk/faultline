@@ -1,5 +1,7 @@
 # Roadmap
 
+> **Superseded 2026-12-04** by [prd.md](prd.md) section 6.
+
 One step at a time; each ends with tests and a short report. Requirements: [prd.md](prd.md).
 
 ## Done

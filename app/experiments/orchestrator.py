@@ -76,6 +76,11 @@ def run_experiment(engine: Engine, settings: Settings, *, name: str, suite: str,
     missing = [t for t in t_ids if t not in reg.tasks]
     if missing:
         raise RuntimeError(f"unknown tasks: {missing}")
+    if llm_cfg.get("token_budget"):  # same for every agent; recorded under "budgets"
+        for t in t_ids:
+            task = reg.tasks[t]
+            reg.tasks[t] = task.model_copy(update={"constraints": task.constraints.model_copy(
+                update={"max_tokens": int(llm_cfg["token_budget"])})})
     synthetic = llm_cfg["mode"] == "simulated"
     exp_id = resume or f"exp-{datetime.now(timezone.utc):%Y%m%d-%H%M%S}"
     corpus_root = settings.corpus_dir

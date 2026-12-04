@@ -7,10 +7,30 @@ backend airllm keeps one layer on the GPU and streams the rest from disk; transf
 """
 import argparse
 import json
+import os
 import time
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 import torch
+
+
+def pin_cpu():
+    """Optional (Windows): LLM_CPU_MASK=0xFFFF keeps generation on the performance cores of a hybrid CPU.
+    Generation is bound by one CPU thread, so a slow core halves the speed."""
+    mask = os.environ.get("LLM_CPU_MASK")
+    if not mask or os.name != "nt":
+        return
+    import ctypes
+    from ctypes import wintypes
+
+    k = ctypes.WinDLL("kernel32", use_last_error=True)
+    k.GetCurrentProcess.restype = wintypes.HANDLE
+    k.SetProcessAffinityMask.argtypes = [wintypes.HANDLE, ctypes.c_size_t]
+    k.SetPriorityClass.argtypes = [wintypes.HANDLE, wintypes.DWORD]
+    handle = k.GetCurrentProcess()
+    k.SetPriorityClass(handle, 0x8000)  # above normal
+    if not k.SetProcessAffinityMask(handle, int(mask, 0)):
+        raise OSError(f"could not apply LLM_CPU_MASK={mask}")
 
 
 def load(args):
@@ -34,6 +54,30 @@ def load(args):
     return model, AutoTokenizer.from_pretrained(path), "cuda:0"
 
 
+def has_json_object(text: str) -> bool:
+    start = text.find("{")
+    if start < 0:
+        return False
+    try:
+        json.JSONDecoder().raw_decode(text, start)
+        return True
+    except ValueError:
+        return False
+
+
+def stop_after_action(tok, prompt_len):
+    """Stop generating once the first JSON object is closed; anything after it is discarded anyway."""
+    from transformers import StoppingCriteria, StoppingCriteriaList
+
+    class FirstObject(StoppingCriteria):
+        def __call__(self, input_ids, scores, **_):
+            new = input_ids[0, prompt_len:]
+            done = bool(len(new)) and "}" in tok.decode(new[-1:]) and has_json_object(tok.decode(new, skip_special_tokens=True))
+            return torch.full((input_ids.shape[0],), done, dtype=torch.bool, device=input_ids.device)
+
+    return StoppingCriteriaList([FirstObject()])
+
+
 def make_generate(model, tok, device, max_new_tokens):
     def generate(messages, temperature, seed):
         # Some chat templates reject a system role; fold it into the first user turn instead.
@@ -51,6 +95,7 @@ def make_generate(model, tok, device, max_new_tokens):
             kwargs.update(do_sample=True, temperature=temperature, top_p=0.95)
         else:
             kwargs.update(do_sample=False)
+        kwargs["stopping_criteria"] = stop_after_action(tok, ids.shape[1])
         with torch.inference_mode():
             out = model.generate(ids, **kwargs)
         new = out.sequences[0][ids.shape[1]:]
@@ -95,9 +140,10 @@ def main():
     ap.add_argument("--backend", choices=["airllm", "transformers"], default="transformers")
     ap.add_argument("--four-bit", action="store_true")
     ap.add_argument("--port", type=int, default=8077)
-    ap.add_argument("--max-new-tokens", type=int, default=512)
+    ap.add_argument("--max-new-tokens", type=int, default=1024)
     ap.add_argument("--bench", action="store_true")
     args = ap.parse_args()
+    pin_cpu()
     model, tok, device = load(args)
     if args.bench:
         generate = make_generate(model, tok, device, 48)

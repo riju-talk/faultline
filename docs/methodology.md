@@ -1,5 +1,7 @@
 # Methodology
 
+> **Superseded 2026-12-04** by [experiments.md](experiments.md).
+
 ## Experiment design
 
 Full target: 3 agents × 8 tasks × 5 conditions (C0, F1–F4) × 5 seeds = **600 runs**. A target, not a prerequisite for a usable prototype.
