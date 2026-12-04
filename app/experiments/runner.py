@@ -105,7 +105,8 @@ def execute_run(spec: RunSpec, server: ToolServer) -> RunOutcome:
         assert proc.stdin
         proc.stdin.write(agent_in.model_dump_json())
         proc.stdin.close()
-        proc.wait(timeout=task.constraints.timeout_seconds)
+        # Real providers throttle; their waiting time must not count against the agent (config records it).
+        proc.wait(timeout=spec.llm_cfg.get("timeout_s") or task.constraints.timeout_seconds)
     except subprocess.TimeoutExpired:
         timed_out = True
         proc.kill()

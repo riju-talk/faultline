@@ -101,6 +101,13 @@ def run_experiment(engine: Engine, settings: Settings, *, name: str, suite: str,
         else:
             exp.status = "running"
             s.add(exp)
+            # Resuming also retries harness errors (infrastructure failures, e.g. an exhausted provider quota).
+            for r in s.exec(select(Run).where(Run.experiment_id == exp_id, Run.status == "harness_error")):
+                for model in (EventRow, FaultInjectionRow):
+                    for row in s.exec(select(model).where(model.run_id == r.id)):
+                        s.delete(row)
+                r.status, r.success, r.failure_label, r.final_answer, r.metrics = "pending", None, None, None, {}
+                s.add(r)
         s.commit()
         todo = [r.id for r in s.exec(select(Run).where(Run.experiment_id == exp_id, Run.status.in_(["pending", "running"])))]
         cfg = exp.configuration

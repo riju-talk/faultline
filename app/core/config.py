@@ -17,6 +17,8 @@ class Settings(BaseSettings):
     bifrost_api_key: SecretStr = SecretStr("")
     bifrost_model: str = ""
     tavily_api_key: SecretStr = SecretStr("")
+    groq_api_key: SecretStr = SecretStr("")
+    groq_model: str = "openai/gpt-oss-20b"
 
     default_execution_mode: Literal["replay", "live"] = "replay"
     default_random_seed: int = 42

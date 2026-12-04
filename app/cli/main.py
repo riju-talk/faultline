@@ -86,6 +86,7 @@ def doctor():
             line("Bifrost reachable", r.status_code < 500, f"HTTP {r.status_code}")
         except httpx.HTTPError as exc:
             line("Bifrost reachable", False, type(exc).__name__)
+    line("Groq key (--llm groq)", bool(s.groq_api_key.get_secret_value()), "GROQ_API_KEY")
     line("Tavily key (record/live only)", bool(s.tavily_api_key.get_secret_value()), "TAVILY_API_KEY")
     typer.echo("Use --llm simulated for an offline, SYNTHETIC harness check.")
 
@@ -94,7 +95,7 @@ def doctor():
 def run(suite: str = typer.Option("smoke", help="smoke | pilot | full"),
         replay: bool = typer.Option(True, "--replay/--live", help="replay frozen corpus (default); live = use `corpus record`"),
         seed: int = typer.Option(42, help="base seed; seeds = base..base+n-1"),
-        llm: str = typer.Option("bifrost", help="bifrost | simulated (synthetic test double)"),
+        llm: str = typer.Option("bifrost", help="bifrost | groq | simulated (synthetic test double)"),
         workers: int = 8, name: str = typer.Option("", help="experiment name"),
         tasks: str = typer.Option("", help="comma list, e.g. T01,T06"),
         agents: str = typer.Option("", help="comma list"), conditions: str = typer.Option("", help="comma list"),
@@ -117,6 +118,14 @@ def run(suite: str = typer.Option("smoke", help="smoke | pilot | full"),
     if llm == "simulated":
         llm_cfg = {"mode": "simulated", "model": "simulated-v1"}
         typer.echo("NOTE: simulated model => results are SYNTHETIC (harness validation only).")
+    elif llm == "groq":
+        if not s.groq_api_key.get_secret_value():
+            typer.echo("GROQ_API_KEY is not set: add it to .env (see .env.example).")
+            raise typer.Exit(2)
+        llm_cfg = {"mode": "groq", "api_key": s.groq_api_key.get_secret_value(), "model": s.groq_model, "timeout_s": 900}
+    elif llm != "bifrost":
+        typer.echo(f"unknown --llm {llm!r}")
+        raise typer.Exit(2)
     else:
         if not (s.bifrost_base_url and s.bifrost_model):
             typer.echo("Bifrost not configured: set BIFROST_BASE_URL and BIFROST_MODEL (see .env.example), or use --llm simulated.")

@@ -71,6 +71,9 @@ The original deadline-driven schedule no longer applies. Requirement priorities 
 ### ADR-023 — Dashboard rebuilt in React (2026-12-04)
 Replaces Jinja + HTMX + Chart.js with React + Vite + TypeScript in `web/`. One frontend, two data sources with identical paths (`/data/*.json`): live from FastAPI, or static files for the hosted demo. Visual tokens come from a Stitch design system. Supersedes the UI part of ADR-008 (no second frontend stack).
 
+### ADR-024 — Direct Groq client alongside Bifrost (2026-12-04)
+`--llm groq` calls Groq directly so a real pilot does not depend on a running gateway. Bifrost remains the gateway path; Groq runs bypass it (no virtual-key budgets or cost data). Provider rate-limit waits are infrastructure: absorbed by the client, with the run timeout raised to 900 s for these experiments. Agent step and token budgets are unchanged.
+
 ### Readiness (2026-11-19)
 Have: Tavily key, Anthropic key, Bifrost installed. **Missing: Gemini AI Studio key** → non-Claude agent model must come from another Bifrost-supported non-Claude provider, or get the Gemini key (needed by Phase 2/3, not Phase 1).
 

@@ -37,6 +37,15 @@ Env: `BIFROST_BASE_URL`, `BIFROST_API_KEY`, `BIFROST_MODEL`.
 - Custom pricing: `POST /api/governance/pricing-overrides` / config `governance.pricing_overrides` (USD per token).
 - Not verified: full response example JSON; which core release is current.
 
+## Groq (direct) — checked 2026-12-04 via console.groq.com/docs
+
+- `POST https://api.groq.com/openai/v1/chat/completions`, `Authorization: Bearer <key>`; OpenAI-shaped.
+- Default model `openai/gpt-oss-20b` (production). The llama-3.x ids have passed their published shutdown date.
+- JSON mode: `response_format: {"type": "json_object"}`; the prompt must ask for JSON.
+- Rate limits listed for gpt-oss-20b: 30 RPM, 1K RPD, 8K TPM, 200K TPD (plan not stated on the page; check console settings).
+- 429 carries `retry-after` (seconds). The client waits these out; a long wait ends the run as a harness error (`--resume` retries it).
+- Not verified from docs: `usage` field names (OpenAI names assumed; check the first live response).
+
 ## Tavily (secondary) — research integration
 
 Use for: searching sources, retrieving research results, supporting research tasks, recording URLs/titles/snippets/metadata.

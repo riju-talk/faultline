@@ -11,6 +11,7 @@ import time
 import httpx
 
 from app.integrations.bifrost import BifrostClient, BifrostError, LLMResult
+from app.integrations.groq import GroqClient
 from app.integrations.simulated import SimulatedLLM
 from app.schemas.agent import AgentInput
 
@@ -75,6 +76,8 @@ def make_llm(cfg: dict):
     llm = cfg.get("llm", {})
     if llm.get("mode") == "simulated":
         return SimulatedLLM()
+    if llm.get("mode") == "groq":
+        return GroqClient(llm.get("api_key", ""), llm["model"])
     return BifrostClient(llm["base_url"], llm.get("api_key", ""), llm["model"])
 
 

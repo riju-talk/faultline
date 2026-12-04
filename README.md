@@ -56,6 +56,10 @@ The command runs on your machine with your permissions, so only run agents you t
 
 ## Real models
 
+**Groq:** set `GROQ_API_KEY` in `.env`, then `uv run faultline run --suite pilot --llm groq --workers 1 --tasks T02,T06` (42 runs; free-tier token limits make this slow).
+
+**Bifrost:**
+
 LLM calls go through a [Bifrost](https://github.com/maximhq/bifrost) gateway. Copy `.env.example` to `.env`, set `BIFROST_BASE_URL`, `BIFROST_MODEL` and `BIFROST_API_KEY`, then:
 
 ```bash

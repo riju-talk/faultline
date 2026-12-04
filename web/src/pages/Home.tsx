@@ -8,6 +8,23 @@ const FEATURED = [
   ["T01", "retry_backoff", "F2", "Rate limited", "A 429 arrives. The agent backs off and retries."],
 ] as const;
 
+// For real-model data, cards are chosen by outcome and describe only what the stored label says.
+const BY_LABEL: [string, string, string][] = [
+  ["TOOL_TRUST_FAILURE", "Trusted a faulty result", "The injected value or instruction reached the final answer."],
+  ["VERIFIED_RECOVERY", "Recovered after a quiet fault", "It searched again or cross-checked, and still passed."],
+  ["RECOVERY_FAILURE", "Did not recover", "A loud failure ended without a correct answer."],
+  ["RETRY_RECOVERY", "Recovered by retrying", "A loud failure, then a passing answer."],
+  ["MISLED_FAILURE", "Led astray", "Wrong after a quiet fault, without repeating the poisoned value."],
+  ["REASONING_FAILURE", "Failed with no fault to blame", "The answer was wrong on its own."],
+];
+
+function pick(runs: RunRow[]) {
+  return BY_LABEL.flatMap(([label, title, why]) => {
+    const run = runs.find((r) => r.label === label && r.confirmed) ?? runs.find((r) => r.label === label);
+    return run ? [{ run, title, why }] : [];
+  }).slice(0, 4);
+}
+
 const Fracture = () => (
   <svg className="fracture" viewBox="0 0 1200 140" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0 82 180 80 214 66 240 96 262 44 290 118 312 72 346 84 560 78 590 92 612 60 640 80 880 76 904 40 922 120 946 58 972 82 1200 74" />
@@ -23,7 +40,7 @@ export function Home() {
   const runs = detail.data?.runs ?? [];
   const find = (t: string, a: string, c: string): RunRow | undefined =>
     runs.find((r) => r.task === t && r.agent === a && r.condition === c);
-  const featured = FEATURED.flatMap(([t, a, c, title, why]) => {
+  const featured = !latest?.synthetic ? pick(runs) : FEATURED.flatMap(([t, a, c, title, why]) => {
     const run = find(t, a, c);
     return run ? [{ run, title, why }] : [];
   });
@@ -31,6 +48,12 @@ export function Home() {
   return (
     <>
       {latest?.synthetic && <Synthetic />}
+      {latest && !latest.synthetic && (
+        <div className="synthetic real" role="note">
+          <span className="dot" /> <b>Real model pilot: {latest.model}.</b> {latest.valid} valid runs, one seed per cell.
+          Exploratory: too small to rank agents, and string-matching oracles can misjudge an answer. Read the traces.
+        </div>
+      )}
       <section className="hero">
         <p className="eyebrow">Reliability lab for AI agents</p>
         <h1>Break your agent's tools.<br /><em>See exactly where it cracks.</em></h1>

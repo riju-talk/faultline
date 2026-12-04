@@ -127,3 +127,5 @@ pre { margin: 6px 0 0; padding: 12px; background: var(--bg); border: 1px solid v
   .verdict dl { grid-template-columns: repeat(2, auto); }
   .nav, main { padding-left: 14px; padding-right: 14px; }
 }
+.synthetic.real { border-color: rgba(34,211,238,.45); background: rgba(34,211,238,.08); color: #a5f3fc; }
+.synthetic.real .dot { background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
