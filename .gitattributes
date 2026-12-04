@@ -1,0 +1,3 @@
+# Corpus files are checksummed (benchmarks/corpus/MANIFEST.json): line endings must not change on checkout.
+* text=auto eol=lf
+app/dashboard/static/*.js -text

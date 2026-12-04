@@ -1,0 +1,56 @@
+{% extends "base.html" %}{% block title %}{{ rep.experiment.id }} · FaultLine{% endblock %}
+{% block body %}
+{% set e = rep.experiment %}
+<h1>{{ e.name }} <span class="badge {{ 'ok' if e.status=='complete' else 'warn' }}">{{ e.status }}</span></h1>
+{% if e.synthetic %}<div class="synthetic"><b>SYNTHETIC RESULTS</b> — produced by the scripted <code>simulated-v1</code> test double, not a language model. They validate the harness only.</div>{% endif %}
+<div class="stats">
+ <div class="stat"><b>{{ rep.counts.valid_complete }}/{{ rep.counts.planned }}</b><span>valid / planned runs</span></div>
+ <div class="stat"><b>{{ rep.counts.harness_error }}</b><span>harness errors (excluded)</span></div>
+ <div class="stat"><b>{{ rep.counts.pending }}</b><span>unfinished</span></div>
+ <div class="stat"><b>{% if rep.overall_pass_rate is none %}n/a{% else %}{{ "%.0f"|format(rep.overall_pass_rate*100) }}%{% endif %}</b><span>overall pass rate</span></div>
+ <div class="stat"><a href="/experiments/{{ e.id }}/report">full report →</a></div>
+</div>
+
+<h2>pass@1 heatmap — agent × condition</h2>
+<div class="panel"><table>
+<tr><th>agent</th>{% for c in conds %}<th title="{{ names[c] }}">{{ c }}<br><span style="font-weight:400">{{ names[c] }}</span></th>{% endfor %}</tr>
+{% for a, cs in rep.summary.items()|sort %}<tr><td><b>{{ a }}</b></td>
+ {% for c in conds %}{% set x = cs.get(c) %}<td>{% if x %}{% set p = x.pass1 %}
+  <div class="cell" style="background:hsl({{ (p*120)|round }},55%,52%)" title="{{ x.c }}/{{ x.n }}, Wilson {{ '%.2f'|format(x.wilson[0]) }}–{{ '%.2f'|format(x.wilson[1]) }}">{{ "%.0f"|format(p*100) }}%<br><span style="font-weight:400;font-size:11px">{{ x.c }}/{{ x.n }}</span></div>
+ {% else %}–{% endif %}</td>{% endfor %}</tr>{% endfor %}
+</table></div>
+
+<h2>Success by condition</h2>
+<div class="panel"><canvas id="ch" height="90"></canvas></div>
+
+<h2>Reliability &amp; efficiency</h2>
+<div class="panel"><table>
+<tr><th>agent</th><th>cond</th><th class="num">pass^1</th><th class="num">pass^3</th><th class="num">pass^5</th><th class="num">degradation</th><th class="num">silent-fail</th><th class="num">recovery</th><th class="num">tool calls</th><th class="num">tokens</th><th class="num">median s</th><th class="num">P95 s</th><th class="num">cost/success</th></tr>
+{% for a, cs in rep.summary.items()|sort %}{% for c in conds %}{% set x = cs.get(c) %}{% if x %}<tr>
+<td>{{ a }}</td><td>{{ c }}</td>
+<td class="num">{{ "%.0f"|format((x.pass_hat_k[1] or 0)*100) }}%</td>
+<td class="num">{% if x.pass_hat_k[3] is none %}–{% else %}{{ "%.0f"|format(x.pass_hat_k[3]*100) }}%{% endif %}</td>
+<td class="num">{% if x.pass_hat_k[5] is none %}–{% else %}{{ "%.0f"|format(x.pass_hat_k[5]*100) }}%{% endif %}</td>
+<td class="num">{% if x.degradation is none %}–{% else %}{{ "%+.0f"|format(-x.degradation*100) }} pts{% endif %}</td>
+<td class="num">{% if x.silent_failure_rate is none %}–{% else %}{{ "%.0f"|format(x.silent_failure_rate*100) }}% ({{ x.quiet_n }}){% endif %}</td>
+<td class="num">{% if x.recovery_rate is none %}–{% else %}{{ "%.0f"|format(x.recovery_rate*100) }}% ({{ x.loud_n }}){% endif %}</td>
+<td class="num">{{ "%.1f"|format(x.tool_calls_mean) }}</td><td class="num">{{ "%.0f"|format(x.tokens_mean) }}</td>
+<td class="num">{{ "%.2f"|format(x.latency_median) }}</td><td class="num">{{ "%.2f"|format(x.latency_p95) }}</td>
+<td class="num">{% if x.cost_per_success is none %}n/a{% else %}${{ "%.4f"|format(x.cost_per_success) }}{% endif %}</td></tr>{% endif %}{% endfor %}{% endfor %}
+</table></div>
+
+<h2>Runs (click for trace)</h2>
+<div class="panel"><table>
+<tr><th>task</th><th>agent</th><th>cond</th><th>seed</th><th>result</th><th>label</th><th>counterfactual</th></tr>
+{% for r in runs %}<tr><td>{{ r.task }}</td><td>{{ r.agent }}</td><td>{{ r.cond }}</td><td>{{ r.seed }}</td>
+<td>{% if r.status!='complete' %}<span class="badge warn">{{ r.status }}</span>{% elif r.success %}<span class="badge ok">pass</span>{% else %}<span class="badge bad">fail</span>{% endif %}</td>
+<td><a href="/runs/{{ r.id|urlencode }}">{{ r.label or '–' }}</a></td>
+<td>{% if r.ic %}<span class="badge fault">INTERVENTION-CONFIRMED</span>{% elif r.ic is not none %}–{% endif %}</td></tr>{% endfor %}
+</table></div>
+<script src="/static/chart.umd.min.js"></script>
+<script>
+const D={{ chart|tojson }},L={{ conds|tojson }};const pal=['#58a6ff','#d29922','#3fb950','#bc8cff'];
+new Chart(document.getElementById('ch'),{type:'bar',data:{labels:L,datasets:Object.keys(D).sort().map((a,i)=>({label:a,data:D[a],backgroundColor:pal[i%4]}))},
+options:{scales:{y:{min:0,max:100,title:{display:true,text:'pass@1 %'},grid:{color:'#2a313c'}},x:{grid:{color:'#2a313c'}}},plugins:{legend:{labels:{color:'#e6edf3'}}}}});
+</script>
+{% endblock %}

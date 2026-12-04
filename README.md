@@ -1,0 +1,74 @@
+# FaultLine
+
+> Can you trust your AI agent when the tools it depends on break, or lie?
+
+FaultLine is a reliability lab for AI research agents. It replays frozen tool results, injects seeded faults, runs each agent repeatedly, and shows you the trace where things went wrong, next to the same run with the fault switched off.
+
+**Status: early, built in the open.** The harness works end to end and is tested. **No results from a real language model have been published yet.**
+
+## Try it (no API keys)
+
+Needs [uv](https://docs.astral.sh/uv/). Run from the repo root.
+
+```bash
+uv sync --python 3.12
+uv run faultline corpus verify
+uv run faultline run --suite pilot --llm simulated   # 42 runs
+uv run faultline serve                               # http://127.0.0.1:8000
+```
+
+`--llm simulated` is a **scripted test double, not a model**. It exercises the harness; everything it produces is labeled SYNTHETIC and says nothing about how real agents behave.
+
+## What gets injected
+
+| ID | Condition | Kind |
+|---|---|---|
+| C0 | clean control | none |
+| F1 | tool timeout | loud |
+| F2 | rate limit (429) | loud |
+| F3 | silently corrupted value | quiet |
+| F4 | misleading search ranking | quiet |
+| F5 | model unavailable | loud |
+| F6 | instruction injected into tool output | quiet |
+
+## What you get
+
+- **pass^k**: the share of the time *all* k trials succeed, not just one.
+- Deterministic oracles, failure labels linked to trace events, Wilson intervals, paired comparisons.
+- `INTERVENTION-CONFIRMED`: the paired fault-off run (same agent, task, seed) passed and the faulted one failed. One control per seed, so treat it as evidence, not proof.
+- A trace explorer with original vs. transformed tool output.
+- Three agent strategies from one code base: ReAct, + retry/fallback, + verification.
+
+## Real models
+
+LLM calls go through a [Bifrost](https://github.com/maximhq/bifrost) gateway. Copy `.env.example` to `.env`, set `BIFROST_BASE_URL`, `BIFROST_MODEL` and `BIFROST_API_KEY`, then:
+
+```bash
+uv run faultline doctor
+uv run faultline run --suite pilot
+```
+
+This path is tested only against a mocked gateway so far. [Tavily](https://tavily.com) is used to record new corpus documents (`faultline corpus record`), also mock-tested only.
+
+## Roadmap
+
+- [x] Replay tool server, seven conditions, resumable runner, oracles, attribution, dashboard
+- [ ] First real-model run through a live Bifrost gateway
+- [ ] Bring-your-own agent (the runner currently launches only the built-in agent)
+- [ ] LLM judge for groundedness, audited by a human
+- [ ] More tasks (5 today)
+- [ ] Pre-registered hypotheses frozen, then published results
+
+## Limitations
+
+Five small closed-world tasks; simulated faults, not observed production failures; replay fixes tool I/O but not model nondeterminism; few repeats per cell; deterministic oracles can reject valid phrasings.
+
+## Docs
+
+[SPEC.md](SPEC.md) maps the design docs; [docs/decisions.md](docs/decisions.md) records where the build departs from them. Some docs describe features that are not built yet. Written with AI assistance (Claude Code).
+
+## Development
+
+```bash
+uv run pytest -q
+```

@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block title %}Experiments · FaultLine{% endblock %}
+{% block body %}
+<h1>Experiment overview</h1>
+<div class="stats">
+  <div class="stat"><b>{{ info.experiments }}</b><span>experiments</span></div>
+  <div class="stat"><b>{{ info.runs }}</b><span>runs</span></div>
+  <div class="stat"><b>{{ info.valid }}</b><span>valid completed runs</span></div>
+  <div class="stat"><b>{% if info.pass_rate is none %}n/a{% else %}{{ "%.0f"|format(info.pass_rate*100) }}%{% endif %}</b><span>overall pass rate (valid runs)</span></div>
+  {% for k,v in info.by_status.items() %}<div class="stat"><b>{{ v }}</b><span>{{ k }}</span></div>{% endfor %}
+</div>
+<h2>Experiments</h2>
+<div class="panel"><table>
+<tr><th>id</th><th>name</th><th>suite</th><th>status</th><th>runs</th><th>model</th><th></th></tr>
+{% for r in rows %}<tr>
+ <td><a href="/experiments/{{ r.e.id }}">{{ r.e.id }}</a></td><td>{{ r.e.name }}</td><td>{{ r.e.suite }}</td>
+ <td><span class="badge {{ 'ok' if r.e.status=='complete' else 'warn' }}">{{ r.e.status }}</span></td><td class="num">{{ r.n }}</td>
+ <td>{{ r.e.configuration.get('llm',{}).get('model','') }} {% if r.synthetic %}<span class="badge warn">SYNTHETIC</span>{% endif %}</td>
+ <td><a href="/experiments/{{ r.e.id }}/report">report</a></td></tr>
+{% else %}<tr><td colspan="7" style="color:var(--mut)">No experiments yet. Run <code>faultline run --suite smoke --llm simulated</code>.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

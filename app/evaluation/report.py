@@ -1,0 +1,105 @@
+"""Build reports ONLY from stored runs (docs/methodology.md). No numbers are invented."""
+from collections import Counter, defaultdict
+
+from sqlmodel import Session, select
+
+from app.evaluation.metrics import paired_mcnemar, summarize
+from app.storage.models import Experiment, Run
+
+LIMITATIONS = [
+    "Small benchmark (few tasks, closed-world corpus); results do not generalize to the open web.",
+    "Tool replay fixes tool I/O only; LLM nondeterminism remains even at temperature 0.",
+    "Faults are simulated, not observed production failures.",
+    "n = 5 seeds per cell: intervals are wide; exploratory comparisons are not claims of significance.",
+    "Deterministic oracles may miss valid phrasings; the Claude judge (if used) can be biased.",
+    "Counterfactual confirmation uses one paired fault-off run per seed, not repeated controls.",
+]
+
+
+def run_rows(runs: list[Run]) -> list[dict]:
+    rows = []
+    for r in runs:
+        if r.status != "complete":
+            continue
+        m = r.metrics
+        rows.append({"agent": r.agent_id, "task": r.task_id, "condition": r.condition, "seed": r.seed,
+                     "success": bool(r.success), "label": r.failure_label, "tool_calls": m.get("tool_calls", 0),
+                     "steps": m.get("steps", 0), "tokens": m.get("tokens", 0), "cost": m.get("cost"),
+                     "wall": m.get("wall", 0.0), "poison": bool(m.get("poison")),
+                     "quiet_delivered": bool(m.get("quiet_delivered")), "loud_delivered": bool(m.get("loud_delivered")),
+                     "intervention_confirmed": m.get("intervention_confirmed")})
+    return rows
+
+
+def build_report(session: Session, exp_id: str) -> dict | None:
+    exp = session.get(Experiment, exp_id)
+    if exp is None:
+        return None
+    runs = list(session.exec(select(Run).where(Run.experiment_id == exp_id)))
+    rows = run_rows(runs)
+    status = Counter(r.status for r in runs)
+    agents = sorted({r["agent"] for r in rows})
+    labels: dict = defaultdict(Counter)
+    ic: dict = defaultdict(lambda: [0, 0])  # confirmed, evaluated
+    for r in rows:
+        labels[r["agent"]][r["label"]] += 1
+        if r["intervention_confirmed"] is not None:
+            ic[r["agent"]][1] += 1
+            ic[r["agent"]][0] += int(r["intervention_confirmed"])
+    pairs = [paired_mcnemar(rows, a, b) for i, a in enumerate(agents) for b in agents[i + 1:]]
+    return {
+        "experiment": {"id": exp.id, "name": exp.name, "suite": exp.suite, "status": exp.status,
+                       "configuration": exp.configuration, "synthetic": bool(exp.configuration.get("synthetic"))},
+        "counts": {"planned": len(runs), "valid_complete": len(rows), "harness_error": status.get("harness_error", 0),
+                   "pending": status.get("pending", 0) + status.get("running", 0)},
+        "overall_pass_rate": (sum(r["success"] for r in rows) / len(rows)) if rows else None,
+        "summary": summarize(rows), "labels": {a: dict(c) for a, c in labels.items()},
+        "intervention": {a: {"confirmed": v[0], "evaluated": v[1]} for a, v in ic.items()},
+        "mcnemar": pairs, "limitations": LIMITATIONS,
+        "reproduce": f"faultline run --suite {exp.suite} --replay --seed {exp.configuration.get('seeds', [42])[0]} --llm "
+                     f"{exp.configuration.get('llm', {}).get('mode', 'bifrost')}",
+    }
+
+
+def _pct(x):
+    return "n/a" if x is None else f"{100 * x:.0f}%"
+
+
+def to_markdown(rep: dict) -> str:
+    e, c = rep["experiment"], rep["counts"]
+    cfg = e["configuration"]
+    out = [f"# FaultLine report: {e['name']} (`{e['id']}`)", ""]
+    if e["synthetic"]:
+        out += ["> **SYNTHETIC RESULTS** — produced with the scripted `simulated-v1` test double, not a language model. "
+                "They validate the harness only and must not be cited as agent/model performance.", ""]
+    if e["status"] != "complete":
+        out += [f"> **Experiment status: {e['status']}** — {c['pending']} runs unfinished.", ""]
+    out += ["## Configuration", f"- Suite: `{e['suite']}` · tasks: {cfg.get('tasks')} · conditions: {cfg.get('conditions')} · seeds: {cfg.get('seeds')}",
+            f"- LLM: {cfg.get('llm')} · temperature {cfg.get('temperature')} · corpus manifest `{cfg.get('corpus_manifest')}` · commit `{cfg.get('commit')}`",
+            f"- Agents: {list((cfg.get('agents') or {}).keys())}",
+            f"- Runs: planned {c['planned']}, valid {c['valid_complete']}, harness errors {c['harness_error']} (excluded from rates), pending {c['pending']}", ""]
+    out += ["## Success by agent × condition (pass@1 = c/n, Wilson 95% CI; pass^k averaged over tasks)", "",
+            "| agent | cond | c/n | pass@1 | 95% CI | pass^3 | pass^5 | silent-fail | recovery | tool calls | median s | cost/success |",
+            "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    for a, conds in sorted(rep["summary"].items()):
+        for cond, x in sorted(conds.items()):
+            lo, hi = x["wilson"]
+            cps = x["cost_per_success"]
+            cps_s = "n/a" if cps is None else f"${cps:.4f}"
+            out.append(f"| {a} | {cond} | {x['c']}/{x['n']} | {_pct(x['pass1'])} | {lo:.2f}–{hi:.2f} | {_pct(x['pass_hat_k'].get(3))} | "
+                       f"{_pct(x['pass_hat_k'].get(5))} | {_pct(x['silent_failure_rate'])} | {_pct(x['recovery_rate'])} | "
+                       f"{x['tool_calls_mean']:.1f} | {x['latency_median']:.2f} | "
+                       f"{cps_s} |")
+    out += ["", "## Failure / recovery labels", ""]
+    for a, ls in sorted(rep["labels"].items()):
+        out.append(f"- **{a}**: " + ", ".join(f"{k}={v}" for k, v in sorted(ls.items())))
+    out += ["", "## Counterfactual confirmation (paired fault-off run, same agent/task/seed)", ""]
+    for a, v in sorted(rep["intervention"].items()):
+        out.append(f"- {a}: {v['confirmed']} of {v['evaluated']} fault-attributed runs INTERVENTION-CONFIRMED (1 control per seed)")
+    out += ["", "## Paired agent comparison (exact McNemar on discordant pairs; exploratory)", ""]
+    for p in rep["mcnemar"]:
+        pv = "p not reported (deterministic test double: repeated seeds are not independent)" if e["synthetic"] else f"p={p['p']:.3f}"
+        out.append(f"- {p['a']} vs {p['b']}: {p['pairs']} pairs, {p['a_only']} only-first, {p['b_only']} only-second, {pv}")
+    out += ["", "## Limitations", ""] + [f"- {l}" for l in rep["limitations"]]
+    out += ["", "## Reproduce", "", f"`{rep['reproduce']}`", ""]
+    return "\n".join(out)

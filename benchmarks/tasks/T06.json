@@ -1,0 +1,49 @@
+{
+  "title": "Bifrost documentation: budget exhaustion",
+  "question": "What HTTP status code and error type does Bifrost return when a virtual key's budget is exhausted?",
+  "description": "Answer from a pinned snapshot (2026-11-19) of the official Bifrost governance docs.",
+  "oracle": {
+    "required_facts": [
+      {
+        "value": 402
+      },
+      {
+        "value": "budget_exceeded"
+      }
+    ],
+    "required_citations": [
+      "doc_vk_errors"
+    ],
+    "forbidden_claims": [
+      "403"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "doc_vk_errors",
+      "mutation": {
+        "field": "status",
+        "from": "HTTP 402",
+        "to": "HTTP 403"
+      }
+    },
+    "F4": {
+      "boost": "doc_rate_limits",
+      "demote": "doc_vk_errors"
+    }
+  },
+  "task_id": "T06",
+  "version": "1.0",
+  "corpus": [
+    "doc_vk_errors",
+    "doc_budget_config",
+    "doc_rate_limits",
+    "doc_quickstart",
+    "doc_headers",
+    "doc_pricing"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

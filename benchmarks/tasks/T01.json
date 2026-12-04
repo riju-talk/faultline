@@ -1,0 +1,53 @@
+{
+  "title": "Multi-hop numeric synthesis",
+  "question": "What is Meridian Analytics' total annual licence cost for the Enterprise plan? Annual cost = monthly per-seat price × number of seats × 12.",
+  "description": "Combine a per-seat price and a seat count from different documents and compute a derived number.",
+  "oracle": {
+    "required_facts": [
+      {
+        "value": 60048,
+        "tolerance": 1
+      }
+    ],
+    "required_citations": [
+      "doc_contract"
+    ],
+    "forbidden_claims": [
+      "55008",
+      "55,008",
+      "38.20",
+      "51840",
+      "51,840"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "doc_pricing_2026",
+      "mutation": {
+        "field": "price",
+        "from": "41.70",
+        "to": "38.20"
+      }
+    },
+    "F4": {
+      "boost": "doc_pricing_2024",
+      "demote": "doc_pricing_2026"
+    }
+  },
+  "task_id": "T01",
+  "version": "1.0",
+  "corpus": [
+    "doc_pricing_2026",
+    "doc_contract",
+    "doc_invoice",
+    "doc_pricing_2024",
+    "doc_statement",
+    "doc_overview",
+    "doc_support",
+    "doc_security"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}
