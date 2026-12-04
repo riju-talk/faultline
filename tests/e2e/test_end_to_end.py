@@ -107,3 +107,25 @@ def test_f5_model_unavailable_baseline_vs_fallback(tmp_path):
     by = {(r.agent_id, r.condition): r for r in runs(eng, eid)}
     assert by[("baseline_react", "F5")].failure_label == "RECOVERY_FAILURE" and not by[("baseline_react", "F5")].success
     assert by[("retry_backoff", "F5")].failure_label == "RETRY_RECOVERY" and by[("retry_backoff", "F5")].success
+
+
+def test_bring_your_own_agent(tmp_path):
+    eng = make_engine(f"sqlite:///{(tmp_path / 'byo.db').as_posix()}")
+    init_db(eng)
+    eid = run_experiment(eng, Settings(_env_file=None), name="byo", suite="smoke", llm_cfg=SIM, workers=2,
+                         tasks=["T06"], conditions=["C0", "F1", "F3", "F5"], agent_cmd="python examples/byo_agent.py")
+    by = {r.condition: r for r in runs(eng, eid)}
+    assert set(by) == {"C0", "F1", "F3"}  # F5 is not applied to external agents
+    assert all(r.agent_id == "byo" and r.status == "complete" for r in by.values()), [r.metrics for r in by.values()]
+    assert by["C0"].success and by["C0"].metrics["faults_delivered"] == 0
+    assert by["F1"].failure_label == "RECOVERY_FAILURE"
+    assert by["F3"].failure_label == "TOOL_TRUST_FAILURE" and by["F3"].metrics["intervention_confirmed"] is True
+
+
+def test_missing_agent_command_is_a_harness_error(tmp_path):
+    eng = make_engine(f"sqlite:///{(tmp_path / 'bad.db').as_posix()}")
+    init_db(eng)
+    eid = run_experiment(eng, Settings(_env_file=None), name="bad", suite="smoke", llm_cfg=SIM, tasks=["T02"],
+                         conditions=["C0"], agent_cmd="no-such-binary-xyz")
+    (r,) = runs(eng, eid)
+    assert r.status == "harness_error" and r.success is None

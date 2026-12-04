@@ -6,6 +6,8 @@ FaultLine is a reliability lab for AI research agents. It replays frozen tool re
 
 **Status: early, built in the open.** The harness works end to end and is tested. **No results from a real language model have been published yet.**
 
+**[Live demo](https://riju-talk.github.io/faultline/)**: browse traces and counterfactual diffs (synthetic data from a scripted stand-in).
+
 ## Try it (no API keys)
 
 Needs [uv](https://docs.astral.sh/uv/). Run from the repo root.
@@ -39,6 +41,16 @@ uv run faultline serve                               # http://127.0.0.1:8000
 - A trace explorer with original vs. transformed tool output.
 - Three agent strategies from one code base: ReAct, + retry/fallback, + verification.
 
+## Bring your own agent
+
+An agent is any command that reads one JSON object on stdin and writes JSON events on stdout ([contract](docs/agents.md), [40-line example](examples/byo_agent.py)):
+
+```bash
+uv run faultline run --suite pilot --llm simulated --agent-cmd "python examples/byo_agent.py"
+```
+
+The command runs on your machine with your permissions, so only run agents you trust. F5 (model unavailable) is not applied to external agents yet.
+
 ## Real models
 
 LLM calls go through a [Bifrost](https://github.com/maximhq/bifrost) gateway. Copy `.env.example` to `.env`, set `BIFROST_BASE_URL`, `BIFROST_MODEL` and `BIFROST_API_KEY`, then:
@@ -54,7 +66,7 @@ This path is tested only against a mocked gateway so far. [Tavily](https://tavil
 
 - [x] Replay tool server, seven conditions, resumable runner, oracles, attribution, dashboard
 - [ ] First real-model run through a live Bifrost gateway
-- [ ] Bring-your-own agent (the runner currently launches only the built-in agent)
+- [x] Bring-your-own agent
 - [ ] LLM judge for groundedness, audited by a human
 - [ ] More tasks (5 today)
 - [ ] Pre-registered hypotheses frozen, then published results

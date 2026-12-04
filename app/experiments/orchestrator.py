@@ -1,5 +1,8 @@
 """Experiment orchestration: grid, worker pool (8), persistence, resume, counterfactual pairing."""
+import os
+import shlex
 import subprocess
+import sys
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -46,14 +49,29 @@ def plan_runs(suite: str, task_ids: list[str], base_seed: int, tasks_override=No
     return (tasks, agents_override or a, conds_override or c, list(range(base_seed, base_seed + (n_seeds_override or n))))
 
 
+def parse_agent_cmd(command: str) -> list[str]:
+    parts = [p.strip('"') for p in shlex.split(command, posix=os.name != "nt")]
+    if not parts:
+        raise ValueError("empty agent command")
+    if parts[0] in ("python", "python3"):
+        parts[0] = sys.executable
+    return parts
+
+
 def run_experiment(engine: Engine, settings: Settings, *, name: str, suite: str, llm_cfg: dict, base_seed: int = 42,
                    workers: int = 8, tasks: list[str] | None = None, agents: list[str] | None = None,
                    conditions: list[str] | None = None, n_seeds: int | None = None, resume: str | None = None,
-                   progress=None) -> str:
+                   progress=None, agent_cmd: str | None = None) -> str:
     reg = load_tasks(settings.tasks_dir)
     if not reg.ok:
         raise RuntimeError(f"invalid tasks: {reg.errors}")
     t_ids, a_ids, c_ids, seeds = plan_runs(suite, sorted(reg.tasks), base_seed, tasks, agents, conditions, n_seeds)
+    registry = dict(AGENTS)
+    if agent_cmd:
+        # Run only the external agent. F5 (model outage) needs agent cooperation, so it is not applied.
+        registry["byo"] = {"retry": False, "verify": False, "strategy": "bring your own", "cmd": agent_cmd}
+        a_ids = ["byo"]
+        c_ids = [c for c in c_ids if c != "F5"]
     missing = [t for t in t_ids if t not in reg.tasks]
     if missing:
         raise RuntimeError(f"unknown tasks: {missing}")
@@ -64,7 +82,7 @@ def run_experiment(engine: Engine, settings: Settings, *, name: str, suite: str,
         exp = s.get(Experiment, exp_id)
         if exp is None:
             cfg = {"suite": suite, "synthetic": synthetic, "mode": "replay", "llm": {k: v for k, v in llm_cfg.items() if k != "api_key"},
-                   "agents": {a: AGENTS[a] for a in a_ids}, "tasks": {t: reg.tasks[t].version for t in t_ids},
+                   "agents": {a: registry[a] for a in a_ids}, "tasks": {t: reg.tasks[t].version for t in t_ids},
                    "conditions": c_ids, "seeds": seeds, "corpus_manifest": manifest_hash(corpus_root),
                    "software": __version__, "commit": _git_commit(), "temperature": 0.0,
                    "budgets": {t: reg.tasks[t].constraints.model_dump() for t in t_ids}, "workers": workers}
@@ -96,9 +114,11 @@ def run_experiment(engine: Engine, settings: Settings, *, name: str, suite: str,
             r.status, r.started_at = "running", datetime.now(timezone.utc)
             s.add(r)
             s.commit()
+            agent = cfg["agents"][r.agent_id]
             spec = RunSpec(run_id, reg.tasks[r.task_id], r.agent_id,
-                           {k: AGENTS[r.agent_id][k] for k in ("retry", "verify")}, Condition(r.condition), r.seed,
-                           llm_cfg, corpus_root)
+                           {k: agent[k] for k in ("retry", "verify")}, Condition(r.condition), r.seed,
+                           llm_cfg, corpus_root,
+                           agent_cmd=parse_agent_cmd(agent["cmd"]) if agent.get("cmd") else None)
         try:
             out = execute_run(spec, server)
         except Exception as exc:  # harness failure, never blamed on the agent

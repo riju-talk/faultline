@@ -99,7 +99,8 @@ def run(suite: str = typer.Option("smoke", help="smoke | pilot | full"),
         tasks: str = typer.Option("", help="comma list, e.g. T01,T06"),
         agents: str = typer.Option("", help="comma list"), conditions: str = typer.Option("", help="comma list"),
         seeds: int = typer.Option(0, help="override number of seeds"),
-        resume: str = typer.Option("", help="resume experiment id")):
+        resume: str = typer.Option("", help="resume experiment id"),
+        agent_cmd: str = typer.Option("", help="run YOUR agent instead, e.g. 'python examples/byo_agent.py'")):
     """Execute an experiment suite and persist results."""
     from app.experiments.orchestrator import SUITES, run_experiment
     from app.storage.database import init_db, make_engine
@@ -111,6 +112,8 @@ def run(suite: str = typer.Option("smoke", help="smoke | pilot | full"),
         typer.echo(f"unknown suite {suite!r}; choose from {list(SUITES)}")
         raise typer.Exit(2)
     s = get_settings()
+    if agent_cmd and llm != "simulated":
+        typer.echo("note: your agent receives the Bifrost settings in its stdin config.")
     if llm == "simulated":
         llm_cfg = {"mode": "simulated", "model": "simulated-v1"}
         typer.echo("NOTE: simulated model => results are SYNTHETIC (harness validation only).")
@@ -125,7 +128,7 @@ def run(suite: str = typer.Option("smoke", help="smoke | pilot | full"),
     split = lambda v: [x.strip() for x in v.split(",") if x.strip()] or None  # noqa: E731
     exp_id = run_experiment(engine, s, name=name or f"{suite}-{llm}", suite=suite, llm_cfg=llm_cfg, base_seed=seed,
                             workers=workers, tasks=split(tasks), agents=split(agents), conditions=split(conditions),
-                            n_seeds=seeds or None, resume=resume or None,
+                            n_seeds=seeds or None, resume=resume or None, agent_cmd=agent_cmd or None,
                             progress=lambda d, t: typer.echo(f"\r  {d}/{t} runs", nl=False))
     typer.echo(f"\nexperiment {exp_id} finished. `faultline report {exp_id}` or `faultline serve`.")
 

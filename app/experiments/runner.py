@@ -35,6 +35,7 @@ class RunSpec:
     llm_cfg: dict  # {"mode": "simulated"|"bifrost", base_url, api_key, model, fallback_model}
     corpus_root: str
     backoff_base: float = 0.05
+    agent_cmd: list[str] | None = None  # bring-your-own agent; None = built-in react_core
 
 
 @dataclass
@@ -79,7 +80,12 @@ def execute_run(spec: RunSpec, server: ToolServer) -> RunOutcome:
     t0 = time.perf_counter()
     err: str | None = None
     timed_out = False
-    proc = subprocess.Popen([sys.executable, "-m", "app.agents.react_core"], stdin=subprocess.PIPE,
+    cmd = spec.agent_cmd or [sys.executable, "-m", "app.agents.react_core"]
+    # An external agent may only report its own activity. Tool and fault events come from the harness.
+    allowed = {e.value for e in EventType} - {"run_start"}
+    if spec.agent_cmd:
+        allowed -= {"tool_call", "tool_result", "fault_injected"}
+    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, cwd=REPO_ROOT, encoding="utf-8",
                             env={**os.environ, "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"})
 
@@ -88,7 +94,7 @@ def execute_run(spec: RunSpec, server: ToolServer) -> RunOutcome:
         for line in proc.stdout:
             try:
                 d = json.loads(line)
-                if d.get("type") in {e.value for e in EventType} and d["type"] not in ("run_start",):
+                if d.get("type") in allowed:
                     session.add(d["type"], d.get("payload") or {}, d.get("call_id"))
             except (ValueError, AttributeError):
                 continue  # non-protocol output is ignored
