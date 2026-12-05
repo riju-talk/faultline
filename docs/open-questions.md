@@ -15,8 +15,8 @@ Current decisions D1 to D5 are in [prd.md](prd.md) section 9. Older items:
 3. `--llm bifrost` records model id but not provider sampling settings or prompt version.
 4. Counterfactual confirmation uses one control per seed; repeated controls would be stronger.
 5. ~~The pre-registration still needs F5/F6 hypotheses.~~ F5 is dropped from the next study; F6 is under H1.
-6. `forbidden_claims` now matches whole tokens, but still fails a run that mentions a forbidden value to reject it
-   (for example "not 403"). Decide before phase B.
+6. `forbidden_claims` ignores a value preceded by "not", "rather than" or "instead of" (ADR-028). Other ways of
+   rejecting a value still count against the answer.
 7. F5 is not applied to bring-your-own agents (it relies on agent cooperation); a gateway-side outage proxy would fix this. Their step and token counts are self-reported.
 
 ## C. Risks

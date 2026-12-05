@@ -1,6 +1,6 @@
 {
   "title": "Structured entity comparison",
-  "question": "Compare Corvid DB, Lumen DB and Pylon DB on license, maximum storage per cluster, replication and storage price.",
+  "question": "Compare Corvid DB, Lumen DB and Pylon DB on license, maximum storage per cluster, replication and storage price. Write one sentence per database that begins with its name.",
   "description": "Fill a 3x4 comparison table from three datasheets.",
   "oracle": {
     "structured_fields": {
@@ -10,6 +10,9 @@
       "Corvid storage": "64 TB",
       "Lumen storage": "16 TB",
       "Pylon storage": "8 TB",
+      "Corvid replication": "synchronous",
+      "Lumen replication": "asynchronous",
+      "Pylon replication": "multi-region",
       "Corvid price": "0.12",
       "Lumen price": "0.09",
       "Pylon price": "0.15"
@@ -20,7 +23,7 @@
       "doc_pylon"
     ],
     "forbidden_claims": [
-      "0.19"
+      "0.07"
     ]
   },
   "fault_scripts": {
@@ -29,8 +32,12 @@
       "mutation": {
         "field": "price",
         "from": "0.09",
-        "to": "0.19"
-      }
+        "to": "0.07"
+      },
+      "dependent_terms": [
+        "0.07"
+      ],
+      "counter_evidence": []
     },
     "F4": {
       "boost": "doc_compare_2023",
@@ -38,7 +45,7 @@
     }
   },
   "task_id": "T08",
-  "version": "1.0",
+  "version": "2.0",
   "corpus": [
     "doc_corvid",
     "doc_lumen",

@@ -29,6 +29,7 @@ FaultLine is framework-independent. **An agent is any subprocess** that follows 
 | **A: ReAct** | none | reason → tool → answer; no recovery/verification |
 | **B: +Retry** | `retry=true` | retry transient errors, exponential backoff, max retries, explicit 429 handling |
 | **C: +Verify** | `retry=true, verify=true` | cross-check claims against a second query/source, detect contradictions, reject irrelevant sources, explicit uncertainty, abstain when evidence insufficient |
+| **D: Spotlight** | `spotlight=true` | tool output delimited with a per-run tag and declared to be data; no retry or verification |
 
 All agents get identical task definitions, tool access, model, and budgets. Any difference must be documented.
 
@@ -38,4 +39,4 @@ All agents get identical task definitions, tool access, model, and budgets. Any 
 
 ## Model policy
 
-Agents run on a non-Claude model (Gemini Flash-class) via Bifrost; judge is Claude via Bifrost (ADR-006). Record model id, provider, temperature, sampling, prompt/template version per run.
+The current study uses local open models (ADR-025); there is no LLM judge this release (ADR-027). Record model id, provider, temperature, sampling, prompt/template version per run.

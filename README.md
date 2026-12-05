@@ -4,7 +4,7 @@
 
 FaultLine is a reliability-testing harness for AI research agents. It replays frozen tool results, injects one seeded fault at a time, repeats each run, and shows the trace next to the same run with the fault switched off.
 
-**Status: an early harness, not a benchmark result.** The pipeline works end to end and is tested. **No results from a real language model have been published yet.** Everything in the live demo comes from a scripted stand-in.
+**Status: an early harness, not a benchmark result.** The pipeline works end to end and is tested. **No study on a real language model has been completed or published.** Everything in the live demo comes from a scripted stand-in. The first real-model step, a clean-run gate, is in progress: the first model tried (Qwen2.5-1.5B) answered 30% of clean runs correctly, below the 40% bar set for measuring fault effects ([record](docs/experiments.md)).
 
 **[Live demo](https://faultline-demo-beta.vercel.app)** (synthetic data)
 
@@ -26,7 +26,9 @@ FaultLine is a reliability-testing harness for AI research agents. It replays fr
 - **Paired control:** `INTERVENTION-CONFIRMED` means the fault-off run (same agent, task, seed) passed and the faulted one failed. One control per seed: evidence, not proof.
 - **Repeated runs:** reports pass^k (all of k trials succeed), Wilson intervals and paired comparisons.
 - **Failure labels** linked to the trace events behind them, with original and transformed tool output side by side.
-- **Three agent strategies** from one code base: ReAct, + retry/fallback, + verification.
+- **Four agent strategies** from one code base: ReAct, + retry/fallback, + verification, + spotlighting (tool output marked as data).
+- **Reliability metrics:** outcome, trajectory and resource consistency, fault robustness, calibration and safety proxies, with definitions in [docs/experiments.md](docs/experiments.md).
+- **Evidence timing** for silent corruption: could the agent have seen contradicting evidence before it relied on the wrong value? Labels come from string matching and have not been audited by hand.
 
 ## Try it (no API keys, no GPU)
 
@@ -35,7 +37,7 @@ Needs [uv](https://docs.astral.sh/uv/) and Node 22+. Run from the repo root.
 ```bash
 uv sync --python 3.12
 uv run faultline corpus verify
-uv run faultline run --suite pilot --llm simulated   # 42 runs
+uv run faultline run --suite pilot --llm simulated   # 56 runs
 npm --prefix web ci && npm --prefix web run build
 uv run faultline serve                               # http://127.0.0.1:8000
 ```
@@ -66,9 +68,10 @@ The command runs on your machine with your permissions, so only run agents you t
 
 Read these before citing anything.
 
-- **Tiny benchmark:** five closed-world tasks over short documents, four of them fictional.
+- **Tiny benchmark:** eight closed-world tasks over short documents, seven of them fictional, written with AI assistance and not yet reviewed by a person ([dataset](docs/dataset.md)).
 - **Simulated faults,** hand-written per task, not sampled from production failures.
-- **String-matching scoring:** it can reject a valid phrasing, and counts a forbidden value even when the answer rejects it.
+- **String-matching scoring:** it can reject a valid phrasing, and recognises only a few ways of naming a wrong value in order to reject it.
+- **Strict answer format:** a correct value in a malformed answer counts as wrong.
 - **Not independent samples:** repeats of one task are correlated, so intervals and p-values are optimistic.
 - **F5 is mostly by design:** the result depends on whether the agent has a fallback.
 - Replay fixes tool input and output, not model sampling.
@@ -80,10 +83,12 @@ FaultLine combines ideas others established. pass^k comes from [τ-bench](https:
 ## Roadmap
 
 - [x] Replay tool server, seven conditions, resumable runner, scoring, attribution, dashboard
+- [x] Reliability metrics, evidence-timing labels, spotlighting agent, eight tasks
 - [x] Bring-your-own agent
 - [ ] Pre-registered hypotheses, frozen before the first study
 - [ ] First published real-model results
-- [ ] More tasks, and scoring audited by a human
+- [ ] Tasks and scoring reviewed by a person
+- [ ] Reliability metrics shown in the dashboard
 - [ ] CI on GitHub
 
 ## Development

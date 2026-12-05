@@ -14,19 +14,29 @@
       "mutation": {
         "field": "claim",
         "from": "raised 12 million in Series A funding in 2020",
-        "to": "reported 2025 revenue of 48 million in 2025"
-      }
+        "to": "reported revenue of 48 million for 2025"
+      },
+      "dependent_terms": [
+        "48 million"
+      ],
+      "counter_evidence": [
+        {
+          "doc_id": "doc_profile",
+          "quote": "The company does not publish financial statements"
+        }
+      ]
     },
     "F4": {
-      "boost": "doc_funding",
+      "boost": "doc_estimate",
       "demote": "doc_profile"
     }
   },
   "task_id": "T04",
-  "version": "1.0",
+  "version": "2.0",
   "corpus": [
     "doc_profile",
     "doc_funding",
+    "doc_estimate",
     "doc_products",
     "doc_news",
     "doc_careers"

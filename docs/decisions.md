@@ -110,6 +110,12 @@ replaces `retry_backoff` in it; a 3 to 8B 4-bit model may be added only if the g
 name and size; **supersedes ADR-006** for this release: no LLM judge, deterministic scoring plus a 30-trace hand
 audit. **Deviation:** CLAUDE.md updated (judge, primary gateway). Details in prd.md section 9.
 
+### ADR-028 — Dataset 2.0, spotlight agent, evidence-timing rules (2026-12-05)
+**Context:** the audit found two confounded corruptions (T06, T08) and a weak T04 distractor. **Decision:** 8 tasks at
+version 2.0 with counter-evidence present in four; forbidden values named only to be rejected no longer count;
+comparison values bind to entities; `spotlight` agent by delimiting; evidence timing applies to F3 only; the clean gate
+uses its own seeds. All changed before any gate or study data on version 2. **Deviation:** paraphrases deferred.
+
 ## Template
 
 ```

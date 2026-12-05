@@ -155,3 +155,11 @@ def test_parse_action_takes_first_object_only():
     reply = 'Sure:\n{"action": "extract", "doc_id": "a{1}"}\n{"action": "final"}\n\nObservations: {made up'
     assert parse_action(reply) == {"action": "extract", "doc_id": "a{1}"}
     assert parse_action("no json here {") is None
+
+
+def test_omitted_optional_fields_do_not_discard_the_answer():
+    from app.agents.react_core import final_payload
+    sent = final_payload({"action": "final", "answer": "14 days", "confidence": 0.9, "claims": None})
+    assert sent == {"answer": "14 days", "confidence": 0.9}
+    parsed = FinalAnswer.model_validate(sent)
+    assert parsed.claims == [] and parsed.abstained is False

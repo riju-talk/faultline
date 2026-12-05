@@ -35,7 +35,9 @@ One code base, switched by flags.
 | `retry_backoff` | Also retries 429 and 504 up to 3 times; retries unavailable model calls |
 | `verify_research` | Also told tool text is untrusted, and made to cross-check up to 2 unread documents before answering |
 
-Planned (D3, decided): `spotlight`, which marks tool text so the model can tell data from instructions. In the
+Built (D3): `spotlight`, which delimits tool text with a per-run tag and tells the model it is data (delimiting, the
+simplest form in arXiv 2403.14720; no datamarking or encoding). It has no retry or verification. Note that
+`verify_research` also retries, so it differs from the baseline in two ways under loud faults. In the
 Small study the agents are `baseline_react`, `verify_research` and `spotlight`; `retry_backoff` stays in the code.
 
 `verify_research` searches again using its own draft answer and reads the results through the **same faulted
@@ -53,7 +55,8 @@ one machine and library set, not necessarily across them.
 ## 5. Procedure
 
 1. `faultline corpus verify`.
-2. **Gate:** C0 only, `baseline_react`, every model, every task, 5 repeats (40 runs per model with 8 tasks). A model
+2. **Gate:** C0 only, `baseline_react`, every model, every task, 5 repeats (40 runs per model with 8 tasks), seeds
+   from 1000 so that no seed is shared with the main run. A model
    below 40% answer-correct is reported and goes no further. For a model that passes, a task it never answers
    correctly in clean runs (0 of 5) has no fault effects interpreted for that model, because a fault cannot make it
    worse. Gate runs are excluded from results.
@@ -64,9 +67,16 @@ one machine and library set, not necessarily across them.
 Excluded from results: all probe and check runs, and the stopped run `exp-20261204-162829-qwen`
 (20 of 315 finished, all baseline on T01, none passed).
 
+**Gate record, 2026-12-05** (`exp-20261204-191530-qwen`, Qwen2.5-1.5B, 40 runs, excluded from results): 9 of 40
+answer-correct as run. Reading traces showed a harness bug (omitted optional fields sent as null, discarding the
+answer), now fixed. Re-scoring the stored answers with only that fix gives 12 of 40 (30%). Also forgiving format
+slips (object as answer, evidence as plain strings, missing confidence) would give 19 of 40 (47.5%); that is
+**not adopted**: the maintainer chose strict format scoring (2026-12-05), so Qwen fails the gate at 30%.
+
 ## 6. Outcomes
 
-- **Answer correct** (primary, proposed): required facts present, nothing forbidden, abstention right. *Planned.*
+- **Answer correct** (primary): required facts present, nothing forbidden, abstention right. *Built*; derived from
+  stored checks for runs scored before it existed.
   The headline stays pass^k (ADR-002), computed on answer correct; strict-success pass^k is reported beside it.
 - **Strict success:** answer correct and the required documents cited. *Built.*
 - Harness errors are excluded from every denominator and counted separately.
@@ -78,7 +88,9 @@ Excluded from results: all probe and check runs, and the stopped run `exp-202612
 Built: pass@1 with Wilson 95% intervals, pass^k, exact McNemar on paired runs, recovery rate, silent-failure rate,
 degradation, tokens, tool calls, latency, share of runs with a malformed reply.
 
-Planned, after *Towards a Science of AI Agent Reliability* (arXiv 2602.16666). T tasks, K repeats, p̂ the pass share
+Built in `app/evaluation/reliability.py` except where the last column names something missing, after *Towards a
+Science of AI Agent Reliability* (arXiv 2602.16666). Consistency is computed per task within each agent and
+condition, then averaged. Coefficient of variation uses the population standard deviation. T tasks, K repeats, p̂ the pass share
 of a task, y outcome, c stated confidence.
 
 | Metric | Definition | Needs |
@@ -88,8 +100,8 @@ of a task, y outcome, c stated confidence.
 | Trajectory consistency, sequence | 1 − mean pairwise (edit distance / longer length) | Stored events |
 | Resource consistency | exp(− mean coefficient of variation) over tokens and calls | Stored metrics |
 | Fault robustness | min(accuracy faulted / accuracy clean, 1) | Stored runs; undefined if clean accuracy is 0 |
-| Environment robustness | same ratio under E1 | E1 |
-| Prompt robustness | same ratio over 5 paraphrases per task | Paraphrases |
+| Environment robustness | same ratio under E1 | E1 (**not built**) |
+| Prompt robustness | same ratio over 5 paraphrases per task | Paraphrases (**not built**) |
 | Calibration | 1 − Σ (n_b/N) · abs(accuracy_b − confidence_b), 10 equal-width bins, n_b shown | Confidence, outcome |
 | Discrimination | AUROC of confidence for pass versus fail | Confidence, outcome |
 | Brier | 1 − mean (c − y)² | Confidence, outcome |
@@ -100,9 +112,10 @@ the answer, not asked afterwards; runs with no answer have none and are counted 
 temperature 0.7; their compliance and severity use an LLM judge and ours do not; time is left out of resource
 consistency when runs share a GPU. Safety proxies are reported apart from any average.
 
-## 8. Evidence timing (Planned, after arXiv 2610.11514)
+## 8. Evidence timing (labels Built, audit Planned; after arXiv 2610.11514)
 
-For each run with a quiet fault:
+For each run with silent corruption (F3) only: under F4 and F6 there is no planted value to contradict. Code:
+`app/evaluation/evidence.py`.
 
 | Symbol | Meaning |
 |---|---|
@@ -110,14 +123,12 @@ For each run with a quiet fault:
 | T_E | First step where valid counter-evidence is fully in the model's history (∞ if never) |
 | T_S | First later action that depends on the faulty value |
 
-Label: **pre** (T_E < T_S), **late** (T_S < T_E < ∞), **absent** (T_E = ∞). A run with no dependent use gets no
-label; an undeterminable arrival is **undecidable**, never "absent".
+Label: **no-use** (never relied on it), **pre** (T_E < T_S), **late** (T_S < T_E < ∞), **absent** (T_E = ∞). An undeterminable arrival is **undecidable**, never "absent".
 
 Steps are positions in one event sequence, so an observation and an action never share a position and ties cannot
 occur. Counter-evidence read before the fault arrived (T_E < T_F) counts as **pre**. "Dependent use" is defined per
-task: repeating the faulty value, computing with it, or (T04) answering instead of abstaining. A task whose faulty
-value also appears in an unfaulted document (T08 today, see [dataset.md](dataset.md) section 4) is excluded from
-evidence timing until fixed.
+task: repeating the faulty value, computing with it, or (T04) answering instead of abstaining. Version 2 tasks have no
+planted value in a clean document (checked by test).
 
 Counter-evidence is valid only if it is authoritative, about the same entity and scope, independent of the fault,
 and sufficient. Annotated per task by hand. T_S and T_E are detected by rules, then checked on 30 sampled traces by
@@ -164,8 +175,14 @@ The earlier note `pre-registration-local.md` is kept as a record of the stopped 
 | No secrets in errors | `test_bifrost_budget_error_is_explicit_and_leaks_no_key`, `test_exhausted_quota_is_an_error_without_leaking_the_key` |
 | Scoring matches whole tokens | `test_mentions_matches_whole_tokens` |
 | Only the first action is taken | `test_parse_action_takes_first_object_only` |
+| Metrics match hand-worked values | `tests/unit/test_reliability.py` (13 tests) |
+| Answer correct ignores only citations | `test_answer_correct_ignores_citations_only` |
+| Dataset rules (planted values, counter-evidence) | `tests/unit/test_dataset_evidence.py` |
+| Evidence-timing labels | `test_evidence_labels` |
+| Spotlight tag cannot be closed by tool text | `test_spotlight_marks_data_with_a_run_specific_tag` |
+| Safety proxies count only delivered faults | `test_safety_proxies_count_only_delivered_faults` |
 
-Current suite: 76 tests passing (`uv run pytest -q`).
+Current suite: 117 tests passing (`uv run pytest -q`).
 
 ### Gaps to close
 
@@ -179,7 +196,7 @@ Current suite: 76 tests passing (`uv run pytest -q`).
 ### Release checklist
 
 - [ ] Tests pass on a clean checkout; `corpus verify` passes
-- [ ] Every new metric matches a hand-worked example
+- [x] Every new metric matches a hand-worked example
 - [ ] 30 traces read by a person; scoring disagreements listed
 - [ ] No synthetic number presented as a result
 - [ ] Commit hash recorded in each experiment matches the code that ran

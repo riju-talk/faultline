@@ -26,6 +26,7 @@ AGENTS = {
     "baseline_react": {"retry": False, "verify": False, "strategy": "A: baseline ReAct"},
     "retry_backoff": {"retry": True, "verify": False, "strategy": "B: + retry/backoff/fallback"},
     "verify_research": {"retry": True, "verify": True, "strategy": "C: + verify/untrusted-data guard"},
+    "spotlight": {"retry": False, "verify": False, "spotlight": True, "strategy": "D: tool output marked as data"},
 }
 ALL_CONDITIONS = [c.value for c in Condition]
 SUITES = {  # (tasks or None=all, agents, conditions, n_seeds)

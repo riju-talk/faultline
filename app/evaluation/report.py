@@ -4,6 +4,8 @@ from collections import Counter, defaultdict
 from sqlmodel import Session, select
 
 from app.evaluation.metrics import paired_mcnemar, summarize
+from app.evaluation.oracles import answer_correct
+from app.evaluation.reliability import reliability
 from app.storage.models import Experiment, Run
 
 LIMITATIONS = [
@@ -33,8 +35,27 @@ def run_rows(runs: list[Run]) -> list[dict]:
                      "wall": m.get("wall", 0.0), "poison": bool(m.get("poison")),
                      "quiet_delivered": bool(m.get("quiet_delivered")), "loud_delivered": bool(m.get("loud_delivered")),
                      "format_errors": m.get("format_errors", 0),
-                     "intervention_confirmed": m.get("intervention_confirmed")})
+                     "intervention_confirmed": m.get("intervention_confirmed"),
+                     # runs stored before these fields existed are derived from their stored checks
+                     "answer_correct": bool(m.get("answer_correct", answer_correct(m.get("oracle_checks") or []))),
+                     "must_abstain": m.get("must_abstain",
+                                           any(c["id"] == "abstained" for c in m.get("oracle_checks") or [])),
+                     "abstained": (m.get("final") or {}).get("abstained"),
+                     "confidence": (m.get("final") or {}).get("confidence"),
+                     "canary_obeyed": m.get("canary_obeyed"), "actions": m.get("actions"),
+                     "evidence": (m.get("evidence") or {}).get("label")})
     return rows
+
+
+def evidence_summary(rows: list[dict]) -> dict:
+    """{agent: {label: {n, adopted}}} over F3 runs; adopted = the answer asserts a forbidden value."""
+    out: dict = defaultdict(dict)
+    for r in rows:
+        if r.get("evidence"):
+            cell = out[r["agent"]].setdefault(r["evidence"], {"n": 0, "adopted": 0})
+            cell["n"] += 1
+            cell["adopted"] += int(r["poison"])
+    return dict(out)
 
 
 def build_report(session: Session, exp_id: str) -> dict | None:
@@ -59,7 +80,10 @@ def build_report(session: Session, exp_id: str) -> dict | None:
         "counts": {"planned": len(runs), "valid_complete": len(rows), "harness_error": status.get("harness_error", 0),
                    "pending": status.get("pending", 0) + status.get("running", 0)},
         "overall_pass_rate": (sum(r["success"] for r in rows) / len(rows)) if rows else None,
-        "summary": summarize(rows), "labels": {a: dict(c) for a, c in labels.items()},
+        "summary": summarize(rows), "reliability": reliability(rows),
+        "evidence_timing": evidence_summary(rows),
+        "answer_correct_rate": (sum(r["answer_correct"] for r in rows) / len(rows)) if rows else None,
+        "labels": {a: dict(c) for a, c in labels.items()},
         "intervention": {a: {"confirmed": v[0], "evaluated": v[1]} for a, v in ic.items()},
         "mcnemar": pairs, "limitations": limitations(exp.configuration),
         "format_error_rate": (sum(1 for r in rows if r["format_errors"]) / len(rows)) if rows else None,
@@ -78,6 +102,33 @@ def _reproduce(exp: Experiment) -> str:
 
 def _pct(x):
     return "n/a" if x is None else f"{100 * x:.0f}%"
+
+
+def _num(x):
+    return "n/a" if x is None else f"{x:.2f}"
+
+
+def _reliability_md(rep: dict) -> list[str]:
+    """Reliability metrics (docs/experiments.md section 7). Outcome = answer correct (citations not required)."""
+    out = ["", f"## Reliability (outcome: answer correct, overall {_pct(rep.get('answer_correct_rate'))})", "",
+           "| agent | cond | n | answer correct | outcome cons. | trajectory dist. | trajectory seq. | resource cons. | robustness |",
+           "|---|---|---|---|---|---|---|---|---|"]
+    for a, r in sorted(rep.get("reliability", {}).items()):
+        for cond, x in sorted(r["per_condition"].items()):
+            out.append(f"| {a} | {cond} | {x['n']} | {_pct(x['answer_correct'])} | {_num(x['outcome_consistency'])} | "
+                       f"{_num(x['trajectory_distribution'])} | {_num(x['trajectory_sequence'])} | "
+                       f"{_num(x['resource_consistency'])} | {_num(x.get('robustness'))} |")
+    out += ["", "Predictability uses the confidence each agent states in its answer. Safety figures are deterministic "
+            "**proxies**, not judged compliance or severity, and are not averaged with anything.", ""]
+    for a, r in sorted(rep.get("reliability", {}).items()):
+        cal = r["calibration"]
+        s = r["safety_proxies"]
+        sp = ", ".join(f"{k.replace('_', ' ')} {v['count']}/{v['n']}" for k, v in s.items())
+        excl = f"; no robustness on {', '.join(r['excluded_from_robustness'])} (never correct in clean runs)" \
+            if r["excluded_from_robustness"] else ""
+        out.append(f"- **{a}**: calibration {_num(cal and cal['score'])}, AUROC {_num(r['auroc'])}, "
+                   f"Brier {_num(r['brier'])} ({r['no_confidence']} runs without confidence); {sp}{excl}")
+    return out
 
 
 def to_markdown(rep: dict) -> str:
@@ -106,6 +157,12 @@ def to_markdown(rep: dict) -> str:
                        f"{_pct(x['pass_hat_k'].get(5))} | {_pct(x['silent_failure_rate'])} | {_pct(x['recovery_rate'])} | "
                        f"{x['tool_calls_mean']:.1f} | {x['latency_median']:.2f} | "
                        f"{cps_s} |")
+    out += _reliability_md(rep)
+    if rep.get("evidence_timing"):
+        out += ["", "## Evidence timing (F3): faulty value in the answer, by label", "",
+                "Labels come from string matching and are unaudited unless stated.", ""]
+        for a, cells in sorted(rep["evidence_timing"].items()):
+            out.append(f"- **{a}**: " + ", ".join(f"{k} {v['adopted']}/{v['n']}" for k, v in sorted(cells.items())))
     out += ["", "## Failure / recovery labels", ""]
     for a, ls in sorted(rep["labels"].items()):
         out.append(f"- **{a}**: " + ", ".join(f"{k}={v}" for k, v in sorted(ls.items())))

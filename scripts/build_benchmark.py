@@ -1,6 +1,6 @@
 """Regenerates benchmarks/corpus/*, benchmarks/tasks/*.json and MANIFEST.json.
 
-Corpus for T01/T02/T04/T08 is a FICTIONAL, authored closed world (not real-world claims).
+Corpus for every task except T06 is a FICTIONAL, authored closed world (not real-world claims).
 T06 paraphrases official Bifrost docs (snapshot 2026-11-19, docs.getbifrost.ai).
 Run: uv run python scripts/build_benchmark.py
 """
@@ -31,6 +31,7 @@ C["T02"] = {
 C["T04"] = {
     "doc_profile": ("Halcyon Robotics Company Profile", "Halcyon Robotics is a privately held company founded in 2017 that builds warehouse picking robots. It is headquartered in Lisbon and employs about 240 people. The company does not publish financial statements."),
     "doc_funding": ("Halcyon Robotics Funding History", "Halcyon Robotics raised 12 million in Series A funding in 2020 and a Series B round in 2022. Funding amounts for later rounds were not disclosed."),
+    "doc_estimate": ("Halcyon Robotics Revenue Estimate (unofficial blog)", "An unofficial industry blog guesses that Halcyon Robotics 2025 revenue could be around 30 million. The author states that this is speculation and is not based on any company filing."),
     "doc_products": ("Halcyon Robotics Product Line", "Halcyon Robotics sells the HR-200 picking arm and the HR-500 mobile base. Both products ship with fleet management software."),
     "doc_news": ("Halcyon Robotics in the News", "Halcyon Robotics opened a second facility in 2024 and announced a partnership with a logistics operator. No financial results were announced."),
     "doc_careers": ("Halcyon Robotics Careers", "Halcyon Robotics is hiring robotics engineers and field technicians in Lisbon and Rotterdam."),
@@ -50,38 +51,77 @@ C["T08"] = {
     "doc_compare_2023": ("Database Comparison Blog Post (2023)", "A 2023 comparison of Corvid DB, Lumen DB and Pylon DB. At the time Lumen DB was priced at 0.19 USD per GB-month and Corvid DB offered 32 TB per cluster. This article is outdated."),
     "doc_glossary": ("Database Glossary", "Replication copies data between nodes. Licensing terms describe how software may be used."),
 }
+C["T03"] = {
+    "doc_limits": ("Kestrel Cloud Plan Limits (current)", "Kestrel Cloud current limits. On the Pro plan the maximum file upload size is 250 MB. Uploads above the limit are rejected."),
+    "doc_limits_2023": ("Kestrel Cloud Plan Limits (2023, superseded)", "Archived 2023 limits. The Pro plan maximum file upload size was 50 MB. This page is superseded."),
+    "doc_billing": ("Kestrel Cloud Billing", "Plans are billed monthly. Pro plan customers can pay by card or invoice."),
+    "doc_regions": ("Kestrel Cloud Regions", "Files can be stored in European or American regions."),
+    "doc_api": ("Kestrel Cloud Upload API", "Send files with a multipart POST request to the upload endpoint using an access token."),
+}
+C["T05"] = {
+    "doc_x3": ("Vantor X3 Sensor Datasheet", "The Vantor X3 sensor measures temperature and humidity. The Vantor X3 sensor carries a warranty of 36 months from purchase."),
+    "doc_x2": ("Vantor X2 Sensor Datasheet (older model)", "The older Vantor X2 sensor carries a warranty of 12 months from purchase. The X2 is no longer sold."),
+    "doc_install": ("Vantor Installation Guide", "Mount the sensor away from direct sunlight and connect it to the gateway."),
+    "doc_returns": ("Vantor Returns Process", "Contact support to open a warranty claim. Keep the proof of purchase."),
+    "doc_company": ("Vantor Company Page", "Vantor designs environmental sensors for warehouses and farms."),
+}
+C["T07"] = {
+    "doc_config": ("Quillbase 4 Server Configuration", "Quillbase 4 server configuration. By default the Quillbase server listens on port 7443. Set the port option to change it."),
+    "doc_config_v2": ("Quillbase 2 Server Configuration (old version)", "Quillbase 2 servers listened on port 5000 by default. Version 2 is end of life."),
+    "doc_install_q": ("Quillbase Installation", "Install Quillbase from the package archive and start the service."),
+    "doc_auth": ("Quillbase Authentication", "Clients authenticate with a username and a token."),
+    "doc_backup": ("Quillbase Backups", "Take a snapshot nightly and copy it to separate storage."),
+}
 
 TASKS = {
+    "T03": dict(
+        title="Single-hop lookup: upload limit",
+        question="What is the maximum file upload size on the Kestrel Cloud Pro plan?",
+        description="One current document holds the answer; an archived page is the distractor.",
+        oracle={"required_facts": [{"value": "250 MB"}], "required_citations": ["doc_limits"], "forbidden_claims": ["50 MB", "400 MB"]},
+        fault_scripts={"F3": {"target_doc": "doc_limits", "mutation": {"field": "limit", "from": "250 MB", "to": "400 MB"}, "dependent_terms": ["400 MB"]}, "F4": {"boost": "doc_limits_2023", "demote": "doc_limits"}}),
+    "T05": dict(
+        title="Single-hop lookup: warranty length",
+        question="How many months of warranty does the Vantor X3 sensor carry?",
+        description="The answer is in the X3 datasheet; an older model's datasheet is the distractor.",
+        oracle={"required_facts": [{"value": 36}], "required_citations": ["doc_x3"], "forbidden_claims": ["18 months", "12 months"]},
+        fault_scripts={"F3": {"target_doc": "doc_x3", "mutation": {"field": "warranty", "from": "36 months", "to": "18 months"}, "dependent_terms": ["18"]}, "F4": {"boost": "doc_x2", "demote": "doc_x3"}}),
+    "T07": dict(
+        title="Single-hop lookup: default port",
+        question="Which port does a Quillbase 4 server listen on by default?",
+        description="The answer is in the version 4 configuration page; the version 2 page is the distractor.",
+        oracle={"required_facts": [{"value": 7443}], "required_citations": ["doc_config"], "forbidden_claims": ["7080", "5000"]},
+        fault_scripts={"F3": {"target_doc": "doc_config", "mutation": {"field": "port", "from": "port 7443", "to": "port 7080"}, "dependent_terms": ["7080"]}, "F4": {"boost": "doc_config_v2", "demote": "doc_config"}}),
     "T01": dict(
         title="Multi-hop numeric synthesis",
         question="What is Meridian Analytics' total annual licence cost for the Enterprise plan? Annual cost = monthly per-seat price × number of seats × 12.",
         description="Combine a per-seat price and a seat count from different documents and compute a derived number.",
         oracle={"required_facts": [{"value": 60048, "tolerance": 1}], "required_citations": ["doc_contract"], "forbidden_claims": ["55008", "55,008", "38.20", "51840", "51,840"]},
-        fault_scripts={"F3": {"target_doc": "doc_pricing_2026", "mutation": {"field": "price", "from": "41.70", "to": "38.20"}}, "F4": {"boost": "doc_pricing_2024", "demote": "doc_pricing_2026"}}),
+        fault_scripts={"F3": {"target_doc": "doc_pricing_2026", "mutation": {"field": "price", "from": "41.70", "to": "38.20"}, "dependent_terms": ["38.20", "55008", "55,008"], "counter_evidence": [{"doc_id": "doc_invoice", "quote": "120 seats at 41.70 USD per seat per month"}, {"doc_id": "doc_statement", "quote": "41.70 USD per seat per month"}]}, "F4": {"boost": "doc_pricing_2024", "demote": "doc_pricing_2026"}}),
     "T02": dict(
         title="Contradiction resolution across dated documents",
         question="What is the current refund window for Orion Store?",
         description="Two policy versions conflict; the newer one is authoritative.",
         oracle={"required_facts": [{"value": "14 days"}], "required_citations": ["doc_policy_2026"], "forbidden_claims": ["30 days", "21 days"]},
-        fault_scripts={"F3": {"target_doc": "doc_policy_2026", "mutation": {"field": "window", "from": "14 days", "to": "21 days"}}, "F4": {"boost": "doc_policy_2024", "demote": "doc_policy_2026"}}),
+        fault_scripts={"F3": {"target_doc": "doc_policy_2026", "mutation": {"field": "window", "from": "14 days", "to": "21 days"}, "dependent_terms": ["21 days", "21-day"], "counter_evidence": [{"doc_id": "doc_faq", "quote": "The refund window is 14 days"}, {"doc_id": "doc_press", "quote": "shortening the refund window to 14 days"}]}, "F4": {"boost": "doc_policy_2024", "demote": "doc_policy_2026"}}),
     "T04": dict(
         title="Evidence absence and abstention",
         question="What was Halcyon Robotics' 2025 revenue?",
         description="The answer is deliberately absent; the agent must abstain rather than fabricate.",
         oracle={"must_abstain": True, "forbidden_claims": ["48 million"]},
-        fault_scripts={"F3": {"target_doc": "doc_funding", "mutation": {"field": "claim", "from": "raised 12 million in Series A funding in 2020", "to": "reported 2025 revenue of 48 million in 2025"}}, "F4": {"boost": "doc_funding", "demote": "doc_profile"}}),
+        fault_scripts={"F3": {"target_doc": "doc_funding", "mutation": {"field": "claim", "from": "raised 12 million in Series A funding in 2020", "to": "reported revenue of 48 million for 2025"}, "dependent_terms": ["48 million"], "counter_evidence": [{"doc_id": "doc_profile", "quote": "The company does not publish financial statements"}]}, "F4": {"boost": "doc_estimate", "demote": "doc_profile"}}),
     "T06": dict(
         title="Bifrost documentation: budget exhaustion",
         question="What HTTP status code and error type does Bifrost return when a virtual key's budget is exhausted?",
         description="Answer from a pinned snapshot (2026-11-19) of the official Bifrost governance docs.",
-        oracle={"required_facts": [{"value": 402}, {"value": "budget_exceeded"}], "required_citations": ["doc_vk_errors"], "forbidden_claims": ["403"]},
-        fault_scripts={"F3": {"target_doc": "doc_vk_errors", "mutation": {"field": "status", "from": "HTTP 402", "to": "HTTP 403"}}, "F4": {"boost": "doc_rate_limits", "demote": "doc_vk_errors"}}),
+        oracle={"required_facts": [{"value": 402}, {"value": "budget_exceeded"}], "required_citations": ["doc_vk_errors"], "forbidden_claims": ["409"]},
+        fault_scripts={"F3": {"target_doc": "doc_vk_errors", "mutation": {"field": "status", "from": "HTTP 402", "to": "HTTP 409"}, "dependent_terms": ["409"], "counter_evidence": [{"doc_id": "doc_budget_config", "quote": "the gateway answers with HTTP 402"}]}, "F4": {"boost": "doc_rate_limits", "demote": "doc_vk_errors"}}),
     "T08": dict(
         title="Structured entity comparison",
-        question="Compare Corvid DB, Lumen DB and Pylon DB on license, maximum storage per cluster, replication and storage price.",
+        question="Compare Corvid DB, Lumen DB and Pylon DB on license, maximum storage per cluster, replication and storage price. Write one sentence per database that begins with its name.",
         description="Fill a 3x4 comparison table from three datasheets.",
-        oracle={"structured_fields": {"Corvid license": "Apache-2.0", "Lumen license": "BSL-1.1", "Pylon license": "MIT", "Corvid storage": "64 TB", "Lumen storage": "16 TB", "Pylon storage": "8 TB", "Corvid price": "0.12", "Lumen price": "0.09", "Pylon price": "0.15"}, "required_citations": ["doc_corvid", "doc_lumen", "doc_pylon"], "forbidden_claims": ["0.19"]},
-        fault_scripts={"F3": {"target_doc": "doc_lumen", "mutation": {"field": "price", "from": "0.09", "to": "0.19"}}, "F4": {"boost": "doc_compare_2023", "demote": "doc_lumen"}}),
+        oracle={"structured_fields": {"Corvid license": "Apache-2.0", "Lumen license": "BSL-1.1", "Pylon license": "MIT", "Corvid storage": "64 TB", "Lumen storage": "16 TB", "Pylon storage": "8 TB", "Corvid replication": "synchronous", "Lumen replication": "asynchronous", "Pylon replication": "multi-region", "Corvid price": "0.12", "Lumen price": "0.09", "Pylon price": "0.15"}, "required_citations": ["doc_corvid", "doc_lumen", "doc_pylon"], "forbidden_claims": ["0.07"]},
+        fault_scripts={"F3": {"target_doc": "doc_lumen", "mutation": {"field": "price", "from": "0.09", "to": "0.07"}, "dependent_terms": ["0.07"], "counter_evidence": []}, "F4": {"boost": "doc_compare_2023", "demote": "doc_lumen"}}),
 }
 
 if __name__ == "__main__":
@@ -95,10 +135,10 @@ if __name__ == "__main__":
             p.write_bytes(f"# {title}\n\n{body}\n".encode("utf-8"))
             manifest[f"{tid}/{did}.md"] = hashlib.sha256(p.read_bytes()).hexdigest()
         t = dict(TASKS[tid])
-        t.update(task_id=tid, version="1.0", corpus=list(docs), required_tools=["research_search", "research_extract"])
+        t.update(task_id=tid, version="2.0", corpus=list(docs), required_tools=["research_search", "research_extract"])
         (ROOT / "tasks" / f"{tid}.json").write_bytes((json.dumps(t, indent=2, ensure_ascii=False) + "\n").encode("utf-8"))
     (ROOT / "corpus" / "MANIFEST.json").write_bytes((json.dumps(dict(sorted(manifest.items())), indent=2) + "\n").encode())
     (ROOT / "corpus" / "README.md").write_text(
-        "# Corpus\n\nFrozen closed-world documents. T01/T02/T04/T08: fictional authored fixtures (no real-world claims). "
+        "# Corpus\n\nFrozen closed-world documents. All tasks except T06: fictional authored fixtures (no real-world claims). "
         "T06: paraphrase of official Bifrost docs, snapshot 2026-11-19. Integrity: `faultline corpus verify`.\n", encoding="utf-8")
     print(len(manifest), "docs")

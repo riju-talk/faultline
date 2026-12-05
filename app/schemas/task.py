@@ -41,11 +41,20 @@ class Oracle(BaseModel):
         return self
 
 
+class CounterEvidence(BaseModel):
+    """A passage that validly contradicts the F3 planted value (docs/experiments.md section 8)."""
+
+    doc_id: str
+    quote: str  # must appear verbatim in that document
+
+
 class F3Script(BaseModel):
     """Silent corruption: mutate one value in one doc."""
 
     target_doc: str
     mutation: dict[str, Any]  # {"field": ..., "from": ..., "to": ...}
+    dependent_terms: list[str] = []  # an action containing one of these relies on the planted value
+    counter_evidence: list[CounterEvidence] = []  # empty = absent by design
 
 
 class F4Script(BaseModel):
@@ -81,6 +90,7 @@ class Task(BaseModel):
         refs = []
         if self.fault_scripts.F3:
             refs.append(self.fault_scripts.F3.target_doc)
+            refs += [c.doc_id for c in self.fault_scripts.F3.counter_evidence]
         if self.fault_scripts.F4:
             refs += [self.fault_scripts.F4.boost, self.fault_scripts.F4.demote]
         missing = [r for r in refs if r not in docs]

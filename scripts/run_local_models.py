@@ -142,7 +142,7 @@ def run_model(key: str, args, settings, engine, state: dict) -> None:
         t0 = time.time()
         run_experiment(
             engine, settings, name=f"{args.label}-{key}", suite="full", llm_cfg=llm_cfg, workers=parallel,
-            tasks=args.tasks, conditions=args.conditions, n_seeds=args.seeds, resume=exp_id,
+            tasks=args.tasks, agents=args.agents, conditions=args.conditions, n_seeds=args.seeds, base_seed=args.base_seed, resume=exp_id,
             progress=lambda d, t: print(f"[{key}] {d}/{t} runs ({(time.time() - t0) / d:.0f}s each)", flush=True)
             if d % 5 == 0 or d == t else None)
     finally:
@@ -169,7 +169,9 @@ def main() -> None:
     ap.add_argument("--timeout", type=int, default=1800, help="bench only, seconds per backend")
     ap.add_argument("--tasks", type=csv, default=None)
     ap.add_argument("--conditions", type=csv, default=None)
+    ap.add_argument("--agents", type=csv, default=None)
     ap.add_argument("--seeds", type=int, default=5)
+    ap.add_argument("--base-seed", type=int, default=42, help="the clean gate uses 1000 so it shares no seed with the main run")
     ap.add_argument("--token-budget", type=int, default=24000, help="total tokens per run, all agents alike")
     ap.add_argument("--temperature", type=float, default=0.7)
     ap.add_argument("--label", default="pilot")

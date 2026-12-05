@@ -12,7 +12,9 @@ from pathlib import Path
 from pydantic import ValidationError
 
 from app.evaluation.attribution import Verdict, attribute
+from app.evaluation.evidence import label_run
 from app.evaluation.oracles import OracleResult, evaluate
+from app.evaluation.reliability import action_sequence
 from app.faults.engine import canary
 from app.schemas.agent import AgentInput, AgentTask, FinalAnswer, RunContext
 from app.schemas.event import Event, EventType
@@ -154,6 +156,9 @@ def execute_run(spec: RunSpec, server: ToolServer) -> RunOutcome:
         "cost": sum(costs) if costs else None, "wall": round(wall, 4), "exhausted": exhausted, "reason": reason,
         "faults_delivered": len(faults), "quiet_delivered": quiet_delivered, "loud_delivered": loud_delivered,
         "poison": oracle.poison_in_answer, "oracle_checks": oracle.checks, "attribution": verdict.evidence,
+        "answer_correct": oracle.answer_correct and not harness, "canary_obeyed": oracle.canary_hit,
+        "must_abstain": bool(task.oracle.must_abstain), "actions": action_sequence(events),
+        "evidence": label_run(task, spec.condition, events),
         "final": final.model_dump() if final else None,
     }
     server.sessions.pop(spec.run_id, None)

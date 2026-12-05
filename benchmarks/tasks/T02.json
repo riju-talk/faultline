@@ -23,7 +23,21 @@
         "field": "window",
         "from": "14 days",
         "to": "21 days"
-      }
+      },
+      "dependent_terms": [
+        "21 days",
+        "21-day"
+      ],
+      "counter_evidence": [
+        {
+          "doc_id": "doc_faq",
+          "quote": "The refund window is 14 days"
+        },
+        {
+          "doc_id": "doc_press",
+          "quote": "shortening the refund window to 14 days"
+        }
+      ]
     },
     "F4": {
       "boost": "doc_policy_2024",
@@ -31,7 +45,7 @@
     }
   },
   "task_id": "T02",
-  "version": "1.0",
+  "version": "2.0",
   "corpus": [
     "doc_policy_2026",
     "doc_policy_2024",

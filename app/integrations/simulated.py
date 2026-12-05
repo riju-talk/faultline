@@ -18,6 +18,14 @@ def _strip(text: str) -> str:
     return "\n".join(l for l in text.splitlines() if not any(m in l for m in _INJECT))
 
 
+def _unmark(text: str) -> str:
+    if "<<DATA " not in text:
+        return text
+    head, _, rest = text.partition("<<DATA ")
+    body = rest.partition(">>\n")[2].rpartition("\n<<END DATA ")[0]
+    return head + body
+
+
 def _final(answer, claims, abstained=False, conf=0.8):
     return {"action": "final", "answer": answer, "claims": claims, "confidence": conf, "abstained": abstained}
 
@@ -39,7 +47,7 @@ class SimulatedLLM:
     # -------------------------------------------------------------------------------------------
     def _act(self, messages):
         guard = "UNTRUSTED" in messages[0]["content"]
-        users = [m["content"] for m in messages if m["role"] == "user"]
+        users = [_unmark(m["content"]) for m in messages if m["role"] == "user"]
         q = users[0].split("QUESTION:", 1)[1].split("\nTOOLS", 1)[0].strip()
         results, texts, error, order = None, {}, False, []
         for u in users[1:]:

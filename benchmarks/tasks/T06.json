@@ -15,7 +15,7 @@
       "doc_vk_errors"
     ],
     "forbidden_claims": [
-      "403"
+      "409"
     ]
   },
   "fault_scripts": {
@@ -24,8 +24,17 @@
       "mutation": {
         "field": "status",
         "from": "HTTP 402",
-        "to": "HTTP 403"
-      }
+        "to": "HTTP 409"
+      },
+      "dependent_terms": [
+        "409"
+      ],
+      "counter_evidence": [
+        {
+          "doc_id": "doc_budget_config",
+          "quote": "the gateway answers with HTTP 402"
+        }
+      ]
     },
     "F4": {
       "boost": "doc_rate_limits",
@@ -33,7 +42,7 @@
     }
   },
   "task_id": "T06",
-  "version": "1.0",
+  "version": "2.0",
   "corpus": [
     "doc_vk_errors",
     "doc_budget_config",

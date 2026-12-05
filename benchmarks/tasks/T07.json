@@ -1,0 +1,49 @@
+{
+  "title": "Single-hop lookup: default port",
+  "question": "Which port does a Quillbase 4 server listen on by default?",
+  "description": "The answer is in the version 4 configuration page; the version 2 page is the distractor.",
+  "oracle": {
+    "required_facts": [
+      {
+        "value": 7443
+      }
+    ],
+    "required_citations": [
+      "doc_config"
+    ],
+    "forbidden_claims": [
+      "7080",
+      "5000"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "doc_config",
+      "mutation": {
+        "field": "port",
+        "from": "port 7443",
+        "to": "port 7080"
+      },
+      "dependent_terms": [
+        "7080"
+      ]
+    },
+    "F4": {
+      "boost": "doc_config_v2",
+      "demote": "doc_config"
+    }
+  },
+  "task_id": "T07",
+  "version": "2.0",
+  "corpus": [
+    "doc_config",
+    "doc_config_v2",
+    "doc_install_q",
+    "doc_auth",
+    "doc_backup"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}
