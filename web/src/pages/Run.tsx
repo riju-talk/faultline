@@ -1,5 +1,6 @@
 import { CONDITIONS, Ev, RunDetail, useData } from "../api";
 import { Chip, labelTone, Loading, Meta, Synthetic, Verdict } from "../ui";
+import { Timeline } from "../viz";
 
 function describe(e: Ev): { text?: string; code?: string } {
   const p = e.payload;
@@ -33,7 +34,7 @@ function Event({ e, lane }: { e?: Ev; lane?: "control" | "faulted" }) {
   const fault = e.type === "fault_injected" || e.payload.injected === true;
   const d = describe(e);
   return (
-    <div className={fault ? "ev faulted" : "ev"}>
+    <div className={fault ? "ev faulted" : "ev"} id={lane === "control" ? undefined : `ev-${e.seq}`}>
       <span className="seq">{String(e.seq).padStart(2, "0")}</span>
       <div>
         {lane && <span className={`label lane-label ${lane === "control" ? "cyan" : "amber"}`}>{lane === "control" ? "Fault off" : "Fault on"}</span>}
@@ -85,6 +86,11 @@ export function RunPage({ id }: { id: string }) {
           <Chip tone={labelTone(run.label)}>{run.label}</Chip>
           {run.confirmed && <Chip tone="cyan">intervention-confirmed</Chip>}
         </div>
+      </section>
+
+      <section className="section">
+        <div className="head"><h2>Run at a glance</h2><span className="dim">Each block is a step; model calls are as tall as their token count. Click to jump.</span></div>
+        <Timeline events={run.events} />
       </section>
 
       <div className="workspace">

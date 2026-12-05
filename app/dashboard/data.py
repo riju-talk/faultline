@@ -1,6 +1,7 @@
 """JSON the React dashboard reads. Served live by FastAPI and exported as static files for the hosted demo."""
 from sqlmodel import Session, select
 
+from app.evaluation.oracles import answer_correct
 from app.evaluation.report import build_report, to_markdown
 from app.storage.models import EventRow, Experiment, Run
 
@@ -31,10 +32,25 @@ def divergence(faulted: list[dict], control: list[dict]) -> int | None:
     return None if len(faulted) == len(control) else min(len(faulted), len(control))
 
 
+def outcome(r: Run) -> str | None:
+    """correct | wrong | malformed (ended with an answer that failed the format) | no_answer (budget or error)."""
+    if r.status != "complete":
+        return None
+    m = r.metrics
+    if m.get("answer_correct", answer_correct(m.get("oracle_checks") or [])):
+        return "correct"
+    if m.get("final"):
+        return "wrong"
+    return "malformed" if m.get("reason") == "final" else "no_answer"
+
+
 def _summary_row(r: Run) -> dict:
+    m = r.metrics
     return {"id": slug(r.id), "task": r.task_id, "agent": r.agent_id, "condition": r.condition, "seed": r.seed,
             "status": r.status, "success": r.success, "label": r.failure_label,
-            "confirmed": r.metrics.get("intervention_confirmed")}
+            "confirmed": m.get("intervention_confirmed"), "outcome": outcome(r),
+            "tokens": m.get("tokens"), "tool_calls": m.get("tool_calls"), "steps": m.get("steps"),
+            "wall": m.get("wall"), "format_errors": m.get("format_errors")}
 
 
 def index_data(s: Session) -> dict:
@@ -44,6 +60,7 @@ def index_data(s: Session) -> dict:
         valid = [r for r in runs if r.status == "complete"]
         out.append({"id": e.id, "name": e.name, "suite": e.suite, "status": e.status, "runs": len(runs),
                     "valid": len(valid), "passed": sum(1 for r in valid if r.success),
+                    "correct": sum(1 for r in valid if outcome(r) == "correct"),
                     "synthetic": bool(e.configuration.get("synthetic")),
                     "model": (e.configuration.get("llm") or {}).get("model", "")})
     return {"experiments": out}

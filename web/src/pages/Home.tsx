@@ -1,5 +1,6 @@
 import { CONDITIONS, Experiment, ExperimentRow, pct, RunRow, useData } from "../api";
 import { Chip, labelTone, Loading, Meta, Synthetic, Verdict } from "../ui";
+import { GateBars } from "../viz";
 
 const FEATURED = [
   ["T06", "baseline_react", "F3", "A value is silently corrupted", "The search result says 409 instead of 402. The baseline repeats it."],
@@ -63,6 +64,17 @@ export function Home() {
           </div>
         )}
       </section>
+      {real.some((e) => e.name.startsWith("gate-")) && (
+        <section className="section">
+          <div className="head"><h2>Clean gate: can each model do the tasks at all?</h2>
+            <span className="dim">No faults, plain agent, 8 tasks × 5 repeats. A model needs 40% correct before fault effects are measured. Click a bar for its runs.</span></div>
+          <GateBars bar={{ at: 0.4, label: "40% bar" }} onPick={(id) => { location.hash = `#/experiment/${id}`; }}
+            rows={real.filter((e) => e.name.startsWith("gate-")).map((e) => ({
+              id: e.id, label: e.model.split("/").pop() ?? e.model, c: e.correct ?? 0, n: e.valid,
+              value: e.valid ? (e.correct ?? 0) / e.valid : 0,
+            })).sort((a, b) => b.value - a.value)} />
+        </section>
+      )}
 
       {latest && (
         <Meta big items={[

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Cell, CONDITIONS, Experiment, pct, Reliability, Share, useData } from "../api";
 import { Chip, heat, labelTone, Loading, Meta, Synthetic, Verdict } from "../ui";
+import { CostScatter, OutcomeStack, RunGrid } from "../viz";
 
 function Heatmap({ summary, conds }: { summary: Record<string, Record<string, Cell>>; conds: string[] }) {
   return (
@@ -142,6 +143,24 @@ export function ExperimentPage({ id }: { id: string }) {
           <button className="btn" onClick={download}>Download report</button>
         </div>
       </section>
+
+      {runs.some((r) => r.outcome) && (
+        <>
+          <div className="head section"><h2>How each run ended</h2>
+            <span className="dim">Answer correct = right value, nothing forbidden; citations not required. Hover a bar for counts.</span></div>
+          <OutcomeStack runs={runs} />
+          <div className="duo">
+            <div>
+              <div className="head section"><h2>Every run</h2><span className="dim">Rows are tasks, columns are repeats. Click a square for its trace.</span></div>
+              <RunGrid runs={runs} />
+            </div>
+            <div>
+              <div className="head section"><h2>What each run cost</h2><span className="dim">Tokens against model calls, coloured as above. Click a dot for its trace.</span></div>
+              <CostScatter runs={runs} />
+            </div>
+          </div>
+        </>
+      )}
 
       <div className="head section"><h2>Pass rate: agent × condition</h2></div>
       <Heatmap summary={report.summary} conds={conds} />

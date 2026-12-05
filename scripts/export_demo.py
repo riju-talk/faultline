@@ -2,7 +2,7 @@
 
 Runs every task x agent x condition once with the scripted test double into a temporary DB and writes the
 same JSON the live dashboard serves. Output is synthetic and flagged as such.
-    uv run python scripts/export_demo.py [--real ID[,ID...]] [--all-traces]
+    uv run python scripts/export_demo.py [--real ID[,ID...]] [--all-traces] [--real-only]
 --real also publishes those stored experiments (from DATABASE_URL), listed first. Full traces are published for the
 first seed only (repository size); every run still counts in the tables.
 """
@@ -50,12 +50,14 @@ def main() -> None:
             raise SystemExit("some runs did not complete; not exporting")
         if out.exists():
             shutil.rmtree(out)  # generated files only
-        write(out / "index.json", data.index_data(s))
-        write(out / "experiments" / f"{eid}.json", data.experiment_data(s, eid))
-        for r in runs:
-            write(out / "runs" / f"{data.slug(r.id)}.json", data.run_data(s, r.id))
-        synthetic_index = data.index_data(s)["experiments"]
-    total = len(runs)
+        real_only = "--real-only" in sys.argv  # publish no synthetic data at all
+        synthetic_index = [] if real_only else data.index_data(s)["experiments"]
+        if not real_only:
+            write(out / "index.json", data.index_data(s))
+            write(out / "experiments" / f"{eid}.json", data.experiment_data(s, eid))
+            for r in runs:
+                write(out / "runs" / f"{data.slug(r.id)}.json", data.run_data(s, r.id))
+    total = 0 if real_only else len(runs)
     if "--real" in sys.argv:
         real_ids = sys.argv[sys.argv.index("--real") + 1].split(",")
         entries = []

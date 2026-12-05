@@ -19,7 +19,7 @@ export const labelTone = (label: string | null) =>
 
 export const Loading = ({ error }: { error?: string }) => (
   <div className="empty-state" role="status">
-    {error ? <>Could not load data: {error}. Locally, run <code>uv run faultline serve</code>.</> : "Loading…"}
+    {error ? <>Could not load data: {error}. Try reloading the page (Ctrl+Shift+R).</> : <><span className="spinner" aria-hidden="true" /> Loading run data…</>}
   </div>
 );
 

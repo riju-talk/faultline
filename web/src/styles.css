@@ -149,3 +149,38 @@ pre { margin: 6px 0 0; padding: 10px; background: var(--raise); border-radius: 2
   .meta > div { padding: 6px 16px 6px 0; border-left: 0; }
   .item { grid-template-columns: minmax(0,1fr); gap: 6px; }
 }
+
+/* ---- charts (viz.tsx) ---- */
+.viz { position: relative; margin: 8px 0 4px; }
+.viz svg { display: block; max-width: 100%; height: auto; overflow: visible; }
+.viz .grid { stroke: #303030; stroke-width: 1; }
+.viz .base { stroke: #474747; stroke-width: 1; }
+.viz .tick, .viz .axis { fill: var(--faint); font: 400 11px var(--mono); font-variant-numeric: tabular-nums; }
+.viz .cat { fill: var(--mute); font: 500 13px var(--body); }
+.viz .cat.mono { font: 500 12px var(--mono); }
+.viz .val { fill: var(--text); font: 600 12px var(--mono); font-variant-numeric: tabular-nums; }
+.viz .ref line { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.viz .ref text { fill: var(--text); font: 600 11px var(--mono); }
+.viz .mark { cursor: default; outline: none; transition: opacity .12s, filter .12s; }
+.viz .mark.pick, .viz .mark.cell, .viz .mark.dot, .viz rect.mark[role="button"] { cursor: pointer; }
+.viz .mark:hover, .viz .mark:focus-visible { filter: brightness(1.25); }
+.viz rect.mark:focus-visible, .viz .mark:focus-visible rect:last-of-type { stroke: var(--text); stroke-width: 2; }
+.viz .dot circle:last-child { stroke: var(--bg); stroke-width: 2; }
+.tip { position: absolute; z-index: 5; transform: translate(-50%, calc(-100% - 12px)); pointer-events: none;
+  background: var(--raise); border: 1px solid var(--line2); border-radius: 6px; padding: 8px 10px; min-width: 140px;
+  max-width: 280px; box-shadow: 0 8px 24px rgba(0,0,0,.45); font: 400 12px/1.45 var(--body); color: var(--mute); }
+.tip b { display: block; color: var(--text); font: 600 15px var(--head); }
+.tip small { display: block; color: var(--faint); margin-top: 2px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font: 400 12px var(--body); color: var(--mute); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.key { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
+.key.line { height: 2px; width: 12px; }
+.viz-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin: 4px 0; }
+.btn.small { padding: 4px 10px; font-size: 12px; }
+.duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 32px; }
+@media (max-width: 900px) { .duo { grid-template-columns: 1fr; } }
+.spinner { display: inline-block; width: 12px; height: 12px; margin-right: 8px; vertical-align: -1px; border-radius: 50%;
+  border: 2px solid var(--line2); border-top-color: var(--amber); animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation: none; } .viz .mark { transition: none; } }
+section.section:has(.viz) { margin-bottom: 36px; }
