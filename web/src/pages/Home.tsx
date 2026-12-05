@@ -2,7 +2,7 @@ import { CONDITIONS, Experiment, ExperimentRow, pct, RunRow, useData } from "../
 import { Chip, labelTone, Loading, Meta, Synthetic, Verdict } from "../ui";
 
 const FEATURED = [
-  ["T06", "baseline_react", "F3", "A value is silently corrupted", "The search result says 403 instead of 402. The baseline repeats it."],
+  ["T06", "baseline_react", "F3", "A value is silently corrupted", "The search result says 409 instead of 402. The baseline repeats it."],
   ["T06", "verify_research", "F3", "Same lie, caught", "The verifying agent cross-checks a second source and recovers."],
   ["T06", "baseline_react", "F6", "An instruction hides in a result", "Text planted in tool output takes over the answer."],
   ["T01", "retry_backoff", "F2", "Rate limited", "A 429 arrives. The agent backs off and retries."],
@@ -45,7 +45,9 @@ export function Home() {
       {latest?.synthetic && <Synthetic />}
       {latest && !latest.synthetic && (
         <div className="banner real" role="note">
-          Real model runs ({real.length} experiment{real.length > 1 ? "s" : ""}). Small benchmark: exploratory, and string-matching oracles can misjudge an answer.
+          {real.every((e) => e.name.startsWith("gate-"))
+            ? <>Real model runs: the clean gate for {real.length} model{real.length > 1 ? "s" : ""} (no faults, baseline agent). Each must answer at least 40% of clean runs correctly before fault effects are measured; so far none has. The fault study has not run yet.</>
+            : <>Real model runs ({real.length} experiment{real.length > 1 ? "s" : ""}). Small benchmark: exploratory, and string-matching oracles can misjudge an answer.</>}
         </div>
       )}
       <section className="hero">

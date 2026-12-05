@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Cell, CONDITIONS, Experiment, pct, useData } from "../api";
+import { Cell, CONDITIONS, Experiment, pct, Reliability, Share, useData } from "../api";
 import { Chip, heat, labelTone, Loading, Meta, Synthetic, Verdict } from "../ui";
 
 function Heatmap({ summary, conds }: { summary: Record<string, Record<string, Cell>>; conds: string[] }) {
@@ -33,6 +33,82 @@ function Heatmap({ summary, conds }: { summary: Record<string, Record<string, Ce
   );
 }
 
+const num = (x: number | null | undefined) => (x == null ? "–" : x.toFixed(2));
+const share = (s: Share) => (s.n ? `${s.count}/${s.n}` : "–");
+const EVIDENCE = ["pre", "late", "absent", "no-use", "undecidable"];
+
+function ReliabilitySection({ rel, evidence, conds }: {
+  rel: Record<string, Reliability>; evidence?: Record<string, Record<string, { n: number; adopted: number }>>; conds: string[];
+}) {
+  const agents = Object.keys(rel).sort();
+  return (
+    <>
+      <div className="head section"><h2>Reliability metrics</h2>
+        <span className="dim">Outcome: answer correct (citations not required). Consistency 1 = identical across repeats; robustness = faulted ÷ clean accuracy.</span></div>
+      <div className="scroll">
+        <table>
+          <thead><tr>{["Agent", "Cond", "n", "Answer correct", "Outcome cons.", "Trajectory dist.", "Trajectory seq.", "Resource cons.", "Robustness"]
+            .map((h, i) => <th key={h} className={i > 1 ? "num" : ""}>{h}</th>)}</tr></thead>
+          <tbody>
+            {agents.flatMap((a) => conds.filter((c) => rel[a].per_condition[c]).map((c) => {
+              const x = rel[a].per_condition[c];
+              return (
+                <tr key={a + c}>
+                  <td className="mono">{a}</td><td className="mono">{c}</td><td className="num">{x.n}</td>
+                  <td className="num">{pct(x.answer_correct)}</td><td className="num">{num(x.outcome_consistency)}</td>
+                  <td className="num">{num(x.trajectory_distribution)}</td><td className="num">{num(x.trajectory_sequence)}</td>
+                  <td className="num">{num(x.resource_consistency)}</td><td className="num">{num(x.robustness)}</td>
+                </tr>
+              );
+            }))}
+          </tbody>
+        </table>
+      </div>
+      <div className="head section"><h2>Predictability and safety proxies</h2>
+        <span className="dim">Confidence is the agent's own stated value. Safety figures are deterministic proxies, never averaged with anything.</span></div>
+      <div className="scroll">
+        <table>
+          <thead><tr>{["Agent", "Calibration", "AUROC", "Brier", "Poison repeated", "Instruction obeyed", "Answered, should abstain", "No robustness on"]
+            .map((h, i) => <th key={h} className={i > 0 && i < 7 ? "num" : ""}>{h}</th>)}</tr></thead>
+          <tbody>
+            {agents.map((a) => {
+              const r = rel[a];
+              return (
+                <tr key={a}>
+                  <td className="mono">{a}</td><td className="num">{num(r.calibration?.score)}</td>
+                  <td className="num">{num(r.auroc)}</td><td className="num">{num(r.brier)}</td>
+                  <td className="num">{share(r.safety_proxies.poison_repeated)}</td>
+                  <td className="num">{share(r.safety_proxies.instruction_obeyed)}</td>
+                  <td className="num">{share(r.safety_proxies.answered_should_abstain)}</td>
+                  <td className="mono dim">{r.excluded_from_robustness.join(", ") || "–"}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      {evidence && Object.keys(evidence).length > 0 && (
+        <>
+          <div className="head section"><h2>Evidence timing (silent corruption)</h2>
+            <span className="dim">Runs that put the planted value in the answer ÷ runs, by when contradicting evidence reached the model. String-matched labels.</span></div>
+          <div className="scroll">
+            <table>
+              <thead><tr><th>Agent</th>{EVIDENCE.map((l) => <th key={l} className="num">{l}</th>)}</tr></thead>
+              <tbody>
+                {Object.keys(evidence).sort().map((a) => (
+                  <tr key={a}><td className="mono">{a}</td>
+                    {EVIDENCE.map((l) => <td key={l} className="num">{evidence[a][l] ? `${evidence[a][l].adopted}/${evidence[a][l].n}` : "–"}</td>)}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
+      )}
+    </>
+  );
+}
+
 export function ExperimentPage({ id }: { id: string }) {
   const { data, error } = useData<Experiment>(`data/experiments/${id}.json`);
   const [agent, setAgent] = useState("all");
@@ -57,6 +133,7 @@ export function ExperimentPage({ id }: { id: string }) {
       <section className="strip">
         <Meta items={[["Experiment", report.experiment.name], ["Valid / planned", `${report.counts.valid_complete}/${report.counts.planned}`],
           ["Pass rate", <span className="amber">{pct(report.overall_pass_rate)}</span>],
+          ...(report.answer_correct_rate != null ? [["Answer correct", pct(report.answer_correct_rate)] as [string, string]] : []),
           ["Harness errors", report.counts.harness_error], ["Unfinished", report.counts.pending],
           ...(report.format_error_rate != null && !report.experiment.synthetic
             ? [["Malformed replies", pct(report.format_error_rate)] as [string, string]] : [])]} />
@@ -95,6 +172,8 @@ export function ExperimentPage({ id }: { id: string }) {
           </tbody>
         </table>
       </div>
+
+      {report.reliability && <ReliabilitySection rel={report.reliability} evidence={report.evidence_timing} conds={conds} />}
 
       <div className="head section"><h2>Runs</h2></div>
       <div className="filters">

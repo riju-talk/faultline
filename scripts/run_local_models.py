@@ -42,11 +42,14 @@ MODELS = {
     "granite": ("ibm-granite/granite-3.3-2b-instruct", "707f574c6205", False),
     "falcon": ("tiiuae/Falcon3-1B-Instruct", "28ba2251970a", False),
     "phi": ("microsoft/Phi-3.5-mini-instruct", "2fe192450127", True),  # 4-bit: too big for 8 GB at fp16
+    # Larger models for when the 1-2B models fail the clean gate (decision D4)
+    "qwen7b": ("Qwen/Qwen2.5-7B-Instruct", "a09a35458c70", True),
+    "granite8b": ("ibm-granite/granite-3.3-8b-instruct", "51dd4bc2ade4", True),
 }
 
 
 # Copies of each model that fit in 8 GB VRAM at once (a second copy that spills to system RAM is far slower).
-MAX_COPIES = {"qwen": 2, "smollm": 1, "granite": 1, "falcon": 1, "phi": 2}
+MAX_COPIES = {"qwen": 2, "smollm": 1, "granite": 1, "falcon": 1, "phi": 2, "qwen7b": 1, "granite8b": 1}
 
 
 def full_revision(repo: str, prefix: str) -> str:
@@ -157,7 +160,15 @@ def run_model(key: str, args, settings, engine, state: dict) -> None:
         clean(key)
 
 
+def keep_awake() -> None:
+    """Ask Windows not to sleep while this process runs (released automatically when it exits)."""
+    if os.name == "nt":
+        import ctypes
+        ctypes.windll.kernel32.SetThreadExecutionState(0x80000000 | 0x00000001)  # ES_CONTINUOUS | ES_SYSTEM_REQUIRED
+
+
 def main() -> None:
+    keep_awake()
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # model output on a cp1252 console
     csv = lambda v: [x for x in v.split(",") if x]  # noqa: E731
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)

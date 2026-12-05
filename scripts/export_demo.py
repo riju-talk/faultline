@@ -2,7 +2,7 @@
 
 Runs every task x agent x condition once with the scripted test double into a temporary DB and writes the
 same JSON the live dashboard serves. Output is synthetic and flagged as such.
-    uv run python scripts/export_demo.py [--real ID[,ID...]]
+    uv run python scripts/export_demo.py [--real ID[,ID...]] [--all-traces]
 --real also publishes those stored experiments (from DATABASE_URL), listed first. Full traces are published for the
 first seed only (repository size); every run still counts in the tables.
 """
@@ -24,6 +24,12 @@ from app.dashboard import data  # noqa: E402
 from app.experiments.orchestrator import run_experiment  # noqa: E402
 from app.storage.database import init_db, make_engine  # noqa: E402
 from app.storage.models import Run  # noqa: E402
+
+
+GATE_NOTE = ("Clean gate: baseline agent only, no faults, 5 repeats per task. It checks whether the model can do the "
+             "tasks at all (bar: 40% answer correct, strict answer format). Excluded from study results.")
+NOTES = {"exp-20261204-191530-qwen": "Ran before a harness fix: when the model omitted an optional answer field, the whole "
+         "answer was discarded. Shown as run (9/40 answer correct); re-scored with the fix it is 12/40."}
 
 
 def write(path: Path, value) -> None:
@@ -59,7 +65,10 @@ def main() -> None:
                 if bundle is None or bundle["report"]["experiment"]["synthetic"] or bundle["report"]["experiment"]["status"] != "complete":
                     raise SystemExit(f"--real needs completed, non-synthetic experiment ids: {real_id}")
                 real_runs = list(s.exec(select(Run).where(Run.experiment_id == real_id)))
-                traced = [r for r in real_runs if r.seed == min(x.seed for x in real_runs)]
+                every = "--all-traces" in sys.argv
+                traced = [r for r in real_runs if every or r.seed == min(x.seed for x in real_runs)]
+                if bundle["report"]["experiment"]["name"].startswith("gate-"):
+                    bundle["report"]["limitations"] = [GATE_NOTE] + ([NOTES[real_id]] if real_id in NOTES else [])                         + bundle["report"]["limitations"]
                 has_trace = {data.slug(r.id) for r in traced}
                 for row in bundle["runs"]:
                     row["trace"] = row["id"] in has_trace

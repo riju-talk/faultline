@@ -18,6 +18,16 @@ export type Cell = {
   degradation: number | null; silent_failure_rate: number | null; recovery_rate: number | null;
   tool_calls_mean: number | null; tokens_mean: number | null; latency_median: number | null; cost_per_success: number | null;
 };
+export type Share = { rate: number | null; n: number; count: number };
+export type RelCell = {
+  n: number; answer_correct: number | null; outcome_consistency: number | null; trajectory_distribution: number | null;
+  trajectory_sequence: number | null; resource_consistency: number | null; robustness?: number | null;
+};
+export type Reliability = {
+  per_condition: Record<string, RelCell>; excluded_from_robustness: string[];
+  calibration: { score: number; n: number } | null; auroc: number | null; brier: number | null; no_confidence: number;
+  safety_proxies: Record<"poison_repeated" | "instruction_obeyed" | "answered_should_abstain", Share>;
+};
 export type Experiment = {
   report: {
     experiment: { id: string; name: string; status: string; synthetic: boolean };
@@ -25,6 +35,9 @@ export type Experiment = {
     overall_pass_rate: number | null;
     summary: Record<string, Record<string, Cell>>;
     format_error_rate?: number | null;
+    answer_correct_rate?: number | null;
+    reliability?: Record<string, Reliability>;
+    evidence_timing?: Record<string, Record<string, { n: number; adopted: number }>>;
     limitations: string[];
   };
   markdown: string;

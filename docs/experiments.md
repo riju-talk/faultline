@@ -73,6 +73,10 @@ answer), now fixed. Re-scoring the stored answers with only that fix gives 12 of
 slips (object as answer, evidence as plain strings, missing confidence) would give 19 of 40 (47.5%); that is
 **not adopted**: the maintainer chose strict format scoring (2026-12-05), so Qwen fails the gate at 30%.
 
+SmolLM2-1.7B (`exp-20261205-041856-smollm`): 1 of 40 (2.5%), **fails**. 32 runs gave no valid answer; 20 final
+answers omitted `confidence`, and 12 runs used up their budget. Forgiving the missing confidence would give 8 of 40
+(20%), which also fails.
+
 ## 6. Outcomes
 
 - **Answer correct** (primary): required facts present, nothing forbidden, abstention right. *Built*; derived from
