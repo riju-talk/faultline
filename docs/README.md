@@ -21,7 +21,6 @@ Living documentation. Add new docs here as the project grows.
 | [dashboard-cli.md](dashboard-cli.md) | UI and CLI |
 | [testing.md](testing.md) | Superseded by [experiments.md](experiments.md)|
 | [roadmap.md](roadmap.md) | Superseded by [prd.md](prd.md)|
-| [demo.md](demo.md) | Live demo, screenshots, real command output |
 | [reproduction.md](reproduction.md) | Reproduction instructions |
 | [local-models.md](local-models.md) | Small open models on a local GPU |
 | [pre-registration-local.md](pre-registration-local.md) | Superseded by [experiments.md](experiments.md)|

@@ -42,7 +42,6 @@ Agents are subprocesses speaking JSONL; tools are served over local HTTP by Faul
 | [docs/dashboard-cli.md](docs/dashboard-cli.md) | UI and CLI |
 | [docs/testing.md](docs/testing.md) | Superseded by [experiments.md](docs/experiments.md)|
 | [docs/roadmap.md](docs/roadmap.md) | Superseded by [prd.md](docs/prd.md)|
-| [docs/demo.md](docs/demo.md) | Live demo and screenshots |
 | [docs/reproduction.md](docs/reproduction.md) | Reproduction steps (fill as built) |
 | [docs/local-models.md](docs/local-models.md) | Running small open models on a local GPU |
 | [docs/pre-registration-local.md](docs/pre-registration-local.md) | Superseded by [experiments.md](docs/experiments.md)|

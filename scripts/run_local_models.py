@@ -59,7 +59,9 @@ def full_revision(repo: str, prefix: str) -> str:
 
 
 def env() -> dict:
-    return {**os.environ, "HF_HOME": str(CACHE), "HF_HUB_DISABLE_SYMLINKS_WARNING": "1", "PYTHONUTF8": "1"}
+    # Xet transfers broke on this connection ("error decoding response body"); plain HTTP resumes partial files.
+    return {**os.environ, "HF_HOME": str(CACHE), "HF_HUB_DISABLE_SYMLINKS_WARNING": "1", "PYTHONUTF8": "1",
+            "HF_HUB_DISABLE_XET": "1"}
 
 
 def server_cmd(key: str, backend: str, revision: str, *extra: str, port: int = PORT) -> list[str]:
@@ -91,6 +93,32 @@ def start_server(key: str, backend: str, revision: str, port: int) -> subprocess
             time.sleep(3)
     proc.kill()
     raise RuntimeError("model server did not become ready within an hour")
+
+
+FETCH = """
+import sys, time
+from huggingface_hub import snapshot_download
+repo, rev = sys.argv[1], sys.argv[2]
+for attempt in range(1, 31):
+    try:
+        snapshot_download(repo, revision=rev, allow_patterns=["*.json", "*.safetensors", "*.model", "*.txt", "*.py"])
+        print("ok", repo, flush=True); break
+    except Exception as exc:
+        print(f"attempt {attempt} failed: {type(exc).__name__}: {str(exc)[:200]}", flush=True)
+        time.sleep(min(30 * attempt, 300))
+else:
+    sys.exit(1)
+"""
+
+
+def fetch(args) -> None:
+    """Download weights first, with retries and no time limit; partial files resume. Plain HTTP, not Xet."""
+    for key in args.models:
+        repo, prefix, _ = MODELS[key]
+        print(f"[{key}] downloading {repo} ...", flush=True)
+        p = subprocess.run([str(LLM_PYTHON), "-c", FETCH, repo, full_revision(repo, prefix)],
+                           env={**env(), "HF_HUB_DISABLE_XET": "1"})
+        print(f"[{key}] download {'done' if p.returncode == 0 else 'FAILED'}", flush=True)
 
 
 def bench(args) -> None:
@@ -172,7 +200,7 @@ def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # model output on a cp1252 console
     csv = lambda v: [x for x in v.split(",") if x]  # noqa: E731
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("action", choices=["bench", "run", "clean"])
+    ap.add_argument("action", choices=["bench", "run", "clean", "fetch"])
     ap.add_argument("--models", type=csv, default=list(MODELS))
     ap.add_argument("--backends", type=csv, default=["transformers", "airllm"], help="bench only")
     ap.add_argument("--backend", choices=["transformers", "airllm"], default="transformers", help="run only; airllm is far too slow for a grid")
@@ -194,7 +222,7 @@ def main() -> None:
         return
     if not LLM_PYTHON.exists():
         raise SystemExit(".venv-llm is missing; see docs/local-models.md")
-    (bench if args.action == "bench" else run)(args)
+    {"bench": bench, "run": run, "fetch": fetch}[args.action](args)
 
 
 if __name__ == "__main__":

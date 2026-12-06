@@ -4,11 +4,9 @@
 
 FaultLine is a reliability-testing harness for AI research agents. It replays frozen tool results, injects one seeded fault at a time, repeats each run, and shows the trace next to the same run with the fault switched off.
 
-**Status: an early harness, not a benchmark result.** The pipeline works end to end and is tested. **No study on a real language model has been completed or published.** Everything in the live demo comes from a scripted stand-in. The first real-model step, a clean-run gate, is in progress: the first model tried (Qwen2.5-1.5B) answered 30% of clean runs correctly, below the 40% bar set for measuring fault effects ([record](docs/experiments.md)).
+**Status: an early harness, not a benchmark result.** The pipeline works end to end and is tested. **No study on a real language model has been completed or published.** The site shows real runs only: the clean-run gate for four small local models, every one below the 40% bar set for measuring fault effects ([record](docs/experiments.md)). Larger models are being downloaded and gated.
 
-**[Live demo](https://faultline-demo-beta.vercel.app)** (synthetic data)
-
-![A corrupted tool result, shown next to the same run with the fault off](docs/screenshots/03-trace-baseline-fooled.png)
+**[Live results](https://faultline-demo-beta.vercel.app)** (real runs only)
 
 ## What it does
 
@@ -96,7 +94,7 @@ FaultLine combines ideas others established. pass^k comes from [τ-bench](https:
 ```bash
 uv run pytest -q
 npm --prefix web run dev              # hot reload; needs `faultline serve` running
-uv run python scripts/export_demo.py  # regenerate the demo data (synthetic)
+uv run python scripts/export_demo.py --real IDS --all-traces --real-only  # regenerate site data from real runs
 ```
 
 [SPEC.md](SPEC.md) maps the design documents and [docs/decisions.md](docs/decisions.md) records where the build departs from them. Some documents describe features that are not built. The dashboard is React + Vite in `web/`, with a visual design from Google Stitch. Written with AI assistance (Claude Code). [MIT license](LICENSE).
