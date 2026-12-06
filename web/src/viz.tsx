@@ -1,9 +1,9 @@
 /** Small SVG charts for the dashboard. Palette: the dataviz reference dark steps, validated against the page
- *  background (#0d0e11): all checks pass. Every value is also in a direct label or a table view; hover adds detail. */
+ *  background (#faf8f4, light): all checks pass. Every value is also in a direct label or a table view; hover adds detail. */
 import { useRef, useState, type ReactNode } from "react";
 import type { Ev, RunRow } from "./api";
 
-export const SERIES = ["#338ced", "#e76624", "#00a888", "#d28e05"]; // fixed order, never cycled
+export const SERIES = ["#4f46e5", "#e8590c", "#0d9488", "#c026d3", "#a16207", "#0284c7"]; // fixed order, never cycled
 
 export const OUTCOMES = [
   { key: "correct", name: "Correct answer", color: SERIES[0] },
@@ -66,7 +66,7 @@ export function GateBars({ rows, bar, onPick }: {
               onClick={() => onPick?.(r.id)} onKeyDown={(e) => e.key === "Enter" && onPick?.(r.id)}>
               <rect x={0} y={y} width={W} height={H} fill="transparent" />
               <text x={L - 12} y={y + H / 2 + 4} className="cat" textAnchor="end">{r.label}</text>
-              <rect x={x(0)} y={y + 9} width={Math.max(x(r.value) - x(0), 3)} height={H - 18} rx={4} fill={SERIES[0]} />
+              <rect x={x(0)} y={y + 9} width={Math.max(x(r.value) - x(0), 3)} height={H - 18} rx={4} fill={SERIES[i % SERIES.length]} />
               <text x={x(r.value) + 8} y={y + H / 2 + 4} className="val">{r.c}/{r.n}</text>
             </g>
           );
@@ -166,7 +166,7 @@ export function RunGrid({ runs }: { runs: RunRow[] }) {
             {cols.map((c, j) => {
               const r = at.get(`${t}|${c}`);
               if (!r) return null;
-              const o = OUTCOME[r.outcome ?? ""] ?? { name: r.status, color: "#474747" };
+              const o = OUTCOME[r.outcome ?? ""] ?? { name: r.status, color: "#b9b2a6" };
               const body = <><b>{o.name}</b> <span>{r.task} · {r.agent} · {r.condition} · seed {r.seed}</span>
                 <small>{r.steps ?? "?"} model calls · {r.tool_calls ?? "?"} tool calls · {r.tokens ?? "?"} tokens{r.trace === false ? "" : " · click for trace"}</small></>;
               const open = () => { if (r.trace !== false) location.hash = `#/run/${r.id}`; };
@@ -204,7 +204,7 @@ export function CostScatter({ runs }: { runs: RunRow[] }) {
         <text x={(L + W - R) / 2} y={H - 2} className="axis" textAnchor="middle">tokens per run →</text>
         <text x={L - 8} y={12} className="axis" textAnchor="end">model calls</text>
         {pts.map((r) => {
-          const o = OUTCOME[r.outcome ?? ""] ?? { name: r.status, color: "#474747" };
+          const o = OUTCOME[r.outcome ?? ""] ?? { name: r.status, color: "#b9b2a6" };
           const body = <><b>{r.tokens!.toLocaleString()} tokens</b> <span>{r.steps} model calls · {o.name}</span><small>{r.task} · seed {r.seed}</small></>;
           const cx = x(r.tokens!), cy = y(r.steps!) + jitter(r.id);
           return (

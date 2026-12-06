@@ -47,19 +47,19 @@ export function Home() {
       {latest && !latest.synthetic && (
         <div className="banner real" role="note">
           {real.every((e) => e.name.startsWith("gate-"))
-            ? <>Real model runs: the clean gate for {real.length} model{real.length > 1 ? "s" : ""} (no faults, baseline agent). Each must answer at least 40% of clean runs correctly before fault effects are measured; so far none has. The fault study has not run yet.</>
+            ? <>Real model runs: the clean gate for {real.length} model{real.length > 1 ? "s" : ""} (no faults, baseline agent). Each must answer at least 40% of clean runs correctly before fault effects are measured; {real.filter((e) => e.valid && (e.correct ?? 0) / e.valid >= 0.4).length} of {real.length} have. The fault study has not run yet.</>
             : <>Real model runs ({real.length} experiment{real.length > 1 ? "s" : ""}). Small benchmark: exploratory, and string-matching oracles can misjudge an answer.</>}
         </div>
       )}
       <section className="hero">
-        <h1>Break your agent's tools. <em>See exactly where it cracks.</em></h1>
+        <h1>Which small models can we trust <em>when their tools fail?</em></h1>
         <p>
           FaultLine replays frozen tool results, injects one fault at a time, and lines each run up against the same
           run with the fault switched off.
         </p>
         {latest && (
           <div className="actions">
-            <a className="btn primary" href={`#/experiment/${latest.id}`}>Compare agents</a>
+            <a className="btn primary" href={`#/experiment/${latest.id}`}>Open latest experiment</a>
             {featured[0] && <a className="btn" href={`#/run/${featured[0].run.id}`}>Open a failing trace</a>}
           </div>
         )}
@@ -78,8 +78,9 @@ export function Home() {
 
       {latest && (
         <Meta big items={[
-          ["Runs in latest experiment", latest.runs],
-          ["Passed (valid runs)", pct(latest.valid ? latest.passed / latest.valid : null)],
+          ["Models gated", real.length],
+          ["Real runs", real.reduce((n, e) => n + e.runs, 0)],
+          ["Cleared the 40% bar", real.filter((e) => e.valid && (e.correct ?? 0) / e.valid >= 0.4).length],
           ["Fault types", Object.keys(CONDITIONS).length - 1],
           ["Agent strategies", new Set(runs.map((r) => r.agent)).size || "–"],
         ]} />
