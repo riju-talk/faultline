@@ -77,6 +77,9 @@ SmolLM2-1.7B (`exp-20261205-041856-smollm`): 1 of 40 (2.5%), **fails**. 32 runs 
 answers omitted `confidence`, and 12 runs used up their budget. Forgiving the missing confidence would give 8 of 40
 (20%), which also fails.
 
+Qwen2.5-7B-Instruct, 4-bit (`exp-20261205-194609-qwen7b`): 26 of 40 (65%), **passes**. The first model to clear the
+gate; Granite-3.3-8B and Phi-3.5-mini are still downloading. The main study needs at least two passing models.
+
 ## 6. Outcomes
 
 - **Answer correct** (primary): required facts present, nothing forbidden, abstention right. *Built*; derived from
