@@ -1,20 +1,17 @@
-/* Light theme: porcelain and greys with ink text; turquoise = action and success, strawberry = fault, amber = caution.
-   Palette #011627 #F71735 #41EAD4 #FDFFFC #FF9F1C, darkened where text needs 4.5:1. Chart hues (viz.tsx SERIES) are
-   validated against the background. */
+/* Dark theme from the palette #011627 ink, #FDFFFC porcelain, #41EAD4 turquoise, #F71735 strawberry, #FF9F1C amber:
+   ink background, porcelain text, turquoise = action and success, strawberry = accent and fault, amber = caution. */
 :root {
-  --bg: #fdfffc; --raise: #f2f4f5; --fill: #e9edef; --line: rgba(1,22,39,.12); --line2: #c5ced5;
-  --text: #011627; --mute: #34424f; --faint: #5f6b77; --amber: #f71735; --amber-strong: #41ead4;
-  --cyan: #011627; --red: #f71735; --red-line: rgba(247,23,53,.45); --red-fill: rgba(247,23,53,.07); --green: #011627;
+  --bg: #011627; --raise: #0a2338; --fill: #0f2b44; --line: rgba(253,255,252,.12); --line2: #27445f;
+  --text: #fdfffc; --mute: #bcc7d2; --faint: #8b9cad; --amber: #f71735; --amber-strong: #41ead4;
+  --cyan: #41ead4; --red: #ff4d64; --red-line: rgba(247,23,53,.5); --red-fill: rgba(247,23,53,.12); --green: #41ead4;
   --turq: #41ead4; --gold: #ff9f1c;
   --head: Inter, system-ui, sans-serif; --serif: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
   --body: Inter, system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
-  color-scheme: light;
+  color-scheme: dark;
 }
 * { box-sizing: border-box; }
 body { margin: 0; overflow-x: clip; background: var(--bg); color: var(--text); font: 14px/1.5 var(--body); font-variant-numeric: tabular-nums; }
-a { color: var(--cyan); text-decoration: underline; text-decoration-color: var(--turq); text-decoration-thickness: 2px; text-underline-offset: 3px; }
-a:hover { text-decoration-color: var(--red); }
-.nav a, .logo, .item, .btn, .viz a { text-decoration: none; }
+a { color: var(--cyan); text-decoration: none; } a:hover { text-decoration: underline; }
 :focus-visible { outline: 2px solid var(--amber-strong); outline-offset: 2px; }
 h1, h2, h3 { font-family: var(--head); font-weight: 600; letter-spacing: -.01em; margin: 0; }
 h1 { font-size: 32px; line-height: 40px; }
@@ -38,7 +35,7 @@ code, pre, .mono { font-family: var(--mono); font-size: 12px; }
 main { margin-left: 216px; max-width: 1180px; padding: 56px 56px 96px; }
 .banner { margin: 0 0 32px; padding: 0; background: none; border: 0; color: var(--faint); text-align: left;
   font: 400 11px/16px var(--mono); letter-spacing: .04em; text-transform: uppercase; }
-.banner.real { background: none; color: var(--red); }
+.banner.real { background: none; color: var(--turq); }
 
 /* page header + metadata strip */
 .strip { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px;
@@ -66,7 +63,7 @@ main { margin-left: 216px; max-width: 1180px; padding: 56px 56px 96px; }
   color: var(--text); font: 500 14px var(--body); cursor: pointer; }
 .btn:hover { background: var(--raise); text-decoration: none; }
 .btn.primary { background: var(--amber-strong); border-color: var(--amber-strong); color: #011627; font-weight: 600; }
-.btn.primary:hover { background: #2fd9c3; }
+.btn.primary:hover { background: #7af0e1; }
 
 /* hairline lists */
 .list { list-style: none; margin: 0; padding: 0; }
@@ -95,10 +92,10 @@ tbody tr:hover { background: var(--raise); }
 
 .chip { display: inline-block; padding: 2px 8px; border-radius: 2px; border: 1px solid var(--line); background: var(--fill);
   color: var(--text); font: 400 11px/18px var(--mono); text-transform: uppercase; letter-spacing: .02em; }
-.chip.pass { color: #011627; border-color: #41ead4; background: rgba(65,234,212,.25); }
+.chip.pass { color: #41ead4; border-color: rgba(65,234,212,.45); background: rgba(65,234,212,.1); }
 .chip.fail { color: var(--red); border-color: var(--red-line); background: var(--red-fill); }
-.chip.amber { color: #011627; border-color: #ff9f1c; background: rgba(255,159,28,.22); }
-.chip.cyan { color: #011627; border-color: #41ead4; background: rgba(65,234,212,.25); }
+.chip.amber { color: #ff9f1c; border-color: rgba(255,159,28,.5); background: rgba(255,159,28,.1); }
+.chip.cyan { color: #41ead4; border-color: rgba(65,234,212,.45); background: rgba(65,234,212,.1); }
 
 .filters { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; padding: 12px 0; }
 .filters label { display: flex; gap: 8px; align-items: center; color: var(--faint); }
@@ -165,8 +162,8 @@ pre { margin: 6px 0 0; padding: 10px; background: var(--raise); border-radius: 2
 /* ---- charts (viz.tsx) ---- */
 .viz { position: relative; margin: 8px 0 4px; }
 .viz svg { display: block; max-width: 100%; height: auto; overflow: visible; }
-.viz .grid { stroke: #e4e9ec; stroke-width: 1; }
-.viz .base { stroke: #b9c3cb; stroke-width: 1; }
+.viz .grid { stroke: #0f2b44; stroke-width: 1; }
+.viz .base { stroke: #2d4b66; stroke-width: 1; }
 .viz .tick, .viz .axis { fill: var(--faint); font: 400 11px var(--mono); font-variant-numeric: tabular-nums; }
 .viz .cat { fill: var(--mute); font: 500 13px var(--body); }
 .viz .cat.mono { font: 500 12px var(--mono); }
@@ -180,7 +177,7 @@ pre { margin: 6px 0 0; padding: 10px; background: var(--raise); border-radius: 2
 .viz .dot circle:last-child { stroke: var(--bg); stroke-width: 2; }
 .tip { position: absolute; z-index: 5; transform: translate(-50%, calc(-100% - 12px)); pointer-events: none;
   background: var(--raise); border: 1px solid var(--line2); border-radius: 6px; padding: 8px 10px; min-width: 140px;
-  max-width: 280px; box-shadow: 0 8px 24px rgba(1,22,39,.12); font: 400 12px/1.45 var(--body); color: var(--mute); }
+  max-width: 280px; box-shadow: 0 8px 24px rgba(0,0,0,.5); font: 400 12px/1.45 var(--body); color: var(--mute); }
 .tip b { display: block; color: var(--text); font: 600 15px var(--head); }
 .tip small { display: block; color: var(--faint); margin-top: 2px; }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font: 400 12px var(--body); color: var(--mute); }

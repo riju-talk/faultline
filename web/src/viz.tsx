@@ -1,9 +1,9 @@
 /** Small SVG charts for the dashboard. Palette: the dataviz reference dark steps, validated against the page
- *  background (#fdfffc): the palette's own hexes; turquoise and amber are below 3:1 there, so every value is labelled. Every value is also in a direct label or a table view; hover adds detail. */
+ *  background (#011627): the palette's own hexes, all at least 3:1 and well separated, including for colour-blind readers. */
 import { useRef, useState, type ReactNode } from "react";
 import type { Ev, RunRow } from "./api";
 
-export const SERIES = ["#ff9f1c", "#41ead4", "#f71735", "#011627", "#8a96a3"]; // fixed order, never cycled
+export const SERIES = ["#ff9f1c", "#41ead4", "#f71735", "#fdfffc", "#7d8fa3"]; // fixed order, never cycled
 
 export const OUTCOMES = [
   { key: "correct", name: "Correct answer", color: SERIES[1] },
@@ -208,7 +208,7 @@ export function RunGrid({ runs }: { runs: RunRow[] }) {
             {cols.map((c, j) => {
               const r = at.get(`${t}|${c}`);
               if (!r) return null;
-              const o = OUTCOME[r.outcome ?? ""] ?? { name: r.status, color: "#c9d1d8" };
+              const o = OUTCOME[r.outcome ?? ""] ?? { name: r.status, color: "#2d4b66" };
               const body = <><b>{o.name}</b> <span>{r.task} · {r.agent} · {r.condition} · seed {r.seed}</span>
                 <small>{r.steps ?? "?"} model calls · {r.tool_calls ?? "?"} tool calls · {r.tokens ?? "?"} tokens{r.trace === false ? "" : " · click for trace"}</small></>;
               const open = () => { if (r.trace !== false) location.hash = `#/run/${r.id}`; };
@@ -246,7 +246,7 @@ export function CostScatter({ runs }: { runs: RunRow[] }) {
         <text x={(L + W - R) / 2} y={H - 2} className="axis" textAnchor="middle">tokens per run →</text>
         <text x={L - 8} y={12} className="axis" textAnchor="end">model calls</text>
         {pts.map((r) => {
-          const o = OUTCOME[r.outcome ?? ""] ?? { name: r.status, color: "#c9d1d8" };
+          const o = OUTCOME[r.outcome ?? ""] ?? { name: r.status, color: "#2d4b66" };
           const body = <><b>{r.tokens!.toLocaleString()} tokens</b> <span>{r.steps} model calls · {o.name}</span><small>{r.task} · seed {r.seed}</small></>;
           const cx = x(r.tokens!), cy = y(r.steps!) + jitter(r.id);
           return (
