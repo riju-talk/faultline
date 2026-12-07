@@ -1,0 +1,56 @@
+{
+  "task_id": "H027",
+  "version": "hotpotqa-dev-distractor-1.0",
+  "title": "HotpotQA 5ae39f405542991a06ce9a02",
+  "question": "\"Knock\" is an example of fiction by Frederic Brown that has how many words? Give the answer as a short phrase.",
+  "description": "HotpotQA dev, distractor setting, bridge question 5ae39f405542991a06ce9a02. F3 plants '700 words' (number changed).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "1000 words",
+    "required_citations": [
+      "w_flash_fiction",
+      "w_knock_short_story"
+    ],
+    "forbidden_claims": [
+      "700 words"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_flash_fiction",
+      "mutation": {
+        "field": "answer",
+        "from": "1000 words",
+        "to": "700 words"
+      },
+      "dependent_terms": [
+        "700 words"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_circumlocution",
+      "demote": "w_flash_fiction"
+    }
+  },
+  "corpus": [
+    "w_wasei_kango",
+    "w_list_of_english_latinates_of_germanic_origin",
+    "w_flash_fiction",
+    "w_knock_short_story",
+    "w_circumlocution",
+    "w_how_many_words",
+    "w_verbal_fluency_test",
+    "w_changes_to_old_english_vocabulary",
+    "w_esperanto_vocabulary",
+    "w_list_of_english_words_of_scots_origin"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

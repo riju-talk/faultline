@@ -1,0 +1,3 @@
+# South Hwanghae Province
+
+South Hwanghae Province South Hwanghae Province (Hwanghaenamdo; ) is a province in western North Korea. The province was formed in 1954 when the former Hwanghae Province was split into North and South Hwanghae. The provincial capital is Haeju. The province is part of the Haeso region, and is bounded on the west by the Yellow Sea, on the north and east by North Hwanghae province. There are some administrative exclaves of Nampo City in the north of the province. The southern border of the province is marked by the Korean Demilitarized Zone with South Korea. The province draws its name

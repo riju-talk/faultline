@@ -1,0 +1,56 @@
+{
+  "task_id": "H003",
+  "version": "hotpotqa-dev-distractor-1.0",
+  "title": "HotpotQA 5a779fd95542997042120ab5",
+  "question": "In what year were the European Athletics Junior Championships held in the capital of Slovenia? Give the answer as a short phrase.",
+  "description": "HotpotQA dev, distractor setting, bridge question 5a779fd95542997042120ab5. F3 plants '2004' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "1997",
+    "required_citations": [
+      "w_1997_european_athletics_junior_championships",
+      "w_ljubljana"
+    ],
+    "forbidden_claims": [
+      "2004"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_1997_european_athletics_junior_championships",
+      "mutation": {
+        "field": "answer",
+        "from": "1997",
+        "to": "2004"
+      },
+      "dependent_terms": [
+        "2004"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_2015_european_athletics_junior_championships",
+      "demote": "w_1997_european_athletics_junior_championships"
+    }
+  },
+  "corpus": [
+    "w_kevin_mayer",
+    "w_tosin_oke",
+    "w_1968_european_junior_games",
+    "w_amela_terzi",
+    "w_1997_european_athletics_junior_championships",
+    "w_eli_ka_drahotov",
+    "w_2015_european_athletics_junior_championships",
+    "w_1964_european_junior_games",
+    "w_ljubljana",
+    "w_european_athletics_u20_championships"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

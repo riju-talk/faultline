@@ -1,0 +1,68 @@
+{
+  "task_id": "M027",
+  "version": "musique-ans-dev-1.0",
+  "title": "MuSiQue-Ans 3hop1__312146_720914_41132",
+  "question": "How many times did plague occur in the place where Vanity's creator died? Give the answer as a short phrase.",
+  "description": "MuSiQue-Ans dev, 3hop1 question 3hop1__312146_720914_41132. F3 plants '18' (number changed).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "22",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_the_martyrdom_of_saint_lawrence_titian",
+      "w_vanity_titian",
+      "w_black_death_5"
+    ],
+    "forbidden_claims": [
+      "18"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_black_death_5",
+      "mutation": {
+        "field": "answer",
+        "from": "22",
+        "to": "18"
+      },
+      "dependent_terms": [
+        "18"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_black_death_6",
+      "demote": "w_black_death_5"
+    }
+  },
+  "corpus": [
+    "w_the_bronx",
+    "w_the_martyrdom_of_saint_lawrence_titian",
+    "w_black_death",
+    "w_vanity_titian",
+    "w_ms_vanity",
+    "w_black_death_2",
+    "w_2013_houphou_t_boigny_stampede",
+    "w_acral_necrosis",
+    "w_black_death_3",
+    "w_history_of_europe",
+    "w_hate_2_o",
+    "w_black_death_4",
+    "w_education",
+    "w_black_death_5",
+    "w_black_death_6",
+    "w_black_death_7",
+    "w_black_death_8",
+    "w_christian_ackermann",
+    "w_middle_ages",
+    "w_black_death_9"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

@@ -1,0 +1,3 @@
+# Bitcoin ATM
+
+Bitcoin ATM. Robocoin ceased operations in January 2016. The first machine in the United States went online on February 18, 2014, in a cigar bar in Albuquerque, New Mexico. It was removed 30 days later. In April 2014, Coinme became the first Bitcoin ATM provider with a money transmitters license installing a unit in Belltown in Seattle, Washington. A New Zealand bitcoin machine operator announced in 2014 they had to shut-down operations due to interference with banks. On December 8, 2013, Europe's first Bitcoin ATM was installed in Bratislava, Slovakia. Bitcoin machines are not yet regulated in Canada, however regulations

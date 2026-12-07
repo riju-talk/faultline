@@ -1,0 +1,3 @@
+# Turki II bin Abdulaziz Al Saud
+
+Saddam Hussein and the ousted Iranian Shah Mohammad Reza Pahlavi, calling on them to escape before people "cut off our heads in streets." He argued that the Saudi royal family was no longer able to "impose" itself on people, arguing that deviations in carrying out the religious concepts that make up the basis of the Saudi government "have gotten out of our hands," so that the opposition views our acts as "interfering in people's private life and restricting their liberties." He further urged "Do it today before tomorrow as long as the money we have is enough for us to

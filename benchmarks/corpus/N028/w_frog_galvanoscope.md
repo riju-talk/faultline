@@ -1,0 +1,3 @@
+# Frog galvanoscope
+
+galvanoscope, frog galvanometer, rheoscopic frog, and frog electroscope. The device is properly called a "galvanoscope" rather than "galvanometer" since the latter implies accurate measurement whereas a galvanoscope only gives an indication. In modern usage a galvanometer is a sensitive laboratory instrument for measuring current, not voltage. Everyday current meters for use in the field are called ammeters. A similar distinction can be made between electroscopes, electrometers, and voltmeters for voltage measurements. Frogs were a popular subject of experiment in the laboratories of early scientists. They are small, easily handled, and there is a ready supply. Marcello Malpighi, for instance, used

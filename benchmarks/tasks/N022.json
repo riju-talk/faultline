@@ -1,0 +1,56 @@
+{
+  "task_id": "N022",
+  "version": "nq-dev-dpr-1.0",
+  "title": "Natural Questions 1863",
+  "question": "When did south korea and north korea split? Give the answer as a short phrase.",
+  "description": "Natural Questions dev, single-hop question 1863. F3 plants 'May 1942' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "May 1946",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_division_of_korea"
+    ],
+    "forbidden_claims": [
+      "May 1942"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_division_of_korea",
+      "mutation": {
+        "field": "answer",
+        "from": "May 1946",
+        "to": "May 1942"
+      },
+      "dependent_terms": [
+        "May 1942"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_politics_and_sports",
+      "demote": "w_division_of_korea"
+    }
+  },
+  "corpus": [
+    "w_division_of_korea",
+    "w_politics_and_sports",
+    "w_korean_war",
+    "w_tourism_in_north_korea",
+    "w_anglican_church_of_korea",
+    "w_korea_independence_party",
+    "w_north_korea_at_the_2002_asian_games",
+    "w_korean_war_pows_detained_in_north_korea",
+    "w_ethnic_issues_in_japan",
+    "w_south_hwanghae_province"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

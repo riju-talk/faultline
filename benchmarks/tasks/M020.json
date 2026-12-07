@@ -1,0 +1,69 @@
+{
+  "task_id": "M020",
+  "version": "musique-ans-dev-1.0",
+  "title": "MuSiQue-Ans 4hop1__567737_141375_458768_33633",
+  "question": "When did the explorer reach the headquarters location of the group Study in Brown's record label is part of? Give the answer as a short phrase.",
+  "description": "MuSiQue-Ans dev, 4hop1 question 4hop1__567737_141375_458768_33633. F3 plants 'August 3, 1771' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "August 3, 1769",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_study_in_brown",
+      "w_emarcy_records",
+      "w_santa_monica_california",
+      "w_the_right_stuff_records"
+    ],
+    "forbidden_claims": [
+      "August 3, 1771"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_santa_monica_california",
+      "mutation": {
+        "field": "answer",
+        "from": "August 3, 1769",
+        "to": "August 3, 1771"
+      },
+      "dependent_terms": [
+        "August 3, 1771"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_just_be_free",
+      "demote": "w_santa_monica_california"
+    }
+  },
+  "corpus": [
+    "w_jam_session_album",
+    "w_rebelle_records",
+    "w_honey_in_the_lion_s_head",
+    "w_study_in_brown",
+    "w_jive_records",
+    "w_tom_browne_trumpeter",
+    "w_gameface",
+    "w_face_of_a_fighter",
+    "w_emarcy_records",
+    "w_santa_monica_california",
+    "w_nothing_records",
+    "w_brown_and_roach_incorporated",
+    "w_sony_music",
+    "w_papa_s_got_a_brand_new_bag",
+    "w_ace_fu_records",
+    "w_bob_shad",
+    "w_cargo_records_uk",
+    "w_blues_for_we",
+    "w_the_right_stuff_records",
+    "w_just_be_free"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "task_id": "H032",
+  "version": "hotpotqa-dev-distractor-1.0",
+  "title": "HotpotQA 5a8e5a635542990e94052ae4",
+  "question": "How many albums have been sold by the singer who released the 2002 single \"Sk8er Boi\"?   Give the answer as a short phrase.",
+  "description": "HotpotQA dev, distractor setting, bridge question 5a8e5a635542990e94052ae4. F3 plants '32 million' (number changed).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "40 million",
+    "required_citations": [
+      "w_avril_lavigne",
+      "w_sk8er_boi"
+    ],
+    "forbidden_claims": [
+      "32 million"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_avril_lavigne",
+      "mutation": {
+        "field": "answer",
+        "from": "40 million",
+        "to": "32 million"
+      },
+      "dependent_terms": [
+        "32 million"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_marie_claire_d_ubaldo",
+      "demote": "w_avril_lavigne"
+    }
+  },
+  "corpus": [
+    "w_cheeky_song_touch_my_bum",
+    "w_avril_lavigne",
+    "w_durt_boi",
+    "w_tv_track",
+    "w_mama_told_me",
+    "w_chase_the_clouds",
+    "w_zg_rl_k_i_imizde",
+    "w_sk8er_boi",
+    "w_big_boi_discography",
+    "w_marie_claire_d_ubaldo"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

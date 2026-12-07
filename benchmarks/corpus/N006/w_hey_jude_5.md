@@ -1,0 +1,3 @@
+# Hey Jude
+
+truest and most forthright love songs" and was critical of its omission from the album "The Beatles". In their 1975 book "", critics Roy Carr and Tony Tyler wrote that "Hey Jude" "promised great things" for the ill-conceived Apple enterprise and described the song as "the last great Beatles single recorded "specifically" for the 45s market". They noted also that "the epic proportions of the piece" encouraged many imitators, yet these other artists "[failed] to capture the gentleness and sympathy of the Beatles' communal feel". Among more recent commentators, Alan Pollack admires "Hey Jude" as "such a good illustration of

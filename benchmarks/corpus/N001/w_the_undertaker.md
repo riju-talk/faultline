@@ -1,0 +1,3 @@
+# The Undertaker
+
+Kane and The Godfather at a house show in Caomo, Puetro Rico.The Undertaker was advertised on the Armageddon promotional poster to return, but meanwhile also tore his pectoral muscle, making him take almost eight months out of action. By his return in May 2000, The Undertaker had taken on a drastically different identity from before, as he abandoned the somber mortician-themed attires, his funeral dirge ring music, allusions to the supernatural, and the accompanying morbid theatrics. In place of this, he took on a biker identity, riding to the ring on a motorcycle, and wearing sunglasses and bandanas to the

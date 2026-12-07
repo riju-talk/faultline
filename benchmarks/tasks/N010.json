@@ -1,0 +1,56 @@
+{
+  "task_id": "N010",
+  "version": "nq-dev-dpr-1.0",
+  "title": "Natural Questions 2498",
+  "question": "When did the first cellular phone come out? Give the answer as a short phrase.",
+  "description": "Natural Questions dev, single-hop question 2498. F3 plants '1914' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "1918",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_history_of_mobile_phones"
+    ],
+    "forbidden_claims": [
+      "1914"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_history_of_mobile_phones",
+      "mutation": {
+        "field": "answer",
+        "from": "1918",
+        "to": "1914"
+      },
+      "dependent_terms": [
+        "1914"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_bojinka_plot",
+      "demote": "w_history_of_mobile_phones"
+    }
+  },
+  "corpus": [
+    "w_history_of_mobile_phones",
+    "w_advanced_mobile_phone_system",
+    "w_motorola_dynatac",
+    "w_james_kim",
+    "w_zong_pakistan",
+    "w_bojinka_plot",
+    "w_ishrat_jahan_case",
+    "w_paktel",
+    "w_svdo",
+    "w_paktel_2"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

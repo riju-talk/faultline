@@ -1,0 +1,3 @@
+# Chart recorder
+
+a pen or other marking device. The writing mechanism may be a heated needle writing on heat-sensitive paper or a simple hollow ink-fed pen. If the pen is continuously pressed against the paper, the galvanometer must be strong enough to move the pen against the friction of the paper. To lessen the strain on the galvanometer the pen might instead only intermittently be pressed against the writing medium, to make an impression, and then move while pressure is released. Where greater sensitivity and speed of response is required a mirror galvanometer, might be used instead, to deflected a beam of

@@ -1,0 +1,3 @@
+# Literacy in India
+
+literacy rates (6.9%) in the 2001–2011 decadal period, which means the gender gap appears to be narrowing.According to the National Family and Health Survey (NFHS-4) conducted in 2015-16, Jains form the wealthiest community in India. Jains have the highest literacy rate (87%) in India, in the 7-years to oldest age group, according to its 2011 census. The Jain community also has the highest number of college graduates. The table below shows the adult and youth literacy rates for India and some neighbouring countries in 2015. Adult literacy rate is based on the 15+ years age group, while the youth literacy

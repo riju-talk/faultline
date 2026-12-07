@@ -1,0 +1,56 @@
+{
+  "task_id": "H024",
+  "version": "hotpotqa-dev-distractor-1.0",
+  "title": "HotpotQA 5a7dc2495542997cc2c4749a",
+  "question": "What competition held in Kathmandu, Nepal did Julian Bolling compete in 1984? Give the answer as a short phrase.",
+  "description": "HotpotQA dev, distractor setting, bridge question 5a7dc2495542997cc2c4749a. F3 plants '1977 South Asian Games' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "1984 South Asian Games",
+    "required_citations": [
+      "w_1984_south_asian_games",
+      "w_julian_bolling"
+    ],
+    "forbidden_claims": [
+      "1977 South Asian Games"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_1984_south_asian_games",
+      "mutation": {
+        "field": "answer",
+        "from": "1984 South Asian Games",
+        "to": "1977 South Asian Games"
+      },
+      "dependent_terms": [
+        "1977 South Asian Games"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_mr_nepal",
+      "demote": "w_1984_south_asian_games"
+    }
+  },
+  "corpus": [
+    "w_mr_nepal",
+    "w_miss_nepal_2010",
+    "w_miss_nepal_2015",
+    "w_miss_nepal_2014",
+    "w_2015_nepal_premier_league",
+    "w_miss_nepal_2013",
+    "w_miss_nepal_2012",
+    "w_1984_south_asian_games",
+    "w_bhadrabas",
+    "w_julian_bolling"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

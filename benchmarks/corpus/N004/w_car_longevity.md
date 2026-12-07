@@ -1,0 +1,3 @@
+# Car longevity
+
+purchasing used vehicles will improve the science of predicting car life, with such things as a life table for cars. In the United States, the Environmental Protection Agency assumes the typical car is driven 15,000 miles per year. According to the New York Times, in the 1960s and 1970s, the typical car reached its end of life around 100,000 miles, but due to manufacturing improvements such as tighter tolerances and better anti-corrosion coatings, in the 2000s the typical car lasts closer to 200,000 miles. Some car manufacturers support a "high mileage" club. For example, Volvo and Mercedes-Benz have a "High

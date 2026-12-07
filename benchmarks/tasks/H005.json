@@ -1,0 +1,56 @@
+{
+  "task_id": "H005",
+  "version": "hotpotqa-dev-distractor-1.0",
+  "title": "HotpotQA 5addce005542997dc790703c",
+  "question": "How many daily flights are made by the Thai long-haul low-fare airline (part of the AirAsia Group) headquartered and based at Don Mueang International Airport? Give the answer as a short phrase.",
+  "description": "HotpotQA dev, distractor setting, bridge question 5addce005542997dc790703c. F3 plants '19' (number changed).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "21",
+    "required_citations": [
+      "w_airasia_group_destinations",
+      "w_thai_airasia_x"
+    ],
+    "forbidden_claims": [
+      "19"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_airasia_group_destinations",
+      "mutation": {
+        "field": "answer",
+        "from": "21",
+        "to": "19"
+      },
+      "dependent_terms": [
+        "19"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_airasia",
+      "demote": "w_airasia_group_destinations"
+    }
+  },
+  "corpus": [
+    "w_thai_airasia",
+    "w_indonesia_airasia",
+    "w_new_gen_airways",
+    "w_airasia_group_destinations",
+    "w_siam_air",
+    "w_thai_lion_air",
+    "w_thai_airasia_x",
+    "w_indonesia_airasia_x",
+    "w_one_two_go_airlines",
+    "w_airasia"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

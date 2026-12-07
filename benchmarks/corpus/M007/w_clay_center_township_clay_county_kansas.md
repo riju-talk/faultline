@@ -1,0 +1,3 @@
+# Clay Center Township, Clay County, Kansas
+
+Clay Center Township is a township in Clay County, Kansas, USA. As of the 2000 census, its population was 368.

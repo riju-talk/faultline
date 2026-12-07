@@ -1,0 +1,56 @@
+{
+  "task_id": "N025",
+  "version": "nq-dev-dpr-1.0",
+  "title": "Natural Questions 3531",
+  "question": "When did the tudor dynasty come to an end? Give the answer as a short phrase.",
+  "description": "Natural Questions dev, single-hop question 3531. F3 plants '24 March 1598' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "24 March 1603",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_house_of_tudor"
+    ],
+    "forbidden_claims": [
+      "24 March 1598"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_house_of_tudor",
+      "mutation": {
+        "field": "answer",
+        "from": "24 March 1603",
+        "to": "24 March 1598"
+      },
+      "dependent_terms": [
+        "24 March 1598"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_zengid_dynasty",
+      "demote": "w_house_of_tudor"
+    }
+  },
+  "corpus": [
+    "w_house_of_tudor",
+    "w_house_of_plantagenet",
+    "w_zengid_dynasty",
+    "w_tudors_of_penmynydd",
+    "w_stoke_golding",
+    "w_tudor_crown",
+    "w_tudor_poor_laws",
+    "w_saint_david_s_day",
+    "w_england_in_the_late_middle_ages",
+    "w_llys_euryn"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

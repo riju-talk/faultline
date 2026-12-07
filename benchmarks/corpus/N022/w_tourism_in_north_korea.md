@@ -1,0 +1,3 @@
+# Tourism in North Korea
+
+South Korean and foreign tourists in December 2007; North Korea charged US $180 for a one-day trip. The city received several hundred tourists each week, mostly South Koreans. The tours to Kaesong were suspended in December 2008 due to a political conflict between North and South Korean relating to propaganda balloons. The balloons, filled with information critical of Kim Jong-il and the North Korean regime, were sent into North Korea from just south of the border in South Korea. When South Korea did not respond to North Korean demands to stop the propaganda balloons, North Korea suspended the Kaesong tours.

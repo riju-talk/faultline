@@ -1,0 +1,3 @@
+# Median income
+
+a problem in the dangerously exposed sub prime-mortgage market. This in turn triggered a global financial crisis. In constant price, 2011 American median household income was 1.13% lower than what it was in 1989. This corresponds to a 0.05% annual decrease over a 22-year period. In the mean time, GDP per capita has increased by 33.8% or 1.33% annually. A study on US Census income data claims that when using the national accounting methodology, U.S. gross median household income was $57,739 in 2010 (table 3). In 2015, the US median household income spiked 5.2 per cent, reaching $56,000, making it

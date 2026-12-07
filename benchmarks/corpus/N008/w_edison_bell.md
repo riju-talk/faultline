@@ -1,0 +1,3 @@
+# Edison Bell
+
+was set up in October 1892 to handle Edison's phonograph manufacturing rights in Great Britain. In November of that year, the Edison Bell Phonograph Company was formed with headquarters at Bartholomew Lane in London. Edison Bell was given the exclusive right to manufacture phonographs in Britain, including the right to any improvements made by Edison, Alexander Graham Bell, Chichester Bell, or Tainter. In late 1892, the company complained that machines of American manufacture were appearing in their proprietary area, but the North American Phonograph Company refused to cease exporting. Edison Bell did not sell phonographs and records, but merely leased

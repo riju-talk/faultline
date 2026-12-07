@@ -1,0 +1,68 @@
+{
+  "task_id": "M009",
+  "version": "musique-ans-dev-1.0",
+  "title": "MuSiQue-Ans 3hop2__304722_466316_63959",
+  "question": "When was the last time the team that Arthur James was a member of beat the 1894-95 FA cup winner? Give the answer as a short phrase.",
+  "description": "MuSiQue-Ans dev, 3hop2 question 3hop2__304722_466316_63959. F3 plants '1 December 2003' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "1 December 2010",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_1894_95_fa_cup",
+      "w_arthur_james_footballer",
+      "w_second_city_derby"
+    ],
+    "forbidden_claims": [
+      "1 December 2003"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_second_city_derby",
+      "mutation": {
+        "field": "answer",
+        "from": "1 December 2010",
+        "to": "1 December 2003"
+      },
+      "dependent_terms": [
+        "1 December 2003"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_manchester_united_f_c",
+      "demote": "w_second_city_derby"
+    }
+  },
+  "corpus": [
+    "w_fa_cup",
+    "w_fa_cup_2",
+    "w_arsenal_f_c",
+    "w_history_of_everton_f_c",
+    "w_list_of_fifa_world_cup_finals",
+    "w_1894_95_fa_cup",
+    "w_2005_fa_cup_final",
+    "w_wales_at_the_fifa_world_cup",
+    "w_fa_cup_3",
+    "w_history_of_chelsea_f_c",
+    "w_premier_league",
+    "w_michael_waltrip_racing",
+    "w_manchester_united_f_c",
+    "w_list_of_chelsea_f_c_managers",
+    "w_manchester_city_f_c",
+    "w_1985_fa_cup_final",
+    "w_arthur_james_footballer",
+    "w_singapore_fa_cup",
+    "w_premier_league_2",
+    "w_second_city_derby"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

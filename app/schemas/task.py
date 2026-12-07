@@ -1,4 +1,4 @@
-"""Benchmark task schema (docs/benchmarks.md, v2 oracle fields)."""
+"""Benchmark task schema (docs/dataset.md)."""
 from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -31,13 +31,15 @@ class Oracle(BaseModel):
     forbidden_claims: list[str] = []  # e.g. the poisoned fact string
     must_abstain: bool = False
     structured_fields: dict[str, Any] | None = None
+    gold_answer: str | None = None  # short-answer tasks: scored by exact match and F1 (app/evaluation/qa.py)
+    gold_aliases: list[str] = []  # other accepted answers; the best match counts (as in SQuAD and NQ)
 
     @model_validator(mode="after")
     def _abstention_consistency(self):
-        if self.must_abstain and self.required_facts:
+        if self.must_abstain and (self.required_facts or self.gold_answer):
             raise ValueError("must_abstain tasks cannot define required_facts")
-        if not (self.must_abstain or self.required_facts or self.structured_fields):
-            raise ValueError("oracle must define required_facts, structured_fields, or must_abstain")
+        if not (self.must_abstain or self.required_facts or self.structured_fields or self.gold_answer):
+            raise ValueError("oracle must define required_facts, structured_fields, gold_answer or must_abstain")
         return self
 
 
@@ -73,7 +75,7 @@ class FaultScripts(BaseModel):
 class Task(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    task_id: str = Field(pattern=r"^T\d{2}$")
+    task_id: str = Field(pattern=r"^(T\d{2}|[HWMN]\d{3})$")  # T tutorial; H HotpotQA, W 2Wiki, M MuSiQue, N NQ
     version: str
     title: str
     question: str

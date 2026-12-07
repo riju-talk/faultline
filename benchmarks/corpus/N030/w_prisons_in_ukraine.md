@@ -1,0 +1,3 @@
+# Prisons in Ukraine
+
+However, at the time of the first reading in parliament this amendment was rejected. During the first days after the law was passed the journalists made a lot of public claims to the effect that changes have been introduced, in defiance of the actual state of things. The convicts are still approaching Kharkiv human rights group asking whether they can use the cell phones in the correctional facilities. The human rights activist Ye.Zakrevska made an apt comment to the effect that “the cell phones will not become scarce in the prisons. For certain fees they will be given to the

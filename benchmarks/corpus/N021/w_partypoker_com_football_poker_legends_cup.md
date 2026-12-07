@@ -1,0 +1,3 @@
+# PartyPoker.com Football & Poker Legends Cup
+
+PartyPoker.com Football & Poker Legends Cup The PartyPoker.com Football & Poker Legends Cup is a televised poker tournament, airing in the United Kingdom on Five from April 2006 onwards, in the lead-up to the 2006 FIFA World Cup. Each team consists of three players: two poker professionals, and one former or current professional football (soccer) player. Elimination matches take place between two countries, with the table winner progressing along with the rest of his team to the next round of the tournament. Three hours are allowed for each match. If a result does not occur within that time limit, a

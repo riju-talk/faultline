@@ -1,0 +1,3 @@
+# Keep It Together (album)
+
+Keep It Together (album) Keep It Together is an album by the band Guster, released in June 2003. The album was recorded from 2001 to 2003 in Bearsville, New York, New York City, Burbank, California, and Shokan, New York. This is the first album by Guster with Brian Rosenworcel on kit drums instead of hand percussion. "Keep It Together" went through several working titles, including "Bitch Magic", "Olympia Dukakis" and "Come Downstairs & Say Hello". According to the album's liner notes, Joe Pisapia contributed guest vocals on "Jesus on the Radio" and Ben Kweller did the same on "I Hope

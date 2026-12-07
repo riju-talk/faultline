@@ -1,0 +1,57 @@
+{
+  "task_id": "W021",
+  "version": "2wiki-dev-1.0",
+  "title": "2WikiMultiHopQA f299dd600bdd11eba7f7acde48001122",
+  "question": "What is the date of death of Juan De La Cerda, 5Th Duke Of Medinaceli's father? Give the answer as a short phrase.",
+  "description": "2WikiMultiHopQA dev, compositional question f299dd600bdd11eba7f7acde48001122. F3 plants '1582' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "1575",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_juan_de_la_cerda_5th_duke_of_medinaceli",
+      "w_juan_de_la_cerda_4th_duke_of_medinaceli"
+    ],
+    "forbidden_claims": [
+      "1582"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_juan_de_la_cerda_4th_duke_of_medinaceli",
+      "mutation": {
+        "field": "answer",
+        "from": "1575",
+        "to": "1582"
+      },
+      "dependent_terms": [
+        "1582"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_juan_tomas_enriquez_de_cabrera_7th_duke_of_medin",
+      "demote": "w_juan_de_la_cerda_4th_duke_of_medinaceli"
+    }
+  },
+  "corpus": [
+    "w_isabel_de_la_cerda",
+    "w_juan_de_la_cerda_2nd_duke_of_medinaceli",
+    "w_juan_de_la_cerda_6th_duke_of_medinaceli",
+    "w_gast_n_de_la_cerda_3rd_duke_of_medinaceli",
+    "w_juan_tomas_enriquez_de_cabrera_7th_duke_of_medin",
+    "w_antonio_de_la_cerda_7th_duke_of_medinaceli",
+    "w_juan_de_la_cerda_5th_duke_of_medinaceli",
+    "w_luis_de_la_cerda_1st_marquis_of_cogolludo",
+    "w_juan_de_la_cerda_4th_duke_of_medinaceli",
+    "w_luis_francisco_de_la_cerda_9th_duke_of_medinacel"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

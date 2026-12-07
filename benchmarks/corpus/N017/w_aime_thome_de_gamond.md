@@ -1,0 +1,3 @@
+# Aimé Thomé de Gamond
+
+his first projects for a tunnel beneath the English Channel. Gamond spent all his wealth and 30 years of his life promoting his vision. However, at the time both England and France thought that separation made better political and economical sense. In 1856, he presented a proposal to the emperor Napoleon III for a mined railway tunnel from Cap Gris-Nez to Eastwater Point with a port/airshaft on the Varne sandbank at a cost of 170 million francs, or less than £7 million. He would propose in total seven designs. His proposal was finally accepted in 1867 by Napoleon III and

@@ -1,0 +1,3 @@
+# Mole (animal)
+
+out of the worm's gut. The star-nosed mole can detect, catch and eat food faster than the human eye can follow. Breeding season for a mole depends on species but is generally February through May. Males search for females by letting out high-pitched squeals and tunneling through foreign areas. The gestation period of the Eastern (North America) mole (Scalopus aquaticus) is approximately 42 days. Three to five young are born, mainly in March and early April. Townsend moles mate in February and March, and the 2–4 young are born in March and April after a gestation period of about 1

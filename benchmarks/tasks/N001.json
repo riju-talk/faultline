@@ -1,0 +1,56 @@
+{
+  "task_id": "N001",
+  "version": "nq-dev-dpr-1.0",
+  "title": "Natural Questions 4104",
+  "question": "When did undertaker come back as american badass? Give the answer as a short phrase.",
+  "description": "Natural Questions dev, single-hop question 4104. F3 plants 'May 1997' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "May 2000",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_the_undertaker"
+    ],
+    "forbidden_claims": [
+      "May 1997"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_the_undertaker",
+      "mutation": {
+        "field": "answer",
+        "from": "May 2000",
+        "to": "May 1997"
+      },
+      "dependent_terms": [
+        "May 1997"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_wwe_2k14",
+      "demote": "w_the_undertaker"
+    }
+  },
+  "corpus": [
+    "w_the_undertaker",
+    "w_the_streak_wrestling",
+    "w_the_brothers_of_destruction",
+    "w_the_streak_wrestling_2",
+    "w_wwe_2k14",
+    "w_the_streak_wrestling_3",
+    "w_unforgiven_in_your_house",
+    "w_the_rock_n_sock_connection",
+    "w_brian_lee_wrestler",
+    "w_survivor_series_2003"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

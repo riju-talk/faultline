@@ -1,0 +1,56 @@
+{
+  "task_id": "H016",
+  "version": "hotpotqa-dev-distractor-1.0",
+  "title": "HotpotQA 5ae226bd5542994d89d5b379",
+  "question": "When is the national league which the Manchester United is participating in, set to end in 2018? Give the answer as a short phrase.",
+  "description": "HotpotQA dev, distractor setting, bridge question 5ae226bd5542994d89d5b379. F3 plants '13 May 2015' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "13 May 2018",
+    "required_citations": [
+      "w_2017_18_manchester_united_f_c_season",
+      "w_2017_18_premier_league"
+    ],
+    "forbidden_claims": [
+      "13 May 2015"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_2017_18_premier_league",
+      "mutation": {
+        "field": "answer",
+        "from": "13 May 2018",
+        "to": "13 May 2015"
+      },
+      "dependent_terms": [
+        "13 May 2015"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_2017_18_efl_cup",
+      "demote": "w_2017_18_premier_league"
+    }
+  },
+  "corpus": [
+    "w_daniel_hurst",
+    "w_2017_18_efl_cup",
+    "w_national_league_2_north",
+    "w_2017_18_manchester_united_f_c_season",
+    "w_hugh_kerr_footballer",
+    "w_2014_international_champions_cup",
+    "w_joe_haywood",
+    "w_2017_18_premier_league",
+    "w_2014_15_national_league_2_north",
+    "w_wilf_tranter"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "task_id": "N005",
+  "version": "nq-dev-dpr-1.0",
+  "title": "Natural Questions 4857",
+  "question": "How much money do the saudi royal family have? Give the answer as a short phrase.",
+  "description": "Natural Questions dev, single-hop question 4857. F3 plants 'well over $3.4 trillion' (number changed).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "well over $1.4 trillion",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_house_of_saud"
+    ],
+    "forbidden_claims": [
+      "well over $3.4 trillion"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_house_of_saud",
+      "mutation": {
+        "field": "answer",
+        "from": "well over $1.4 trillion",
+        "to": "well over $3.4 trillion"
+      },
+      "dependent_terms": [
+        "well over $3.4 trillion"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_turki_ii_bin_abdulaziz_al_saud",
+      "demote": "w_house_of_saud"
+    }
+  },
+  "corpus": [
+    "w_house_of_saud",
+    "w_abbey_mills_mosque",
+    "w_tapa_cloth",
+    "w_council_of_senior_scholars_saudi_arabia",
+    "w_turki_ii_bin_abdulaziz_al_saud",
+    "w_gemological_institute_of_america",
+    "w_politics_of_saudi_arabia",
+    "w_my_japan",
+    "w_wafic_sai_d",
+    "w_international_propagation_of_salafism_and_wahhab"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

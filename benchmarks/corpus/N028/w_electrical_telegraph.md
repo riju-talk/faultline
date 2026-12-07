@@ -1,0 +1,3 @@
+# Electrical telegraph
+
+year Johann Schweigger invented the galvanometer, with a coil of wire around a compass, which could be used as a sensitive indicator for an electric current. In 1821, André-Marie Ampère suggested that telegraphy could be done by a system of galvanometers, with one wire per galvanometer to indicate each letter, and said he had experimented successfully with such a system. In 1824, Peter Barlow said that such a system only worked to a distance of about , and so was impractical. In 1825, William Sturgeon invented the electromagnet, with a single winding of uninsulated wire on a piece of varnished

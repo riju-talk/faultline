@@ -1,0 +1,3 @@
+# Gold standard
+
+central bank (Reichsbank) issued enormous sums of non-convertible marks to support workers who were on strike against the French occupation and to buy foreign currency for reparations; this led to the German hyperinflation of the early 1920s and the decimation of the German middle class. The US did not suspend the gold standard during the war. The newly created Federal Reserve intervened in currency markets and sold bonds to “sterilize” some of the gold imports that would have otherwise increased the stock of money. By 1927 many countries had returned to the gold standard. As a result of World War

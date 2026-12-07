@@ -1,0 +1,61 @@
+{
+  "task_id": "H015",
+  "version": "hotpotqa-dev-distractor-1.0",
+  "title": "HotpotQA 5a7a46605542994f819ef1ad",
+  "question": "What year did Roy Rogers and his third wife star in a film directed by Frank McDonald? Give the answer as a short phrase.",
+  "description": "HotpotQA dev, distractor setting, bridge question 5a7a46605542994f819ef1ad. F3 plants '1947' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "1945",
+    "required_citations": [
+      "w_along_the_navajo_trail_film",
+      "w_dale_evans"
+    ],
+    "forbidden_claims": [
+      "1947"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_along_the_navajo_trail_film",
+      "mutation": {
+        "field": "answer",
+        "from": "1945",
+        "to": "1947"
+      },
+      "dependent_terms": [
+        "1947"
+      ],
+      "counter_evidence": [
+        {
+          "doc_id": "w_don_t_fence_me_in_film",
+          "quote": "Don't Fence Me In is a 1945 American western film directed by John English and starring Roy Rogers, George \"Gabby\" Hayes and Dale Evans."
+        }
+      ]
+    },
+    "F4": {
+      "boost": "w_song_of_arizona",
+      "demote": "w_along_the_navajo_trail_film"
+    }
+  },
+  "corpus": [
+    "w_song_of_arizona",
+    "w_san_fernando_valley_film",
+    "w_along_the_navajo_trail_film",
+    "w_frank_mcdonald_director",
+    "w_my_pal_trigger",
+    "w_don_t_fence_me_in_film",
+    "w_sons_of_the_pioneers_film",
+    "w_dale_evans",
+    "w_lights_of_old_santa_fe",
+    "w_rainbow_over_texas"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

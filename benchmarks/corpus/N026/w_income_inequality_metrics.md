@@ -1,0 +1,3 @@
+# Income inequality metrics
+
+(relative to the median), rather than by losses by lower income earners (relative to the median). A related class of ratios is "income share" – what percentage of national income a subpopulation accounts for. Taking the ratio of income share to subpopulation size corresponds to a ratio of "mean" subpopulation income relative to "mean" income. Because income distribution is generally positively skewed, mean is higher than median, so ratios to mean are lower than ratios to median. This is particularly used to measure that fraction of income accruing to top earners – top 10%, 1%, .1%, .01% (1 in 10,

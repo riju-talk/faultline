@@ -1,0 +1,3 @@
+# Phonograph cylinder
+
+sleeves put in rows on shelves like books—packed together more densely than cylinder recordings. Many cylinder phonographs used a belt to turn the mandrel; slight slippage of this belt could make the mandrel turn unevenly, thus resulting in pitch fluctuations. Disc phonographs using a direct system of gears turned more evenly; the heavy metal turntable of disc machines acted as a flywheel, helping to minimize speed wobble. Virtually all US disc records were single-sided until 1908, when Columbia Records began mass production of discs with recordings pressed on both sides. Except for premium-priced classical records, that quickly became the industry

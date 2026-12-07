@@ -1,0 +1,3 @@
+# 2008 Channel Tunnel fire
+
+2008 Channel Tunnel fire The 2008 Channel Tunnel fire occurred on 11 September 2008 in the Channel Tunnel. The incident involved a France-bound Eurotunnel Shuttle train carrying heavy goods vehicles (HGVs) and their drivers. The fire lasted for sixteen hours and reached temperatures of up to 1000 °C. Of the thirty-two people on board the train, fourteen people suffered minor injuries, including smoke inhalation and were taken to hospital. When the fire was reported, the tunnel was immediately shut to all services except emergency traffic. The undamaged south tunnel was reopened on 13 September with a freight train entering the

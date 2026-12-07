@@ -8,7 +8,7 @@ Read order: [docs/decisions.md](docs/decisions.md) (ADRs win) → [docs/prd.md](
 
 ## How to work
 
-- **Phase-gated.** Implement only the phase the user asks for ([docs/prd.md](docs/prd.md) §6; `roadmap.md` is superseded). After each phase: run tests, show repo structure, explain key decisions, list deviations from spec, then **wait**.
+- **Phase-gated.** Implement only the phase the user asks for ([docs/prd.md](docs/prd.md) §6). After each phase: run tests, show repo structure, explain key decisions, list deviations from spec, then **wait**.
 - **Vertical slice first.** One task flowing agent → tool → events → evaluation → UI beats many disconnected modules.
 - **Inspect before modifying.** Read the repo and relevant docs first. No empty placeholder modules.
 - **Verify integrations.** Do not guess Bifrost or Tavily endpoints, auth, or request formats — check current official docs and record findings in [docs/integrations.md](docs/integrations.md).

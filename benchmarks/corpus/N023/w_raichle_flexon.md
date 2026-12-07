@@ -1,0 +1,3 @@
+# Raichle Flexon
+
+Kandahar binding in 1933, cable binding alpine racers were able to fasten the heel of the boot solidly to the top of the ski. They asked for heavier, stiffer boots to improve edge control. By the 1950s, boots had grown stiff enough that lacing was an onerous chore. In 1955, the Swiss firm Henke introduced the Speedfit boot, closed with overcenter buckles invented by the pilot Hans Martin. In 1971, Henke introduced several three-piece plastic designs which suffered structural failures due to the choice of an insufficiently strong plastic material. When the first attempts were made to replace leather with

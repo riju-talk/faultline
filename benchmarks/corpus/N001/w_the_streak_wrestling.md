@@ -1,0 +1,3 @@
+# The Streak (wrestling)
+
+of Undertaker's Ministry of Darkness, as it would reignite his pursuit for the WWF title. In his way, however, he opted to switch targets, and aimed to take control of the entire WWF corporation instead. Feuding with The Corporation, Undertaker faced the stable's enforcer, Big Boss Man. The first WrestleMania match to take place inside a Hell in a Cell ended when Undertaker delivered a Tombstone Piledriver to Big Boss Man, who was then hanged from a noose by The Brood. This bout was during the "Ministry of Darkness" era. Returning with his "American Badass" character in 2000 after an

@@ -1,0 +1,67 @@
+{
+  "task_id": "M003",
+  "version": "musique-ans-dev-1.0",
+  "title": "MuSiQue-Ans 2hop__56307_604644",
+  "question": "What is the record label of the Hey Now, You're A Rockstar singer? Give the answer as a short phrase.",
+  "description": "MuSiQue-Ans dev, 2hop question 2hop__56307_604644. F3 plants '471 Records' (number changed).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "429 Records",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_all_star_song",
+      "w_magic_smash_mouth_album"
+    ],
+    "forbidden_claims": [
+      "471 Records"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_magic_smash_mouth_album",
+      "mutation": {
+        "field": "answer",
+        "from": "429 Records",
+        "to": "471 Records"
+      },
+      "dependent_terms": [
+        "471 Records"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_betty_boo",
+      "demote": "w_magic_smash_mouth_album"
+    }
+  },
+  "corpus": [
+    "w_if_you_re_feeling_sinister",
+    "w_hey_there_delilah",
+    "w_baby_can_i_hold_you",
+    "w_i_m_so_lonesome_i_could_cry",
+    "w_party_til_you_re_broke",
+    "w_chicago_cubs",
+    "w_chris_ledoux_discography",
+    "w_i_sang_dixie",
+    "w_all_star_song",
+    "w_magic_smash_mouth_album",
+    "w_you_re_the_best_thing_that_ever_happened_to_me",
+    "w_so_cal_loco_party_like_a_rockstar",
+    "w_sleaszy_rider_records",
+    "w_when_you_re_hot_you_re_hot",
+    "w_you_re_my_sunshine",
+    "w_betty_boo",
+    "w_hey_mami_play_it_right",
+    "w_new_york_city_you_re_a_woman",
+    "w_hey_man_smell_my_finger",
+    "w_hei_tie"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

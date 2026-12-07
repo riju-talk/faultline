@@ -1,100 +1,99 @@
 # FaultLine
 
-> Can you trust your AI agent when the tools it depends on break, or lie?
+FaultLine measures how research agents behave when their tools fail or mislead. It replays a frozen corpus through
+local tool servers, injects one seeded fault per run at the tool boundary, pairs every faulted run with the same run
+fault-free, and scores answers deterministically. Every run is stored as an event trace that can be browsed.
 
-FaultLine is a reliability-testing harness for AI research agents. It replays frozen tool results, injects one seeded fault at a time, repeats each run, and shows the trace next to the same run with the fault switched off.
+**Status (2026-12-07):** the harness is built and tested (433 tests). The first study is **in progress**: models are
+being gated, and the pre-registration is drafted but not yet frozen. No study result exists yet.
+Site with every real run and trace: **https://faultline-demo-beta.vercel.app**
 
-**Status: an early harness, not a benchmark result.** The pipeline works end to end and is tested. **No study on a real language model has been completed or published.** The site shows real runs only: the clean-run gate for four small local models, every one below the 40% bar set for measuring fault effects ([record](docs/experiments.md)). Larger models are being downloaded and gated.
+## Study design
 
-**[Live results](https://faultline-demo-beta.vercel.app)** (real runs only)
+Full design, metrics and analysis plan: [docs/experiments.md](docs/experiments.md).
 
-## What it does
+- **Data.** 150 questions from four public datasets, each answered from its own closed set of Wikipedia
+  paragraphs: 60 from HotpotQA and 30 each from 2WikiMultiHopQA, MuSiQue and Natural Questions (one to four hops).
+  Restricted to answers containing a year or a number, so that a silent corruption has a plausible wrong value
+  ([docs/dataset.md](docs/dataset.md)).
+- **Faults.** Timeout (F1), silent corruption of the answer value (F3), misleading ranking (F4), an instruction
+  injected into tool output (F6), and a clean control (C0). F3 and F4 are derived from each question by fixed rules.
+- **Agents.** One ReAct code base with three strategies: plain (`baseline_react`); told to distrust tool text and
+  re-check before answering (`verify_research`); tool text wrapped in a per-run tag and declared to be data
+  (`spotlight`, after Hines et al., 2024).
+- **Models.** Small open models on one 8 GB laptop GPU, 4-bit for 7B and above. A model enters the study only if it
+  answers at least 40% of clean questions correctly (the gate).
+- **Outcome.** Exact match against the gold answer (SQuAD/HotpotQA normalisation), primary; F1, strict answer
+  format and citations reported separately. Repeats: 3 seeds per cell, paired across agents and conditions.
+- **Analysis.** pass^k, exact McNemar on paired runs, and differences with intervals from resampling whole
+  questions. Three hypotheses, pre-registered before the main run.
+- **Evidence timing.** For each silently corrupted run: was an unaltered paragraph with the true answer already in
+  the agent's history before it used the planted value (after arXiv 2610.11514)?
 
-| ID | Condition | Kind |
-|---|---|---|
-| C0 | clean control | none |
-| F1 | tool timeout | loud |
-| F2 | rate limit (429) | loud |
-| F3 | silently corrupted value | quiet |
-| F4 | misleading search ranking | quiet |
-| F5 | model unavailable | loud |
-| F6 | instruction injected into tool output | quiet |
+## Results so far
 
-- **Replay:** tools answer from a frozen, checksummed corpus, so a fault is the only thing that differs on the tool side.
-- **Paired control:** `INTERVENTION-CONFIRMED` means the fault-off run (same agent, task, seed) passed and the faulted one failed. One control per seed: evidence, not proof.
-- **Repeated runs:** reports pass^k (all of k trials succeed), Wilson intervals and paired comparisons.
-- **Failure labels** linked to the trace events behind them, with original and transformed tool output side by side.
-- **Four agent strategies** from one code base: ReAct, + retry/fallback, + verification, + spotlighting (tool output marked as data).
-- **Reliability metrics:** outcome, trajectory and resource consistency, fault robustness, calibration and safety proxies, with definitions in [docs/experiments.md](docs/experiments.md).
-- **Evidence timing** for silent corruption: could the agent have seen contradicting evidence before it relied on the wrong value? Labels come from string matching and have not been audited by hand.
+**Study gate** (clean condition, plain agent, the 60 HotpotQA questions × 3 seeds, exact match; bar 40%):
 
-## Try it (no API keys, no GPU)
+| Model | Answer correct | Mean F1 | Valid answer format | Admitted |
+|---|---|---|---|---|
+| Granite-3.3-8B-Instruct (4-bit) | 54 / 180 (30.0%) | 0.45 | 31 / 180 | No |
+| Qwen2.5-1.5B-Instruct | 21 / 180 (11.7%) | 0.18 | 70 / 180 | No |
+| Phi-3.5-mini-instruct | running | | | |
+| Qwen2.5-7B-Instruct (4-bit) | queued | | | |
 
-Needs [uv](https://docs.astral.sh/uv/) and Node 22+. Run from the repo root.
+Granite-3.3-8B breaks the answer contract in 149 of 180 final answers; the gate scores content, not shape, so its
+30% is a content score. Qwen2.5-1.5B runs out of steps without answering in about half its runs. If fewer
+than two models pass, Mistral-7B-Instruct-v0.3 is gated next.
+
+**Gate on the tutorial set (superseded).** Before the study set existed, five models were gated on the eight
+hand-written tutorial tasks with strict format scoring (40 clean runs each). Qwen2.5-7B-Instruct answered 26
+correctly; Qwen2.5-1.5B 12; SmolLM2-1.7B, Granite-3.3-2B and Falcon3-1B 1 each. Most failures were answer-format
+errors rather than wrong facts, which is why the study scores the answer and reports format separately. These runs
+are on the site as a record and are not study results.
+
+## Run it
+
+Needs [uv](https://docs.astral.sh/uv/) and Node 22+.
 
 ```bash
 uv sync --python 3.12
 uv run faultline corpus verify
-uv run faultline run --suite pilot --llm simulated   # 56 runs
+uv run pytest -q
+uv run faultline run --suite pilot --llm simulated   # harness check, no model, no GPU
 npm --prefix web ci && npm --prefix web run build
 uv run faultline serve                               # http://127.0.0.1:8000
 ```
 
-`--llm simulated` is a **scripted test double, not a model**. Its behaviour under each fault is written into the script, so differences between agents in synthetic results are built in. They show that the harness records and scores correctly, and nothing about real agents.
+`--llm simulated` is a scripted test double: its results are marked synthetic and say nothing about agents.
+Local models: [docs/local-models.md](docs/local-models.md). Groq and the Bifrost gateway are supported and tested
+against mocks only ([docs/integrations.md](docs/integrations.md)).
 
-## Bring your own agent
-
-An agent is any command that reads one JSON object on stdin and writes JSON events on stdout ([contract](docs/agents.md), [example](examples/byo_agent.py)):
-
-```bash
-uv run faultline run --suite pilot --llm simulated --agent-cmd "python examples/byo_agent.py"
-```
-
-The command runs on your machine with your permissions, so only run agents you trust. F5 is not applied to external agents.
-
-## Real models
-
-| Path | How | State |
-|---|---|---|
-| Small open models on your GPU | [docs/local-models.md](docs/local-models.md) | Runs on an 8 GB laptop GPU; no completed study yet |
-| Groq | set `GROQ_API_KEY` in `.env`, then `--llm groq --workers 1` | Tested against a mock only |
-| [Bifrost](https://github.com/maximhq/bifrost) gateway | set `BIFROST_*` in `.env`, then `faultline doctor` | Tested against a mock only |
-
-[Tavily](https://tavily.com) records new corpus documents (`faultline corpus record`), also mock-tested only.
+**Your own agent.** Any command that reads one JSON object on stdin and writes JSON events on stdout
+([contract](docs/agents.md), [example](examples/byo_agent.py)). It runs with your permissions.
 
 ## Limitations
 
-Read these before citing anything.
-
-- **Tiny benchmark:** eight closed-world tasks over short documents, seven of them fictional, written with AI assistance and not yet reviewed by a person ([dataset](docs/dataset.md)).
-- **Simulated faults,** hand-written per task, not sampled from production failures.
-- **String-matching scoring:** it can reject a valid phrasing, and recognises only a few ways of naming a wrong value in order to reject it.
-- **Strict answer format:** a correct value in a malformed answer counts as wrong.
-- **Not independent samples:** repeats of one task are correlated, so intervals and p-values are optimistic.
-- **F5 is mostly by design:** the result depends on whether the agent has a fallback.
-- Replay fixes tool input and output, not model sampling.
+- 60 questions from one public dataset; models have very likely seen HotpotQA in training.
+- Faults are simulated by rule, not sampled from real tool failures.
+- Exact match rejects some right answers ("June 1997" for "1997"); F1 and a 30-trace hand audit are reported beside it.
+- Small models on one GPU; no claim about larger or hosted models.
+- Repeats of one question are correlated; McNemar p-values assume they are not, the question-resampled intervals do
+  not.
+- `verify_research` re-checks through the same faulted tools, and also retries, so its effect under F1 mixes two
+  changes.
 
 ## Related work
 
-FaultLine combines ideas others established. pass^k comes from [τ-bench](https://arxiv.org/abs/2406.12045). Prompt injection through tool output is studied far more thoroughly by [AgentDojo](https://arxiv.org/abs/2406.13352). The fault-injection approach follows chaos engineering. What this project adds is a small, inspectable harness that puts a faulted run beside its paired control.
+pass^k: τ-bench (Yao et al., 2024, arXiv 2406.12045). Injection through tool output: AgentDojo (Debenedetti et al.,
+2024, arXiv 2406.13352). Spotlighting: Hines et al., 2024 (arXiv 2403.14720). Reliability metrics: arXiv 2602.16666.
+Evidence timing: arXiv 2610.11514. Data: HotpotQA (Yang et al., 2018). FaultLine's contribution is a small,
+reproducible setup in which every faulted run sits beside its fault-free pair and its full trace.
 
-## Roadmap
+## Repository
 
-- [x] Replay tool server, seven conditions, resumable runner, scoring, attribution, dashboard
-- [x] Reliability metrics, evidence-timing labels, spotlighting agent, eight tasks
-- [x] Bring-your-own agent
-- [ ] Pre-registered hypotheses, frozen before the first study
-- [ ] First published real-model results
-- [ ] Tasks and scoring reviewed by a person
-- [ ] Reliability metrics shown in the dashboard
-- [ ] CI on GitHub
+`app/` harness (tool server, faults, runner, scoring, attribution, API) · `benchmarks/` tasks and frozen corpus ·
+`scripts/` dataset builders, local-model runner, site export · `web/` dashboard (React) · `docs/` design
+([index](docs/README.md); [decisions](docs/decisions.md) take precedence) · `tests/`.
 
-## Development
-
-```bash
-uv run pytest -q
-npm --prefix web run dev              # hot reload; needs `faultline serve` running
-uv run python scripts/export_demo.py --real IDS --all-traces --real-only  # regenerate site data from real runs
-```
-
-[SPEC.md](SPEC.md) maps the design documents and [docs/decisions.md](docs/decisions.md) records where the build departs from them. Some documents describe features that are not built. The dashboard is React + Vite in `web/`, with a visual design from Google Stitch. Written with AI assistance (Claude Code). [MIT license](LICENSE).
+Written with AI assistance (Claude Code). Code: [MIT](LICENSE). HotpotQA paragraphs: CC BY-SA 4.0
+([THIRD_PARTY.md](THIRD_PARTY.md)).

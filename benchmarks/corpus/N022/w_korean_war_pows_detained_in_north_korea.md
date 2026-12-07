@@ -1,0 +1,3 @@
+# Korean War POWs detained in North Korea
+
+to secure the return of South Korean prisoners of war or any civilian abductees in return. The repatriations were a good will gesture and no conditions officially were attached. The South Korea government did expect its gesture to lead to more cooperation and eventual reconciliation between the two sides. Contrary to the Seoul government's expectation, North Korea only enraged liberals and conservatives alike in the South Korean legislature when it demanded billions of dollars in compensation for alleged atrocities against the repatriated agents. North Korea has consistently refused to discuss the POW issue. During the second inter-Korea summit of October

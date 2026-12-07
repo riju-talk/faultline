@@ -1,0 +1,3 @@
+# Major professional sports leagues in the United States and Canada
+
+in 2015 was Toronto FC, with $22.8 million. The league's average salary is about $283,000 per year. MLS' minimum player salary will increase in 2016 from $60,000 to $62,500 for most players. The CFL has a relatively smaller player salary and salary cap compared to the other leagues. The average salary in 2014 is CAD $89,285 and the salary cap in 2014 is CAD $5 million. As recently as the 1990s, loopholes in the salary cap allowed CFL teams to pay select marquee players a salary comparable to their NFL counterparts, but financial problems forced the league to close those

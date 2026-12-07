@@ -1,0 +1,3 @@
+# PATH (rail system)
+
+stated that PATH train service would be out for 7–10 days as a result of the damage caused by the hurricane. Storm surge from the hurricane caused significant flooding to PATH train stations in Hoboken and Jersey City, as well as at the World Trade Center. An image captured from a PATH security camera showing the ingress of water at Hoboken at 8:23 p.m. on October 29, quickly spread across the Internet and became one of several representative images from the hurricane. The first revenue PATH trains after the hurricane were the Journal Square–33rd Street service, which recommenced on November

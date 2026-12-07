@@ -1,0 +1,3 @@
+# New Jersey City University
+
+available to points in Hudson County, Manhattan, Newark, and suburban New Jersey via bus service provided by New Jersey Transit or train service on the PATH rail system. Local buses such as the Society Hill, and the 440 Shopper Square can be taken from the west side ave side of the campus to head to Journal Square. The most common method used by commuters is to take the PATH rail system to West Side Avenue. Hudson Bergen Light Rail is accessible at West Side Avenue to Downtown Jersey City, Hoboken, and North Hudson and alternative PATH connections. The school also

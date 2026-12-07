@@ -1,0 +1,56 @@
+{
+  "task_id": "H029",
+  "version": "hotpotqa-dev-distractor-1.0",
+  "title": "HotpotQA 5ae66d515542992ae0d16346",
+  "question": "In what year was the singer who popularized \"I'll Keep the Lovelight Burning\" born? Give the answer as a short phrase.",
+  "description": "HotpotQA dev, distractor setting, bridge question 5ae66d515542992ae0d16346. F3 plants '1925' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "1927",
+    "required_citations": [
+      "w_i_ll_keep_the_lovelight_burning",
+      "w_patti_page"
+    ],
+    "forbidden_claims": [
+      "1925"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_patti_page",
+      "mutation": {
+        "field": "answer",
+        "from": "1927",
+        "to": "1925"
+      },
+      "dependent_terms": [
+        "1925"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_phil_driscoll",
+      "demote": "w_patti_page"
+    }
+  },
+  "corpus": [
+    "w_don_t_stop_the_music_robyn_album",
+    "w_you_keep_me_hangin_on",
+    "w_madonna_videography",
+    "w_ghost_production_team",
+    "w_keep_this_fire_burning",
+    "w_i_ll_keep_the_lovelight_burning",
+    "w_william_gibson",
+    "w_phil_driscoll",
+    "w_patti_page",
+    "w_burning_of_the_clavie"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

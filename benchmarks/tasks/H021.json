@@ -1,0 +1,56 @@
+{
+  "task_id": "H021",
+  "version": "hotpotqa-dev-distractor-1.0",
+  "title": "HotpotQA 5abd96fe5542992ac4f382d9",
+  "question": "Australian Associated Press was established by a journalist born in which year ? Give the answer as a short phrase.",
+  "description": "HotpotQA dev, distractor setting, bridge question 5abd96fe5542992ac4f382d9. F3 plants '1889' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "1885",
+    "required_citations": [
+      "w_keith_murdoch",
+      "w_australian_associated_press"
+    ],
+    "forbidden_claims": [
+      "1889"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_keith_murdoch",
+      "mutation": {
+        "field": "answer",
+        "from": "1885",
+        "to": "1889"
+      },
+      "dependent_terms": [
+        "1889"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_christopher_lee_writer",
+      "demote": "w_keith_murdoch"
+    }
+  },
+  "corpus": [
+    "w_who_s_who_in_australia",
+    "w_alan_ramsey",
+    "w_christopher_lee_writer",
+    "w_associated_press_of_pakistan",
+    "w_keith_murdoch",
+    "w_peter_veness",
+    "w_1973_ncaa_college_division_football_rankings",
+    "w_australian_associated_press",
+    "w_melissa_sweet",
+    "w_associated_press_nfl_most_valuable_player_award"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

@@ -1,0 +1,3 @@
+# Hypophyseal portal system
+
+post coitum). Two populations of pericytes arise from the mesoderm and the neuroectoderm and form at the approximate location of the portal system in what will eventually become the mature brain. Additionally, in research involving human fetuses it has been observed that the hypophyseal portal system fully develops by week 11.5 of the human fetal gestation period. This was determined by injecting a silicone rubber compound into specimens of various stages of gestation. In a specimen at week 11.5, the median eminence and infundibular stem contained the compound, suggesting the existence of the fully developed portal system. Further research in

@@ -1,0 +1,3 @@
+# Lorenzo Thomas
+
+Lorenzo Thomas (October 26, 1804 – March 2, 1875) was a career United States Army officer who was Adjutant General of the Army at the beginning of the American Civil War. After the war, he was appointed temporary Secretary of War by U.S. President Andrew Johnson, precipitating Johnson's impeachment.

@@ -1,0 +1,3 @@
+# Harry Johnson (wrestler)
+
+Harry Johnson( 1903- date of death unknown) was an English wrestler.

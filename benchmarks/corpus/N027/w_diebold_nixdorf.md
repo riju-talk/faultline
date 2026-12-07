@@ -1,0 +1,3 @@
+# Diebold Nixdorf
+
+product was revealed in 1972. Another early ATM created by Diebold was the Diebold 10xx, introduced in 1985 as part of the 10xx series. InterBold, the ATM sales and marketing arm of Diebold, introduced a number of ATMs in the early 1990s. In 1999, Diebold debuted an ATM that identified customers using iris recognition, which was the first of its kind. Diebold also introduced the first talking ATM in the United States that year, which was installed on October 1, 1999 in San Francisco's City Hall. In July 2002 Diebold introduced its 3030 Bulk Cash Recycler Model (BCRM), and in

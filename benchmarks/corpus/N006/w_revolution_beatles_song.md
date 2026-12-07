@@ -1,0 +1,3 @@
+# Revolution (Beatles song)
+
+the fade out of "Revolution 1". For this version, Lennon unequivocally sang "count me out". An electric piano overdub by Nicky Hopkins was added on 11 July, with final overdubs on 13 July and mono mixing on 15 July. "Revolution" was released as the B-side of the "Hey Jude" single in late August 1968. In the US, the song peaked at number 12 on the "Billboard" Hot 100. The single was listed as a double-sided number 1 in Australia, while "Revolution" topped New Zealand's singles chart for one week, following "Hey Jude"'s five-week run at number 1 there. "Revolution 1"

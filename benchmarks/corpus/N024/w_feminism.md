@@ -1,0 +1,3 @@
+# Feminism
+
+in importance. Wars (both World War I and World War II) had seen the provisional emancipation of some women, but post-war periods signalled the return to conservative roles. By the mid 20th century, in some European countries, women still lacked some significant rights. Feminists in these countries continued to fight for voting rights. In Switzerland, women gained the right to vote in federal elections in 1971; but in the canton of Appenzell Innerrhoden women obtained the right to vote on local issues only in 1991, when the canton was forced to do so by the Federal Supreme Court of Switzerland.

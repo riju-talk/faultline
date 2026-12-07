@@ -1,0 +1,3 @@
+# Shakespeare Cliff Halt railway station
+
+Shakespeare Cliff Halt railway station Shakespeare Cliff Halt is a private halt station on the South Eastern Main Line. It is located to the western end of the dual bore Shakespeare Cliff tunnel on the South Eastern Main Line to Folkestone, England. It never appeared in any public timetable and has been used successively by railway staff, coal miners, the military and Channel Tunnel workers. Shakespeare Cliff near Dover was the location of the first attempt to construct a tunnel under the English Channel in the late 1870s, when a diameter Beaumont-English boring machine dug a pilot tunnel from the

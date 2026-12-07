@@ -1,0 +1,3 @@
+# Rhytidectomy
+
+debate he finally proceeded to excise an elliptical piece of skin around the ears. The first textbook about facial cosmetic surgery (1907) was written by Charles Miller (Chicago) entitled "The Correction of Featural Imperfections". In the First World War (1914–1918) the Dutch surgeon Johannes Esser made one of the most famous discoveries in the field of plastic surgery to date, namely the "skin graft inlay technique," the technique was soon used on both English and German sides in the war. At the same time the British plastic surgeon Harold Delfs Gillies used the Esser-graft to school all those who flocked

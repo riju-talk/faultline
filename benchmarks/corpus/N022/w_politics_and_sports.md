@@ -1,0 +1,3 @@
+# Politics and sports
+
+North Korea. In 1981, Seoul was selected as the host of the 1988 Olympics. Although at first, North Korea did not consider that Seoul being selected as Olympic host was a major issue, it quickly realized that South Korea hosting the Olympics would highlight the growing economic imbalances between North and South Korea. This realization led to a large devotion of time and effort in an attempt to convince the International Olympic Committee to split the Olympic Games between Seoul and Pyongyang. During these discussions, the IOC considered some concessions, only to be rejected by the North Korean regime. This

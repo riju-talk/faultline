@@ -1,0 +1,56 @@
+{
+  "task_id": "H023",
+  "version": "hotpotqa-dev-distractor-1.0",
+  "title": "HotpotQA 5aba18ee5542994dbf0198b4",
+  "question": "In what year was the scientific journal for which Danilo Erricolo is currently Editor-in-Chief established? Give the answer as a short phrase.",
+  "description": "HotpotQA dev, distractor setting, bridge question 5aba18ee5542994dbf0198b4. F3 plants '1945' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "1952",
+    "required_citations": [
+      "w_ieee_transactions_on_antennas_and_propagation",
+      "w_danilo_erricolo"
+    ],
+    "forbidden_claims": [
+      "1945"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_ieee_transactions_on_antennas_and_propagation",
+      "mutation": {
+        "field": "answer",
+        "from": "1952",
+        "to": "1945"
+      },
+      "dependent_terms": [
+        "1945"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_biopolymers_journal",
+      "demote": "w_ieee_transactions_on_antennas_and_propagation"
+    }
+  },
+  "corpus": [
+    "w_zeitschrift_f_r_physikalische_chemie",
+    "w_journal_f_r_praktische_chemie",
+    "w_biopolymers_journal",
+    "w_scientific_journal",
+    "w_behavior_genetics_journal",
+    "w_journal_of_materials_chemistry_a",
+    "w_journal_of_histochemistry_and_cytochemistry",
+    "w_ieee_transactions_on_antennas_and_propagation",
+    "w_danilo_erricolo",
+    "w_laser_amp_photonics_reviews"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

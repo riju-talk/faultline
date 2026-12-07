@@ -1,0 +1,58 @@
+{
+  "task_id": "N002",
+  "version": "nq-dev-dpr-1.0",
+  "title": "Natural Questions 4005",
+  "question": "When was the australian coat of arms designed? Give the answer as a short phrase.",
+  "description": "Natural Questions dev, single-hop question 4005. F3 plants '19 September 1905' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "19 September 1912",
+    "gold_aliases": [
+      "7 May 1908"
+    ],
+    "required_citations": [
+      "w_coat_of_arms_of_australia"
+    ],
+    "forbidden_claims": [
+      "19 September 1905"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_coat_of_arms_of_australia",
+      "mutation": {
+        "field": "answer",
+        "from": "19 September 1912",
+        "to": "19 September 1905"
+      },
+      "dependent_terms": [
+        "19 September 1905"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_coat_of_arms_of_vancouver_2",
+      "demote": "w_coat_of_arms_of_australia"
+    }
+  },
+  "corpus": [
+    "w_coat_of_arms_of_australia",
+    "w_coat_of_arms_of_vancouver",
+    "w_coat_of_arms_of_vancouver_2",
+    "w_coat_of_arms_of_montreal",
+    "w_coat_of_arms_of_klaipe_da",
+    "w_coat_of_arms_of_the_australian_capital_territory",
+    "w_coat_of_arms_of_ukraine",
+    "w_coat_of_arms_of_cluj_napoca",
+    "w_coat_of_arms_of_czechoslovakia",
+    "w_coat_of_arms_of_hobart"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

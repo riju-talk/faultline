@@ -1,0 +1,3 @@
+# Newbury Park, California
+
+2005, "only" the community of Newbury Park, not including Thousand Oaks, had a median household income of $83,615. For Thousand Oaks as a whole according to the 2005 US Census Bureau, the median household income was $108,120, while median family income was $110,885. According to Money Magazine, median family income as of 2006 was up to $119,207, which is substantially higher than both the California median income and U.S. median household income of $64,585. The median house value is $678,400. The Ventura County Fire Department (VCFD) provides fire protection and emergency medical services. Two fire stations are located in Newbury

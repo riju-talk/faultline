@@ -1,0 +1,3 @@
+# Gozo national football team
+
+it play in the Maltese football league system might be the reason behind the lengthy hiatus of the Gozo representative national team. Indeed, the next known Gozitan appearance came in 1999, when a selection representing Gozo played in first edition of the UEFA Regions Cup. Ten years after, specifically in 2009, the Gozo representative football team debuted in the Viva World Cup. In the following year, Gozo hosted the 2010 edition of the Viva World Cup and therefore, once again, Gozo had the opportunity to participate in the said Cup. Overall, Gozo's performance was disappointing as they finished at the

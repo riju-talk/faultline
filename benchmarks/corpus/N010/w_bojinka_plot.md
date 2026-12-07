@@ -1,0 +1,3 @@
+# Bojinka plot
+
+vans. Sometime after police arrested Saeed, he had called Ramzi Yousef's cellular phone. Saeed turned out to be Abdul Hakim Murad, who was sent to the apartment to retrieve the computer after the fire. Murad was sent to Camp Crame, the headquarters of the Philippine National Police. Murad at first taunted investigators. For sixty-seven days, he endured "tactical interrogation" by Filipino investigators. According to journalists Marites Vitug and Glenda Gloria, authors of the book "Under the Crescent Moon", agents hit Murad with a chair and club of wood when he did not talk. They forced water into his mouth, and

@@ -1,0 +1,3 @@
+# Hey There Delilah
+
+``Hey There Delilah ''Single by Plain White T's from the album All That We Needed and Every Second Counts B - side`` Easy Way Out'' Released May 9, 2006 (US) Format CD single, digital download Recorded Started between January 20, 2003 - April 26, 2003, ended on October 17, 2005 Genre Folk pop Length 3: 52 Label Hollywood, Fearless Songwriter (s) Tom Higgenson Producer (s) Ariel Rechtshaid, Sean O'Keefe Plain White T's singles chronology ``Take Me Away ''(2005)`` Hey There Delilah'' (2006) ``Hate (I Really Do n't Like You) ''(2006)`` Take Me Away'' (2005) ``Hey There Delilah ''(2006)`` Hate (I Really Do n't Like You)'' (2006)

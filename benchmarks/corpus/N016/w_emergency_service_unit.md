@@ -1,0 +1,3 @@
+# Emergency Service Unit
+
+persons by use of Vetter air bags. Prior to the PATH Emergency Unit, emergencies which occurred on the PATH train were handled by the local police within the jurisdictions around the PATH train (Jersey City, New York, Newark, etc.). Emergency Services Unit members, who have received specialized training to respond to emergency and rescue operations that arise at Port Authority facilities or in other jurisdictions when their expertise is requested are currently assigned to various facilities throughout the Port Authority. Emergency Services Unit members may receive training in animal control, hazardous material response, heavy weapon use, bridge and water rescue,

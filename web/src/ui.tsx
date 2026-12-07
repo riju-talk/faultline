@@ -9,9 +9,11 @@ export const Chip = ({ tone = "mute", children }: { tone?: "pass" | "fail" | "am
   <span className={`chip ${tone}`}>{children}</span>
 );
 
-export const Verdict = ({ run }: { run: Pick<RunRow, "status" | "success"> }) =>
+/** The primary outcome: answer correct (exact match for the study set). Strict success is shown separately. */
+export const Verdict = ({ run }: { run: Pick<RunRow, "status" | "success" | "outcome"> }) =>
   run.status !== "complete" ? <Chip tone="amber">{run.status}</Chip>
-    : run.success ? <Chip tone="pass">pass</Chip> : <Chip tone="fail">fail</Chip>;
+    : (run.outcome ? run.outcome === "correct" : run.success) ? <Chip tone="pass">correct</Chip>
+    : <Chip tone="fail">{run.outcome === "no_answer" ? "no answer" : "wrong"}</Chip>;
 
 export const labelTone = (label: string | null) =>
   !label ? "mute" : /RECOVERY$|CLEAN_SUCCESS/.test(label) && label !== "RECOVERY_FAILURE" ? "cyan"

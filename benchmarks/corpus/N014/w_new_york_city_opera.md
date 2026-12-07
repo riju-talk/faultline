@@ -1,0 +1,3 @@
+# New York City Opera
+
+New York City Opera The New York City Opera (NYCO) is an American opera company located in Manhattan in New York City. The company has been active from 1943 through 2013 (when it filed for bankruptcy), and again since 2016 when it was revived. The opera company, dubbed "the people's opera" by New York Mayor Fiorello La Guardia, was founded in 1943. The company's stated purpose was to make opera accessible to a wide audience at a reasonable ticket price. It also sought to produce an innovative choice of repertory, and provide a home for American singers and composers. The

@@ -1,0 +1,3 @@
+# Liao civilization
+
+approximately 4,200 years ago. Therefore, people of the Hongshan culture may have emigrated to the south approximately 4,000 years ago and later influenced Chinese culture. A genetic analysis of human bone remains dating back to 6500 to 2700 BC. in the Liao area, Haplogroup N (Y-DNA) (frequently in Uralic peoples and Yakuts) was observed at 60-100% . Liao civilization The Liao Civilization or Liao River Civilization, named after the Liao river, is an ancient Northeast Asian civilization that originated in the Liao basin. It is thought to have formed in about 6,200 BC. This civilization was discovered when Ryuzo Torii,

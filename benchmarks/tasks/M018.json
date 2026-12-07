@@ -1,0 +1,68 @@
+{
+  "task_id": "M018",
+  "version": "musique-ans-dev-1.0",
+  "title": "MuSiQue-Ans 3hop2__92991_38326_76291",
+  "question": "When did the party Harlan and Stewart were affiliated with gain control of the body which determines rules of the US House and US Senate? Give the answer as a short phrase.",
+  "description": "MuSiQue-Ans dev, 3hop2 question 3hop2__92991_38326_76291. F3 plants 'January 2013' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "January 2015",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_2014_united_states_senate_elections",
+      "w_dwight_d_eisenhower",
+      "w_standing_rules_of_the_united_states_senate"
+    ],
+    "forbidden_claims": [
+      "January 2013"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_2014_united_states_senate_elections",
+      "mutation": {
+        "field": "answer",
+        "from": "January 2015",
+        "to": "January 2013"
+      },
+      "dependent_terms": [
+        "January 2013"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_party_leaders_of_the_united_states_senate",
+      "demote": "w_2014_united_states_senate_elections"
+    }
+  },
+  "corpus": [
+    "w_green_party_czech_republic",
+    "w_party_leaders_of_the_united_states_senate",
+    "w_2014_united_states_senate_elections",
+    "w_hund_s_rules",
+    "w_montana",
+    "w_filibuster_in_the_united_states_senate",
+    "w_lincoln_s_house_divided_speech",
+    "w_dwight_d_eisenhower",
+    "w_connecticut_senate",
+    "w_party_leaders_of_the_united_states_house_of_repr",
+    "w_standing_rules_of_the_united_states_senate",
+    "w_democratic_party_of_oregon",
+    "w_114th_united_states_congress",
+    "w_list_of_rajya_sabha_members_from_uttar_pradesh",
+    "w_green_party_of_the_united_states",
+    "w_president_s_rule",
+    "w_110th_united_states_congress",
+    "w_winnie_the_pooh",
+    "w_scar_cant_n_zetina",
+    "w_luis_colosio_fern_ndez"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

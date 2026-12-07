@@ -1,0 +1,3 @@
+# England in the Late Middle Ages
+
+sons, the Princes in the Tower, were never seen again. Richard's son predeceased him. In 1485 there was an invasion of foreign mercenaries led by Henry Tudor, who claimed the throne through his mother Margaret Beaufort. After Richard was killed at the Battle of Bosworth Field, Tudor assumed the throne as Henry VII, founding the Tudor dynasty and bringing the Plantagenet line of kings to an end. On becoming king in 1272, Edward I reestablished royal power, overhauling the royal finances and appealing to the broader English elite by using Parliament to authorise the raising of new taxes and to

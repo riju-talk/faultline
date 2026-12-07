@@ -1,0 +1,3 @@
+# Motorola DynaTAC
+
+the system called AMPS, while others designed cell phones for that and other cellular systems. Martin Cooper, a former general manager for the systems division at Motorola, led a team that produced the DynaTAC 8000x, the first commercially available cellular phone small enough to be easily carried, and made the first phone call from it. Martin Cooper was the first person to make an analog cellular mobile phone call on a prototype in 1973. The Motorola DynaTAC 8000x was very large compared to phones today. This first cell phone was very expensive when it was released in the USA in

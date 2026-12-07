@@ -1,0 +1,67 @@
+{
+  "task_id": "M004",
+  "version": "musique-ans-dev-1.0",
+  "title": "MuSiQue-Ans 2hop__22930_23241",
+  "question": "What percent of Nigerians in 2010 were the same religion as Avicenna? Give the answer as a short phrase.",
+  "description": "MuSiQue-Ans dev, 2hop question 2hop__22930_23241. F3 plants '56.8 percent' (number changed).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "48.8 percent",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_nigeria_2",
+      "w_avicenna"
+    ],
+    "forbidden_claims": [
+      "56.8 percent"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_nigeria_2",
+      "mutation": {
+        "field": "answer",
+        "from": "48.8 percent",
+        "to": "56.8 percent"
+      },
+      "dependent_terms": [
+        "56.8 percent"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_norfolk_island",
+      "demote": "w_nigeria_2"
+    }
+  },
+  "corpus": [
+    "w_nigeria",
+    "w_nigeria_2",
+    "w_christian",
+    "w_myanmar",
+    "w_christian_2",
+    "w_protestantism",
+    "w_detroit",
+    "w_egypt",
+    "w_culture_of_india",
+    "w_tajikistan",
+    "w_norfolk_island",
+    "w_avicenna",
+    "w_nigeria_3",
+    "w_boston",
+    "w_agriculture_in_nigeria",
+    "w_nigeria_4",
+    "w_oklahoma",
+    "w_montana",
+    "w_religion_in_the_united_states",
+    "w_religion_in_the_united_states_2"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "task_id": "H022",
+  "version": "hotpotqa-dev-distractor-1.0",
+  "title": "HotpotQA 5a86481b5542996432c571b5",
+  "question": "When was the publisher of Traveller Supplement 4: Citizens of the Imperium in business? Give the answer as a short phrase.",
+  "description": "HotpotQA dev, distractor setting, bridge question 5a86481b5542996432c571b5. F3 plants 'from 1973 to 2001' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "from 1973 to 1996",
+    "required_citations": [
+      "w_traveller_supplement_4_citizens_of_the_imperium",
+      "w_game_designers_workshop"
+    ],
+    "forbidden_claims": [
+      "from 1973 to 2001"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_game_designers_workshop",
+      "mutation": {
+        "field": "answer",
+        "from": "from 1973 to 1996",
+        "to": "from 1973 to 2001"
+      },
+      "dependent_terms": [
+        "from 1973 to 2001"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_traveller_supplement_3_the_spinward_marches",
+      "demote": "w_game_designers_workshop"
+    }
+  },
+  "corpus": [
+    "w_traveller_supplement_2_animal_encounters",
+    "w_traveller_supplement_4_citizens_of_the_imperium",
+    "w_imperium_galactica",
+    "w_megatraveller_1_the_zhodani_conspiracy",
+    "w_gurps_traveller",
+    "w_traveller_supplement_1_1001_characters",
+    "w_traveller_supplement_3_the_spinward_marches",
+    "w_list_of_traveller_books",
+    "w_game_designers_workshop",
+    "w_traveller_adventure_1_the_kinunir"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

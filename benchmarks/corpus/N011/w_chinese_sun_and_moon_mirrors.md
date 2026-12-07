@@ -1,0 +1,3 @@
+# Chinese sun and moon mirrors
+
+and familiarized with virtue, they too begin by and by to practise benevolence and equity. (8, tr. Forke 1907: 377-378) Needham and Wang interpret this "Lunheng" passage as an account of making glass burning-lenses. Despite Forke's translation of "suíhòu" 隨侯, with "suí" 隨 "follow; comply with; the ancient state Sui" and "hóu" 侯 "marquis", as the legendary "Sui Hou; Marquis of Sui" who received a fabulous pearl from a snake; they translate "following proper timing", citing the Chinese alchemical term "huǒhòu" 火候 "fire-times; times when heating should begin and end", and reading "hóu" 侯 "marquis" as a miscopy of "hòu"

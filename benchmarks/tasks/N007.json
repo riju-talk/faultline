@@ -1,0 +1,56 @@
+{
+  "task_id": "N007",
+  "version": "nq-dev-dpr-1.0",
+  "title": "Natural Questions 1712",
+  "question": "The nokia 8 is built on which qualcomm mobile platform? Give the answer as a short phrase.",
+  "description": "Natural Questions dev, single-hop question 1712. F3 plants 'Qualcomm Snapdragon 669 CPU' (number changed).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "Qualcomm Snapdragon 835 CPU",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_nokia_8"
+    ],
+    "forbidden_claims": [
+      "Qualcomm Snapdragon 669 CPU"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_nokia_8",
+      "mutation": {
+        "field": "answer",
+        "from": "Qualcomm Snapdragon 835 CPU",
+        "to": "Qualcomm Snapdragon 669 CPU"
+      },
+      "dependent_terms": [
+        "Qualcomm Snapdragon 669 CPU"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_nyootv",
+      "demote": "w_nokia_8"
+    }
+  },
+  "corpus": [
+    "w_nokia_8",
+    "w_nyootv",
+    "w_nokia_x_platform",
+    "w_nokia_asha_platform",
+    "w_microsoft_mobile",
+    "w_nokia_asha_platform_2",
+    "w_nokia_xl",
+    "w_nokia_6650_fold",
+    "w_nokia_asha_platform_3",
+    "w_nokia_lumia_730"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "task_id": "M022",
+  "version": "musique-ans-dev-1.0",
+  "title": "MuSiQue-Ans 3hop1__857_846_7794",
+  "question": "In 2010, what was the population of the city where the Yongle emperor greeted the person to whom the edict was addressed? Give the answer as a short phrase.",
+  "description": "MuSiQue-Ans dev, 3hop1 question 3hop1__857_846_7794. F3 plants '9.005 million' (number changed).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "8.005 million",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_sino_tibetan_relations_during_the_ming_dynasty",
+      "w_sino_tibetan_relations_during_the_ming_dynasty_2",
+      "w_nanjing"
+    ],
+    "forbidden_claims": [
+      "9.005 million"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_nanjing",
+      "mutation": {
+        "field": "answer",
+        "from": "8.005 million",
+        "to": "9.005 million"
+      },
+      "dependent_terms": [
+        "9.005 million"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_samurai",
+      "demote": "w_nanjing"
+    }
+  },
+  "corpus": [
+    "w_sino_tibetan_relations_during_the_ming_dynasty",
+    "w_sino_tibetan_relations_during_the_ming_dynasty_2",
+    "w_sino_tibetan_relations_during_the_ming_dynasty_3",
+    "w_sino_tibetan_relations_during_the_ming_dynasty_4",
+    "w_sino_tibetan_relations_during_the_ming_dynasty_5",
+    "w_nanjing",
+    "w_sino_tibetan_relations_during_the_ming_dynasty_6",
+    "w_state_church_of_the_roman_empire",
+    "w_religion_in_ancient_rome",
+    "w_sino_tibetan_relations_during_the_ming_dynasty_7",
+    "w_qing_dynasty",
+    "w_linndale_ohio",
+    "w_heresy",
+    "w_bloomingdale_florida",
+    "w_samurai",
+    "w_athanasius_of_alexandria",
+    "w_sino_tibetan_relations_during_the_ming_dynasty_8",
+    "w_sino_tibetan_relations_during_the_ming_dynasty_9",
+    "w_qing_dynasty_2",
+    "w_sino_tibetan_relations_during_the_ming_dynasty_10"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

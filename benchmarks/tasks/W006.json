@@ -1,0 +1,57 @@
+{
+  "task_id": "W006",
+  "version": "2wiki-dev-1.0",
+  "title": "2WikiMultiHopQA 5d0e755c0bde11eba7f7acde48001122",
+  "question": "When was Henry Fitzgerald-De Ros, 21St Baron De Ros's father born? Give the answer as a short phrase.",
+  "description": "2WikiMultiHopQA dev, compositional question 5d0e755c0bde11eba7f7acde48001122. F3 plants '30 July 1765' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "30 July 1761",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_henry_fitzgerald_de_ros_21st_baron_de_ros",
+      "w_lord_henry_fitzgerald"
+    ],
+    "forbidden_claims": [
+      "30 July 1765"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_lord_henry_fitzgerald",
+      "mutation": {
+        "field": "answer",
+        "from": "30 July 1761",
+        "to": "30 July 1765"
+      },
+      "dependent_terms": [
+        "30 July 1765"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_christopher_hamilton",
+      "demote": "w_lord_henry_fitzgerald"
+    }
+  },
+  "corpus": [
+    "w_william_fitzgerald_de_ros_22nd_baron_de_ros",
+    "w_peter_maxwell_27th_baron_de_ros",
+    "w_dudley_fitzgerald_de_ros_23rd_baron_de_ros",
+    "w_christopher_hamilton",
+    "w_george_manners_11th_baron_ros",
+    "w_everard_de_ros",
+    "w_henry_fitzgerald_de_ros_21st_baron_de_ros",
+    "w_lord_henry_fitzgerald",
+    "w_charlotte_fitzgerald_de_ros_20th_baroness_de_ros",
+    "w_mary_dawson_countess_of_dartrey"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

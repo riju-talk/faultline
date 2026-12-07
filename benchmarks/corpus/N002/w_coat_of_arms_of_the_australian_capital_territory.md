@@ -1,0 +1,3 @@
+# Coat of arms of the Australian Capital Territory
+
+Coat of arms of the Australian Capital Territory The requirement for a coat of arms of Australian Capital Territory was created by the response to a request by the Commonwealth Department of Defence, who wanted to use it on the newly commissioned "HMAS Canberra". The Federal Capital Commission (FCC) announced a competition to design a coat of arms for the Australian Capital Territory. In April 1928, the design of one Mr C. R. Wylie, having won the competition, was sent to the College of Arms, in London, for approval. The coat of arms at this stage did not include a

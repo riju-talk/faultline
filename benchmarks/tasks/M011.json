@@ -1,0 +1,72 @@
+{
+  "task_id": "M011",
+  "version": "musique-ans-dev-1.0",
+  "title": "MuSiQue-Ans 2hop__84937_21969",
+  "question": "When was Q1 who was impeached in england for acts committed as governor general of india impeached? Give the answer as a short phrase.",
+  "description": "MuSiQue-Ans dev, 2hop question 2hop__84937_21969. F3 plants '1779' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "1786",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_edmund_burke_2",
+      "w_impeachment_of_warren_hastings"
+    ],
+    "forbidden_claims": [
+      "1779"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_edmund_burke_2",
+      "mutation": {
+        "field": "answer",
+        "from": "1786",
+        "to": "1779"
+      },
+      "dependent_terms": [
+        "1779"
+      ],
+      "counter_evidence": [
+        {
+          "doc_id": "w_edmund_burke",
+          "quote": "On 4 April 1786, Burke presented the Commons with the Article of Charge of High Crimes and Misdemeanors against Hastings."
+        }
+      ]
+    },
+    "F4": {
+      "boost": "w_list_of_governors_general_of_india",
+      "demote": "w_edmund_burke_2"
+    }
+  },
+  "corpus": [
+    "w_governor_general_of_india",
+    "w_edmund_burke",
+    "w_fabi_n_alarc_n",
+    "w_list_of_presidents_of_fifa",
+    "w_supreme_court_of_the_united_states",
+    "w_impeachment_in_the_united_states",
+    "w_chief_justice_of_india",
+    "w_impeachment_of_andrew_johnson",
+    "w_impeachment_in_the_united_states_2",
+    "w_governor_general_of_india_2",
+    "w_term_limits_in_the_united_states",
+    "w_list_of_governors_general_of_india",
+    "w_governor_general_of_india_3",
+    "w_lorenzo_thomas",
+    "w_state_legislature_united_states",
+    "w_impeach_my_bush",
+    "w_edmund_burke_2",
+    "w_impeachment_in_the_united_states_3",
+    "w_impeachment_of_warren_hastings",
+    "w_impeachment_of_bill_clinton"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

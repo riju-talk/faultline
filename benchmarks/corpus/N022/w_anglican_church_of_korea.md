@@ -1,0 +1,3 @@
+# Anglican Church of Korea
+
+peninsula, in 1889. It was split in 1965, to create Taejon diocese, at which point it became Seoul diocese. The current bishop is Peter Lee. The Bishop in Korea was an Anglican missionary appointment from 1889 to 1965 when the diocese was divided. The Diocese of Daejeon is the Anglican Church in that part of South Korea that includes North and South Chungehong Provinces; North and South Cholla Provinces and South Kangwon. It was erected from the Joseon diocese in 1965 and split in 1974 to erect Busan diocese. Busan diocese was erected from the Diocese of Daejeon in 1974.

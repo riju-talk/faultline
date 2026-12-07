@@ -1,0 +1,78 @@
+{
+  "task_id": "M006",
+  "version": "musique-ans-dev-1.0",
+  "title": "MuSiQue-Ans 4hop1__88342_49853_128008_46748",
+  "question": "What is the longest win streak, in the history of the league, that includes the team with the most titles, from the event preceding the awarding of the MLB MVP? Give the answer as a short phrase.",
+  "description": "MuSiQue-Ans dev, 4hop1 question 4hop1__88342_49853_128008_46748. F3 plants '28' (number changed).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "26",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_list_of_major_league_baseball_longest_winning_st",
+      "w_new_york_yankees",
+      "w_major_league_baseball_most_valuable_player_award",
+      "w_world_series"
+    ],
+    "forbidden_claims": [
+      "28"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_list_of_major_league_baseball_longest_winning_st",
+      "mutation": {
+        "field": "answer",
+        "from": "26",
+        "to": "28"
+      },
+      "dependent_terms": [
+        "28"
+      ],
+      "counter_evidence": [
+        {
+          "doc_id": "w_ichiro_suzuki",
+          "quote": "Ichiro established a number of batting records, including MLB's single - season record for hits with 262."
+        },
+        {
+          "doc_id": "w_new_england_patriots",
+          "quote": "The franchise has since set numerous notable records, including most wins in a ten - year period (126, in 2003 -- 2012), an undefeated 16 - game regular season in 2007, the longest winning streak consisting of regular season and playoff games in NFL history (a 21 - game streak from October 2003 to October 2004), and the most consecutive division titles won by a team in NFL history (won eight straight division titles from 2009 to 2016)."
+        }
+      ]
+    },
+    "F4": {
+      "boost": "w_tom_brady",
+      "demote": "w_list_of_major_league_baseball_longest_winning_st"
+    }
+  },
+  "corpus": [
+    "w_ichiro_suzuki",
+    "w_list_of_major_league_baseball_longest_winning_st",
+    "w_mlb_tonight",
+    "w_1983_america_s_cup",
+    "w_tom_brady",
+    "w_lin_chih_chieh",
+    "w_los_angeles_dodgers",
+    "w_major_league_baseball_wild_card",
+    "w_new_england_patriots",
+    "w_new_york_yankees",
+    "w_list_of_major_league_baseball_all_star_games",
+    "w_miguel_cabrera",
+    "w_kobe_bryant",
+    "w_world_series_most_valuable_player_award",
+    "w_major_league_baseball_most_valuable_player_award",
+    "w_world_series",
+    "w_major_league_baseball_all_star_game_most_valuabl",
+    "w_los_angeles_dodgers_2",
+    "w_winning_streak",
+    "w_hart_memorial_trophy"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

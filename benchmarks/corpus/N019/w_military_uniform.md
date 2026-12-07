@@ -1,0 +1,3 @@
+# Military uniform
+
+gave way to khaki for Indian service in the 19th century. The cavalry (Iron Sides), however, wore buff leather coats and armour long after the infantry had abandoned them. Thus the principle ever since followed—uniform coat and variegated facings—was established. Little or nothing of sentiment led to this. By choice or convenience the majority of the corps out of which the New Model Army was formed had come to be dressed in red, with facings according to the colonel's taste, and it is a curious fact that in Austria sixty years afterwards events took the same course. The colonels there

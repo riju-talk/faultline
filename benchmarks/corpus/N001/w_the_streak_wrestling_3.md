@@ -1,0 +1,3 @@
+# The Streak (wrestling)
+
+marked The Undertaker's first WrestleMania appearance under his "American Badass" biker persona. During No Way Out 2002, Undertaker would face The Rock after the two had been feuding, but he would lose the match thanks to Ric Flair's interference, sparking a feud between the two which led to a match at Wrestlamania. Fought under No Disqualification rules, The Undertaker beat Ric Flair after delivering a Tombstone Piledriver, despite interference from Arn Anderson. In late-2002, Big Show kayfabe injured Taker, but Taker would make his return at the 2003 Royal Rumble to engage Show. Though Taker came out victorious at No

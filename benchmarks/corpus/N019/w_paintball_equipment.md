@@ -1,0 +1,3 @@
+# Paintball equipment
+
+that they can get dirt on them and when you try and shoot it again it can damage and weaken the integrity of the barrel The term 'reusable balls' does not refer to paintballs that have been picked up from the ground. Paintball clothing needs to be tough and durable. For woodsball, camouflage clothing is effective for blending in with the environment; players may wear army surplus military fatigues, Battle Dress Uniform (BDU), Army Combat Uniform (ACU) or DPM styles. For speedball, however, the small field and artificial obstacles make camouflage ineffective; players therefore will often choose to wear a

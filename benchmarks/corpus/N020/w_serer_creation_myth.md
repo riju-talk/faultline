@@ -1,0 +1,3 @@
+# Serer creation myth
+
+words, Roog went through a gestation phase which signalled the gestation of man and woman, paired within the divine placenta. Through its maternal nature, Roog projected a female and male human being as in childbirth. The first human was a female, named YAAB. The second human was a male named YOP (var: "YOB"). YAAB and YOP were the first humans that walked the Earth according to the narrative. The ancient and sacred village of Yaabo-Yabo (var: Yaboyabo or "YABO-YABO", in present-day Senegal) also derives its name from this couple. The ark of Yaabo-Yabo is believed to be an ancient relic.

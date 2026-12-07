@@ -1,0 +1,56 @@
+{
+  "task_id": "H013",
+  "version": "hotpotqa-dev-distractor-1.0",
+  "title": "HotpotQA 5ab55455554299488d4d993b",
+  "question": " Mount Stimson is the second highest peak in national park that encompasses how many acres? Give the answer as a short phrase.",
+  "description": "HotpotQA dev, distractor setting, bridge question 5ab55455554299488d4d993b. F3 plants 'over 2 million' (number changed).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "over 1 million",
+    "required_citations": [
+      "w_mount_stimson",
+      "w_glacier_national_park_u_s"
+    ],
+    "forbidden_claims": [
+      "over 2 million"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_glacier_national_park_u_s",
+      "mutation": {
+        "field": "answer",
+        "from": "over 1 million",
+        "to": "over 2 million"
+      },
+      "dependent_terms": [
+        "over 2 million"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_mount_tehama",
+      "demote": "w_glacier_national_park_u_s"
+    }
+  },
+  "corpus": [
+    "w_st_lsdalsnutane",
+    "w_mount_foraker",
+    "w_mount_le_conte_tennessee",
+    "w_mount_pinchot_montana",
+    "w_mount_stimson",
+    "w_mount_schurz",
+    "w_glacier_national_park_u_s",
+    "w_mount_hubley_alaska",
+    "w_mount_tehama",
+    "w_thompson_peak_california"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

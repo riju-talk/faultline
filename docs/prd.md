@@ -1,6 +1,6 @@
 # Product Requirements and Phases
 
-**Version 3.0, 2026-12-04.** Replaces PRD 2.0 (in git history), `roadmap.md` and `plan-v2.md`.
+**Version 3.1, 2026-12-06** (ADR-029). Earlier versions and planning documents are in git history.
 Companions: [experiments.md](experiments.md) (methodology and QA), [dataset.md](dataset.md).
 Status words used throughout: **Built** (in the code and tested), **Partial**, **Planned**.
 
@@ -38,11 +38,11 @@ scheduling, agent sandboxing beyond a subprocess with a timeout.
 
 | ID | Requirement | Priority | Status |
 |---|---|---|---|
-| R1 | Frozen, checksummed corpus and task definitions | Must | Built (8 tasks, version 2.0) |
+| R1 | Frozen, checksummed corpus and task definitions | Must | Built: 60 HotpotQA questions (study) and 8 tutorial tasks |
 | R2 | Seeded fault injection at the tool boundary; originals kept | Must | Built |
 | R3 | Agents as subprocesses over a JSON contract; bring-your-own | Must | Built |
 | R4 | Event stream per run, resumable experiments | Must | Built |
-| R5 | Deterministic scoring; harness errors excluded from rates | Must | Built |
+| R5 | Deterministic scoring; harness errors excluded from rates | Must | Built: exact match and F1; format reported separately |
 | R6 | pass^k, Wilson intervals, paired McNemar, failure labels | Must | Built |
 | R7 | Paired fault-off control per faulted run | Must | Built (one control per seed) |
 | R8 | Dashboard: overview, experiment, trace diff, model comparison | Must | Built; comparison page never populated with real data |
@@ -51,6 +51,7 @@ scheduling, agent sandboxing beyond a subprocess with a timeout.
 | R11 | Evidence-timing labels (pre, late, absent) with a hand audit | Must | Partial: labels built; hand audit not done |
 | R12 | Pre-registration frozen and committed before the main run | Must | Planned |
 | R13 | "Answer correct" reported beside strict success | Must | Built |
+| R18 | Standard public data and metric for the study | Must | Built (ADR-029) |
 | R14 | CI on GitHub | Should | Written, not pushed (token lacks `workflow` scope) |
 | R15 | Spotlighting agent (marks tool text untrusted) | Must (D3) | Built |
 | R16 | Publish as an Inspect eval | Could | Planned |
@@ -71,11 +72,11 @@ Each phase ends with tests, a short report, and a stop for review.
 |---|---|---|---|
 | 0 Harness | Replay, faults, agents, scoring, dashboard, local models | Tests pass | **Done** |
 | A Metrics | Compute the reliability metrics from stored runs and events | Unit tests match hand-worked values | **Done, awaiting review** |
-| B Dataset | 8 to 10 tasks, easier single-hop ones, counter-evidence present or absent by design | Validator passes; each task reviewed by a person | Built; **human review pending** |
-| C Gate | Clean runs only, every model, 5 repeats | Keep models with clean answer-correct rate ≥ 40% | Running (Qwen); other models need download approval |
+| B Dataset | Study set from a public dataset; faults derived by rule | Validator and dataset tests pass | **Done**: 60 HotpotQA questions (ADR-029) |
+| C Gate | Clean runs on the study set, 3 repeats | Keep models with exact match ≥ 40% | **Running**: Granite-3.3-8B, Phi-3.5-mini, Qwen2.5-7B |
 | D Evidence timing | Annotate counter-evidence; label runs; audit 30 traces by hand | Agreement reported | Annotation and labels built; audit needs main-run traces |
 | E Freeze | Pre-registration committed | Commit exists before main run | Planned |
-| F Main run | Full grid, one agent at a time unless two is measured faster. Small with 8 tasks: 1,200 runs, about 10 to 20 h at the 30 to 60 s per run seen in trials (old tasks; re-measure at the gate) | All cells complete or reported missing | Planned |
+| F Main run | 3 agents × 5 conditions × 60 questions × 3 seeds = 2,700 runs per model, about 12 to 15 h per model at the 12 to 20 s per run measured | All cells complete or reported missing | Planned |
 | G Publish | Results, traces, site, README | Section 5 met | Planned |
 
 ## 7. Constraints
@@ -97,7 +98,7 @@ One maintainer; an RTX 5050 laptop GPU with 8 GB; no paid API assumed. Run time 
 | ID | Question | Decision |
 |---|---|---|
 | D1 | Accept the positioning in section 1? | Accepted |
-| D2 | Study size: Small (1,200 runs) or Medium (2,880)? | Small |
+| D2 | Study size: Small (1,200 runs) or Medium (2,880)? | Small; resized to 2,700 runs per model with the 60-question study set (ADR-029) |
 | D3 | Add a spotlighting agent? | Yes; it replaces `retry_backoff` in Small |
-| D4 | May the gate pull in a 3 to 8B model in 4-bit? (new download) | Yes, only if the gate fails, after the maintainer approves the model name and size |
+| D4 | May the gate pull in a 3 to 8B model in 4-bit? (new download) | Yes; approved: Granite-3.3-8B, Qwen2.5-7B, Phi-3.5-mini, and Mistral-7B-Instruct-v0.3 as fallback (2026-12-06) |
 | D5 | Supersede ADR-006 (Claude judge) and "Bifrost primary" for this release? | Yes: deterministic scoring plus a 30-trace hand audit; the judge stays a later option |

@@ -1,0 +1,3 @@
+# Household income in the United States
+
+Household income in the United States Household income is an economic measure that can be applied to one household, or aggregated across a large group such as a county, city, or the whole country. It is commonly used by the United States government and private institutions to describe a household's economic status or to track economic trends in the US. One key measure is the real median level, meaning half of households have income above that level and half below, adjusted for inflation. According to the Census, this measure was $61,372 in 2017, an increase of $1,063 or 1.8% versus

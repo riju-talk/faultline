@@ -1,0 +1,3 @@
+# Vladimir Kokovtsov
+
+not a Minister—he played a substantial role in securing a loan that did nothing less than keep the Imperial government from having to devalue its currency and leave the gold standard. At the time, the gold standard was the basis of almost all financially stable, secure and modern countries. Kokovtsov returned as Minister of Finance in the cabinets of Ivan Goremykin (1906) and Peter Stolypin (1906–11) . Kokovstov was an antisemite, believing the problem with Jews was not their ‘backwardness’ but that they were ‘so clever’. Kokovtsov succeeded Stolypin as Chairman of the Council of Ministers after Stolypin's assassination in

@@ -1,0 +1,3 @@
+# Coat of arms of Czechoslovakia
+
+new national arms were designed, quartering the arms of Bohemia and Slovakia. These arms were valid until Czechoslovakia was dissolved during the new year period of 1992/93. Coat of arms of Czechoslovakia The coat of arms of Czechoslovakia were changed many times during Czechoslovakia’s history, some alongside each other. This reflects the turbulent history of the country and a wish to use appropriate territorial coats of arms. The lesser and the greater versions were not used from 1938 onwards, but the middle arms also was effectively put out of use when Germany occupied Bohemia and Moravia in 1939. When Czechoslovakia

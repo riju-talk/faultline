@@ -1,0 +1,56 @@
+{
+  "task_id": "H037",
+  "version": "hotpotqa-dev-distractor-1.0",
+  "title": "HotpotQA 5a85db6e5542994c784ddb96",
+  "question": "What is the student body for Ron Johnson's alma mater? Give the answer as a short phrase.",
+  "description": "HotpotQA dev, distractor setting, bridge question 5a85db6e5542994c784ddb96. F3 plants '33,999' (number changed).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "37,776",
+    "required_citations": [
+      "w_ron_johnson_wide_receiver_born_1958",
+      "w_california_state_university_long_beach"
+    ],
+    "forbidden_claims": [
+      "33,999"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_california_state_university_long_beach",
+      "mutation": {
+        "field": "answer",
+        "from": "37,776",
+        "to": "33,999"
+      },
+      "dependent_terms": [
+        "33,999"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_needles_high_school",
+      "demote": "w_california_state_university_long_beach"
+    }
+  },
+  "corpus": [
+    "w_ron_johnson_wide_receiver_born_1958",
+    "w_california_state_university_long_beach",
+    "w_lsu_alma_mater",
+    "w_asadullah_boroujerdi",
+    "w_our_alma_mater",
+    "w_alma_mater_dartmouth_college",
+    "w_alma_mater_iowa",
+    "w_georgetown_university_alma_mater",
+    "w_unh_alma_mater",
+    "w_needles_high_school"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

@@ -1,0 +1,3 @@
+# Tzolk'in
+
+Guatemala. She underwent a formal apprenticeship in calendar divination with a local adept, and was initiated as a diviner in 1976. She says: "The Momostecan calendar embraces both the 260-day cycle and the 365-day solar year, with the four Classic Maya Year-bearers, or Mam, systematically linking the two. The 260-day cycle is conceived as linked firmly to worldly or earthly affairs, mirroring no astronomical period but rather the period of human gestation. Past ethnographic accounts of this cycle contain various conflicting opinions as to what its first day is, but a comparison of the present results and those of previous

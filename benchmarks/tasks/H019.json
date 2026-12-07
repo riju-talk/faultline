@@ -1,0 +1,56 @@
+{
+  "task_id": "H019",
+  "version": "hotpotqa-dev-distractor-1.0",
+  "title": "HotpotQA 5abcefc45542993a06baf9b4",
+  "question": "a cabinet-making firm was found which year, from Lancaster? Give the answer as a short phrase.",
+  "description": "HotpotQA dev, distractor setting, bridge question 5abcefc45542993a06baf9b4. F3 plants '1723' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "1730",
+    "required_citations": [
+      "w_gillows_of_lancaster_and_london",
+      "w_richard_gillow"
+    ],
+    "forbidden_claims": [
+      "1723"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_gillows_of_lancaster_and_london",
+      "mutation": {
+        "field": "answer",
+        "from": "1730",
+        "to": "1723"
+      },
+      "dependent_terms": [
+        "1723"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_lancaster_brewing_company",
+      "demote": "w_gillows_of_lancaster_and_london"
+    }
+  },
+  "corpus": [
+    "w_gillows_of_lancaster_and_london",
+    "w_hangar_lancaster_california",
+    "w_lancaster_city_museum",
+    "w_richard_gillow",
+    "w_mansell_lewis_amp_fugate",
+    "w_lancaster_brewing_company",
+    "w_herter_brothers",
+    "w_lancaster_mennonite_school",
+    "w_lancaster_martyrs",
+    "w_lancaster_volunteer_ambulance_corps"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

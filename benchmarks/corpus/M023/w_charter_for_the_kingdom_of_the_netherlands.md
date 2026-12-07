@@ -1,0 +1,3 @@
+# Charter for the Kingdom of the Netherlands
+
+The Charter for the Kingdom of the Netherlands (in Dutch: "Statuut voor het Koninkrijk der Nederlanden"; in Papiamentu: "Statuut pa e Reino di Hulanda") is a legal instrument that sets out the political relationship between the four countries that constitute the Kingdom of the Netherlands: Aruba, Curaçao, and Sint Maarten in the Caribbean and the Netherlands (for the most part) in Europe. It is the leading legal document of the Kingdom. The Constitution of the Netherlands and the Basic Laws of the three other countries are legally subordinate to the Charter.

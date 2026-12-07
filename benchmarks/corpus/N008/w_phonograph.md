@@ -1,0 +1,3 @@
+# Phonograph
+
+late 1870s and early 1880s. The oldest surviving example is a copper electrotype of a recording cut into a wax disc in 1881. The commercialization of sound recording technology was initially aimed at use for business correspondence and transcription into writing, in which the cylindrical form offered certain advantages, the storage of large numbers of records seemed unlikely, and the ease of producing multiple copies was not a consideration. In 1887, Emile Berliner patented a variant of the phonograph which he named the Gramophone. Berliner's approach was essentially the same one proposed, but never implemented, by Charles Cros in 1877.

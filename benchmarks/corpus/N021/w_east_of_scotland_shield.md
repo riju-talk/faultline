@@ -1,0 +1,3 @@
+# East of Scotland Shield
+
+East of Scotland Shield The East of Scotland Shield is a Scottish football trophy awarded by the East of Scotland Football Association. The only older cup competition in Scottish football is the Scottish Cup. The tournament is the third-oldest in world football still competed for annually, after the FA Cup and the Scottish Cup. The next oldest tournament in world football is the Sheffield and Hallamshire Senior Cup; the next oldest tournament in Scottish football is the Renfrewshire Cup. The competition was initially known as the Edinburgh F.A. Cup. Hibernian won the Cup outright by winning it in three successive

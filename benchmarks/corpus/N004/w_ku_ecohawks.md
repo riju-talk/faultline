@@ -1,0 +1,3 @@
+# KU Ecohawks
+
+when the KU Libraries started using vehicles that were converted by the ecohawks. The KU Libraries mail vehicle traveled about 22 miles on average on a given day. The electric vehicle would travels 80 to 90 miles before a recharge. The library car was a Chevrolet K5 Blazer, while the neighborhood EV was a 1974 Volkswagen Beetle In an article by Wired magazine it was estimated that profits, both financial and societal was possible if the ecohawks project was replicated on a larger scale The ecohawks also proposed a plan to take the vehicles completely off grid. They installed six

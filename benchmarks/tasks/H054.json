@@ -1,0 +1,61 @@
+{
+  "task_id": "H054",
+  "version": "hotpotqa-dev-distractor-1.0",
+  "title": "HotpotQA 5a90bb4e55429916514e7536",
+  "question": "When was the town Emma Gramatica given its current name? Give the answer as a short phrase.",
+  "description": "HotpotQA dev, distractor setting, bridge question 5a90bb4e55429916514e7536. F3 plants '1920' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "1927",
+    "required_citations": [
+      "w_fidenza",
+      "w_emma_gramatica"
+    ],
+    "forbidden_claims": [
+      "1920"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_fidenza",
+      "mutation": {
+        "field": "answer",
+        "from": "1927",
+        "to": "1920"
+      },
+      "dependent_terms": [
+        "1920"
+      ],
+      "counter_evidence": [
+        {
+          "doc_id": "w_giulio_stival",
+          "quote": "He made his professional debut in 1927, with the stage company led by Emma Gramatica."
+        }
+      ]
+    },
+    "F4": {
+      "boost": "w_my_poor_beloved_mother",
+      "demote": "w_fidenza"
+    }
+  },
+  "corpus": [
+    "w_fidenza",
+    "w_my_poor_beloved_mother",
+    "w_emma_gramatica",
+    "w_giulio_stival",
+    "w_the_materassi_sisters",
+    "w_peppino_e_la_vecchia_signora",
+    "w_yes_madam_1942_film",
+    "w_the_white_angel_1943_film",
+    "w_naples_of_olden_times",
+    "w_irma_gramatica"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

@@ -1,0 +1,3 @@
+# Mobile phone recycling
+
+also been extracted. A report released in early 2014 found that when it comes to mobile phone recycling programs, cash is the single biggest incentive for consumers in recycling phones. As more people became aware of the monetary value of their old cell phones and other small electronics such as tablets, comparison websites showing users the latest buying prices grew in popularity. The first cell phone buying comparison website to launch in North America was SellMyCellPhones.com which launched in 2010. The first cell phone recycling company in the U.S. was ReCellular, which was founded in 1991 when there were only

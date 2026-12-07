@@ -1,0 +1,3 @@
+# Modern Irish Army uniform
+
+have since 2010 worn a gilt badge backed with red cloth) wear bronze cap badges, marking them out from the enlisted ranks who have anodised aluminium brass coloured cap badges. Army Bands wear a black ceremonial uniform with red stripes on the trousers and peak cap type headwear. The Cavalry corps ceremonial escort of honour wears a new dress uniform since 2010. Army Pipers and drummers wear a saffron kilt with Royal green tunics and black beret with saffron band and ribbons. Brass type name tags are worn with Service dress No. 1, 2 and 3. Modern Irish Army uniform

@@ -1,0 +1,57 @@
+{
+  "task_id": "W022",
+  "version": "2wiki-dev-1.0",
+  "title": "2WikiMultiHopQA 217b3fca0bde11eba7f7acde48001122",
+  "question": "What is the date of death of Sigismund I, Prince Of Anhalt-Dessau's father? Give the answer as a short phrase.",
+  "description": "2WikiMultiHopQA dev, compositional question 217b3fca0bde11eba7f7acde48001122. F3 plants '11 April 1389' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "11 April 1382",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_sigismund_i_prince_of_anhalt_dessau",
+      "w_john_ii_prince_of_anhalt_zerbst"
+    ],
+    "forbidden_claims": [
+      "11 April 1389"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_john_ii_prince_of_anhalt_zerbst",
+      "mutation": {
+        "field": "answer",
+        "from": "11 April 1382",
+        "to": "11 April 1389"
+      },
+      "dependent_terms": [
+        "11 April 1389"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_waldemar_iv_prince_of_anhalt_dessau",
+      "demote": "w_john_ii_prince_of_anhalt_zerbst"
+    }
+  },
+  "corpus": [
+    "w_albert_v_prince_of_anhalt_dessau",
+    "w_countess_henriette_catherine_of_nassau",
+    "w_waldemar_iv_prince_of_anhalt_dessau",
+    "w_sigismund_i_prince_of_anhalt_dessau",
+    "w_george_ii_prince_of_anhalt_dessau",
+    "w_rudolph_iv_prince_of_anhalt_dessau",
+    "w_george_i_prince_of_anhalt_dessau",
+    "w_ernest_i_prince_of_anhalt_dessau",
+    "w_john_ii_prince_of_anhalt_zerbst",
+    "w_sigismund_ii_prince_of_anhalt_dessau"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

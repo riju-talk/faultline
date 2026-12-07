@@ -1,0 +1,56 @@
+{
+  "task_id": "N016",
+  "version": "nq-dev-dpr-1.0",
+  "title": "Natural Questions 803",
+  "question": "How much is the path train to jersey city? Give the answer as a short phrase.",
+  "description": "Natural Questions dev, single-hop question 803. F3 plants '$1.75' (number changed).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "$2.75",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_path_rail_system"
+    ],
+    "forbidden_claims": [
+      "$1.75"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_path_rail_system",
+      "mutation": {
+        "field": "answer",
+        "from": "$2.75",
+        "to": "$1.75"
+      },
+      "dependent_terms": [
+        "$1.75"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_transportation_in_new_jersey",
+      "demote": "w_path_rail_system"
+    }
+  },
+  "corpus": [
+    "w_path_rail_system",
+    "w_edon_molla",
+    "w_new_jersey_city_university",
+    "w_jersey_avenue_station_hudson_bergen_light_rail",
+    "w_port_authority_of_new_york_and_new_jersey_police",
+    "w_transportation_in_new_jersey",
+    "w_cross_platform_interchange",
+    "w_new_york_city",
+    "w_emergency_service_unit",
+    "w_path_rail_system_2"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

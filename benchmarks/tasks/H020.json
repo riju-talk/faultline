@@ -1,0 +1,56 @@
+{
+  "task_id": "H020",
+  "version": "hotpotqa-dev-distractor-1.0",
+  "title": "HotpotQA 5ac279345542990b17b153b0",
+  "question": "What is the date of birth of the English inventor that developed the Richard Hornsby & Sons oil engine?  Give the answer as a short phrase.",
+  "description": "HotpotQA dev, distractor setting, bridge question 5ac279345542990b17b153b0. F3 plants '28 January 1861' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "28 January 1864",
+    "required_citations": [
+      "w_herbert_akroyd_stuart",
+      "w_richard_hornsby_amp_sons"
+    ],
+    "forbidden_claims": [
+      "28 January 1861"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_herbert_akroyd_stuart",
+      "mutation": {
+        "field": "answer",
+        "from": "28 January 1864",
+        "to": "28 January 1861"
+      },
+      "dependent_terms": [
+        "28 January 1861"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_st_vincents_hall",
+      "demote": "w_herbert_akroyd_stuart"
+    }
+  },
+  "corpus": [
+    "w_richard_newsham",
+    "w_timothy_hornsby",
+    "w_herbert_akroyd_stuart",
+    "w_richard_hornsby",
+    "w_st_vincents_hall",
+    "w_associated_british_oil_engine_company",
+    "w_mount_hornsby",
+    "w_crude_oil_engine",
+    "w_oil_engine",
+    "w_richard_hornsby_amp_sons"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

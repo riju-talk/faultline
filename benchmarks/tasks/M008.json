@@ -1,0 +1,67 @@
+{
+  "task_id": "M008",
+  "version": "musique-ans-dev-1.0",
+  "title": "MuSiQue-Ans 2hop__135993_160249",
+  "question": "In which years did the war with the person who the Ioannina National Airport is name after occur? Give the answer as a short phrase.",
+  "description": "MuSiQue-Ans dev, 2hop question 2hop__135993_160249. F3 plants '419–272 BC' (number changed).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "323–272 BC",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_ioannina_national_airport",
+      "w_hieronymus_of_cardia"
+    ],
+    "forbidden_claims": [
+      "419–272 BC"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_hieronymus_of_cardia",
+      "mutation": {
+        "field": "answer",
+        "from": "323–272 BC",
+        "to": "419–272 BC"
+      },
+      "dependent_terms": [
+        "419–272 BC"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_washington_university_in_st_louis",
+      "demote": "w_hieronymus_of_cardia"
+    }
+  },
+  "corpus": [
+    "w_menorca_airport",
+    "w_heraklion_international_airport",
+    "w_jixi_xingkaihu_airport",
+    "w_barnaul_airport",
+    "w_zitsa",
+    "w_kushok_bakula_rimpochee_airport",
+    "w_washington_university_in_st_louis",
+    "w_savitri_jindal_airport",
+    "w_ioannina_national_airport",
+    "w_kempegowda_international_airport",
+    "w_oklahoma_city",
+    "w_syrrako",
+    "w_canefield_airport",
+    "w_hieronymus_of_cardia",
+    "w_mohammed_v_international_airport",
+    "w_charlotte_douglas_international_airport",
+    "w_sudbury_airport",
+    "w_liverpool_john_lennon_airport",
+    "w_federal_aviation_administration",
+    "w_chubu_centrair_international_airport"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

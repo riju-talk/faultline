@@ -1,0 +1,3 @@
+# Paralegal
+
+rules which require any person referring to himself or herself as a paralegal to work under the supervision of a licensed attorney. This rule would prohibit those individuals working as "independent paralegals" from using the title "paralegal". In the United States, as of May 2012, the median annual salary for a paralegal was US$46,990. Paralegals working for the U.S. federal government average around $65,000 per year while state and local government paralegals earn around $45,000 to $50,000. Paralegals have been used in the United States for almost 50 years. A law firm in Los Angeles used a paralegal to prepare

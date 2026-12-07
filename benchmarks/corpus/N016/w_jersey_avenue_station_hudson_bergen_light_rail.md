@@ -1,0 +1,3 @@
+# Jersey Avenue station (Hudson–Bergen Light Rail)
+
+Jersey Avenue station (Hudson–Bergen Light Rail) Jersey Avenue is a station on the Hudson–Bergen Light Rail (HBLR) located south of Grand Street in Jersey City, New Jersey. The station opened on April 22, 2000. There are two tracks and an island platform. Northbound service from the station is available to Hoboken Terminal and Tonnelle Avenue in North Bergen. Southbound service is available to terminals at West Side Avenue in Jersey City or 8th Street in Bayonne. Connection to PATH trains to Midtown Manhattan and to New Jersey Transit commuter train service are available at Hoboken Terminal. Transfers to PATH trains

@@ -1,0 +1,3 @@
+# Ascend the Hill
+
+Ascend the Hill announced a final US tour beginning and ending in their hometown of Tampa, Florida. The band commenced as a musical entity in 2008, with their first release, "Ben Davis", as Ben Davis, an extended play, that released Independently in 2008. They released a studio album, Ascend the Hill, on June 21, 2009, with Come&Live! Records. Their subsequent studio album, "Hymns: Take the World, but Give Me Jesus", was released by Come&Live! Records, on September 14, 2010. The next album, "O Ransomed Son", came out on April 17, 2012 by Come&Live! Records. Ascend the Hill Ascend the Hill,

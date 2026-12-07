@@ -1,0 +1,3 @@
+# Adobe Type Manager
+
+run on XP 64-bit, but because the installer doesn't work it must be first installed on 32-bit XP and then copied over to 64-bit XP). ATM installed on XP may prevent a system from entering standby - the error message indicates keyboard driver needs updating. Uninstalling ATM corrects the issue. Windows Vista is incompatible with both ATM Light and ATM Deluxe. Windows Vista can use Adobe Type 1 fonts natively, making add-ons like ATM unnecessary. The latest version of ATM for Windows 3.1 is 3.02. There was no ATM Deluxe for Windows versions prior to 95. Acrobat Reader, starting with

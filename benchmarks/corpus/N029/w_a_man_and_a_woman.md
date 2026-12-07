@@ -1,0 +1,3 @@
+# A Man and a Woman
+
+he used an older handheld camera that was not soundproof, so blankets were frequently employed to dampen the camera noise. Lelouch is considered a pioneer in mixing different film stocks: black-and-white with color, and 35mm with 16mm and super 8. For years film critics debated the symbolism of the mixed film stocks, but Lelouch acknowledged that the primary reason was that he was running out of money, and black and white stock was cheaper. His original plan involved shooting strictly in black and white, but when an American distributor offered him $40,000 to film in color, he filmed the outdoor

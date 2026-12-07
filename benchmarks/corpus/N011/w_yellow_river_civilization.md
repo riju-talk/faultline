@@ -1,0 +1,3 @@
+# Yellow River civilization
+
+Yellow River civilization Yellow River civilization or Huang civilization, Hwan‐huou civilization is an ancient Chinese civilization that prospered in a middle and lower basin of the Yellow River. Agriculture was started in the flood plain of the Yellow River, and before long, through flood control and the irrigation of the Yellow River, cities were developed and political power found reinforcement. One of the "four major civilizations of the ancient world", it is often included in textbooks of East Asian history, but the idea of including only the Huang civilization as one of the four biggest ancient civilizations has become outdated

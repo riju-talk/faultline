@@ -1,0 +1,61 @@
+{
+  "task_id": "H042",
+  "version": "hotpotqa-dev-distractor-1.0",
+  "title": "HotpotQA 5ae532365542992663a4f150",
+  "question": "What year was Playford B Power Station permanently closed in by its Australian operator? Give the answer as a short phrase.",
+  "description": "HotpotQA dev, distractor setting, bridge question 5ae532365542992663a4f150. F3 plants '2010' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "2015",
+    "required_citations": [
+      "w_alinta_energy",
+      "w_playford_b_power_station"
+    ],
+    "forbidden_claims": [
+      "2010"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_playford_b_power_station",
+      "mutation": {
+        "field": "answer",
+        "from": "2015",
+        "to": "2010"
+      },
+      "dependent_terms": [
+        "2010"
+      ],
+      "counter_evidence": [
+        {
+          "doc_id": "w_ironbridge_power_stations",
+          "quote": "Ironbridge B Power Station stopped generating electricity on 20 November 2015, with the decommissioning process expected to continue into 2017."
+        }
+      ]
+    },
+    "F4": {
+      "boost": "w_rugeley_power_stations",
+      "demote": "w_playford_b_power_station"
+    }
+  },
+  "corpus": [
+    "w_alinta_energy",
+    "w_playford_a_power_station",
+    "w_pembroke_power_station",
+    "w_ironbridge_power_stations",
+    "w_rugeley_power_stations",
+    "w_blyth_power_station",
+    "w_kosovo_a_power_station",
+    "w_playford_b_power_station",
+    "w_curlew_island_south_australia",
+    "w_dunston_power_station"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

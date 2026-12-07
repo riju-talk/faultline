@@ -1,6 +1,6 @@
 # Decision Log & Spec Deviations
 
-Newest relevant first. Template at bottom.
+Oldest first. Template at the bottom.
 
 ## Accepted (ADRs)
 
@@ -32,7 +32,7 @@ No Celery/Redis/Postgres/second frontend. ORM: **SQLModel** (v2 names it).
 v2 wrote T1–T8; v1 wrote T01–T08. Use T01–T08. Task content follows v2 table.
 
 ### ADR-010 — Pre-registration frozen before main grid
-[experiments.md](experiments.md) section 11 (was pre-registration.md). Contradicting results are reported.
+[experiments.md](experiments.md) section 11. Contradicting results are reported.
 
 ### ADR-011 — Project name: FaultLine
 Already the repo/directory name; v2's alternatives (AgentCrucible, TrialRun) dropped unless user objects.
@@ -74,23 +74,6 @@ Replaces Jinja + HTMX + Chart.js with React + Vite + TypeScript in `web/`. One f
 ### ADR-024 — Direct Groq client alongside Bifrost (2026-12-04)
 `--llm groq` calls Groq directly so a real pilot does not depend on a running gateway. Bifrost remains the gateway path; Groq runs bypass it (no virtual-key budgets or cost data). Provider rate-limit waits are infrastructure: absorbed by the client, with the run timeout raised to 900 s for these experiments. Agent step and token budgets are unchanged.
 
-### Readiness (2026-11-19)
-Have: Tavily key, Anthropic key, Bifrost installed. **Missing: Gemini AI Studio key** → non-Claude agent model must come from another Bifrost-supported non-Claude provider, or get the Gemini key (needed by Phase 2/3, not Phase 1).
-
-## Deviations from v1 spec (summary)
-
-| v1 | Now | Why |
-|---|---|---|
-| Pass@k headline | pass^k headline | ADR-002 |
-| Python Agent protocol | Subprocess JSONL contract | ADR-003 |
-| 5-day plan from scratch | Compressed to Thu→Sat | Start slipped to Thu Nov 19 |
-| Rule-based oracles only | Deterministic oracles + Claude judge for groundedness | ADR-006 |
-| Open failure precedence | Decision-tree order | ADR-007 |
-
-## Pending (need user)
-
-See [open-questions.md](open-questions.md) §A.
-
 ### ADR-025 — Local small models, sampled repeats, whole-token scoring
 **Context:** no hosted API key was available. **Decision:** run one small open model per family on the local GPU
 (AirLLM or Transformers, two agents at a time, one server each); repeats sample at temperature > 0 with a recorded
@@ -115,6 +98,44 @@ audit. **Deviation:** CLAUDE.md updated (judge, primary gateway). Details in prd
 version 2.0 with counter-evidence present in four; forbidden values named only to be rejected no longer count;
 comparison values bind to entities; `spotlight` agent by delimiting; evidence timing applies to F3 only; the clean gate
 uses its own seeds. All changed before any gate or study data on version 2. **Deviation:** paraphrases deferred.
+
+### ADR-029 — Real data, standard scoring, format reported separately (2026-12-06)
+**Context:** the eight hand-written tasks (about 1,200 words, answers planted by the authors) cannot support claims
+about agents, and the clean gate mostly measured whether a small model could write the exact JSON answer format.
+**Decision (maintainer):** the study set is 60 bridge questions from the HotpotQA dev set, distractor setting
+(CC BY-SA 4.0), whose answers contain a year or a number; each question keeps its own ten paragraphs. F3 and F4
+are derived by fixed rules (`scripts/build_hotpotqa.py`). The primary outcome is exact match (SQuAD/HotpotQA
+normalisation) on a tolerant reading of the final answer; F1 is secondary; strict format compliance is its own
+metric, and strict success requires it. The hand-written tasks stay as a tutorial set. If neither Granite-3.3-8B nor
+Phi-3.5-mini passes the gate, Mistral-7B-Instruct-v0.3 may be downloaded. Superseded planning documents are deleted
+(history in git). **Alternatives:** MuSiQue (harder; small models may score too low); more hand-written tasks.
+**Deviation:** the earlier gate used strict format scoring on the tutorial set and is kept as a record only; the
+study gate is re-run on the study set. Entity answers are excluded because no plausible same-type wrong value can
+be drawn by rule.
+
+### ADR-030 — Three more study sets (2026-12-07)
+**Context:** one dataset limits how far results generalise. **Decision (maintainer):** add 30 questions each from
+2WikiMultiHopQA (dev; Apache 2.0), MuSiQue-Ans (dev; CC BY 4.0) and Natural Questions with DPR passages (dev;
+CC BY-SA 3.0), built by `scripts/build_extra_sets.py` with the HotpotQA rules plus: answer aliases accepted for exact
+match; answers with unbalanced brackets rejected; one question per answer and source paragraph (MuSiQue composes
+several questions on one fact). NQ keeps up to three gold passages and the first DPR-retrieved non-gold passages,
+ten in all. Files come from community mirrors on Hugging Face, pinned by revision and SHA-256. **Deviation:** the
+gate stays on the 60 HotpotQA questions, already running when the sets were added; the pre-registration is not yet
+frozen, so the main grid includes all 150 questions.
+
+## Deviations from the first specification
+
+| First spec | Now | Why |
+|---|---|---|
+| pass@k headline | pass^k headline | ADR-002 |
+| Python agent protocol | Subprocess JSONL contract | ADR-003 |
+| Claude judge for groundedness | Deterministic scoring plus a hand audit | ADR-027 |
+| Hand-written tasks only | HotpotQA study set; hand-written set kept as a tutorial | ADR-029 |
+| Strict answer format decides correctness | Exact match on a tolerant reading; format reported separately | ADR-029 |
+
+## Pending (need user)
+
+See [open-questions.md](open-questions.md) §A.
 
 ## Template
 

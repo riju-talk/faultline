@@ -1,0 +1,57 @@
+{
+  "task_id": "W017",
+  "version": "2wiki-dev-1.0",
+  "title": "2WikiMultiHopQA 22a62e140bde11eba7f7acde48001122",
+  "question": "When did Joanna Of Aragon, Countess Of Foix's mother die? Give the answer as a short phrase.",
+  "description": "2WikiMultiHopQA dev, compositional question 22a62e140bde11eba7f7acde48001122. F3 plants '23 October 1376' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "23 October 1378",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_martha_of_armagnac",
+      "w_joanna_of_aragon_countess_of_foix"
+    ],
+    "forbidden_claims": [
+      "23 October 1376"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_martha_of_armagnac",
+      "mutation": {
+        "field": "answer",
+        "from": "23 October 1378",
+        "to": "23 October 1376"
+      },
+      "dependent_terms": [
+        "23 October 1376"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_germaine_of_foix",
+      "demote": "w_martha_of_armagnac"
+    }
+  },
+  "corpus": [
+    "w_eleanor_of_aragon_countess_of_toulouse",
+    "w_martha_of_armagnac",
+    "w_john_i_count_of_foix",
+    "w_germaine_of_foix",
+    "w_joanna_of_aragon_countess_of_foix",
+    "w_philippa_of_coimbra",
+    "w_joan_countess_of_toulouse",
+    "w_isabella_countess_of_foix",
+    "w_matthew_count_of_foix",
+    "w_joanna_of_aragon_countess_of_ampurias"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

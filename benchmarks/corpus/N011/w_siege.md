@@ -1,0 +1,3 @@
+# Siege
+
+dimensions of in width at the base and enclosed an area of some squared. The ancient Chinese capital for the State of Zhao, Handan, founded in 386 BC, also had walls that were wide at the base; they were tall, with two separate sides of its rectangular enclosure at a length of 1,530 yd (1,400 m). The cities of the Indus Valley Civilization showed less effort in constructing defences, as did the Minoan civilization on Crete. These civilizations probably relied more on the defence of their outer borders or sea shores. Unlike the ancient Minoan civilization, the Mycenaean Greeks emphasized

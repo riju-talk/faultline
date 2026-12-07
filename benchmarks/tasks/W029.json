@@ -1,0 +1,57 @@
+{
+  "task_id": "W029",
+  "version": "2wiki-dev-1.0",
+  "title": "2WikiMultiHopQA ab9e91140bdb11eba7f7acde48001122",
+  "question": "What is the date of birth of Henry Prittie, 2Nd Baron Dunalley's father? Give the answer as a short phrase.",
+  "description": "2WikiMultiHopQA dev, compositional question ab9e91140bdb11eba7f7acde48001122. F3 plants '3 October 1739' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "3 October 1743",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_henry_prittie_1st_baron_dunalley",
+      "w_henry_prittie_2nd_baron_dunalley"
+    ],
+    "forbidden_claims": [
+      "3 October 1739"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_henry_prittie_1st_baron_dunalley",
+      "mutation": {
+        "field": "answer",
+        "from": "3 October 1743",
+        "to": "3 October 1739"
+      },
+      "dependent_terms": [
+        "3 October 1739"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_francis_aldborough_prittie",
+      "demote": "w_henry_prittie_1st_baron_dunalley"
+    }
+  },
+  "corpus": [
+    "w_henry_prittie_4th_baron_dunalley",
+    "w_henry_prittie_1st_baron_dunalley",
+    "w_thomas_bernard_irish_politician",
+    "w_brian_saunders_weightlifter",
+    "w_sampson_erdeswicke",
+    "w_theodred_ii_bishop_of_elmham",
+    "w_etan_boritzer",
+    "w_francis_aldborough_prittie",
+    "w_henry_prittie_2nd_baron_dunalley",
+    "w_terence_robinson"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

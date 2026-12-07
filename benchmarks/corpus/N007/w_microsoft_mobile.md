@@ -1,0 +1,3 @@
+# Microsoft Mobile
+
+of 2.2 million Symbian and 4.4 million Lumia devices (Windows Phone 7 and 8). In North America, only 700,000 mobile phones were sold, including smartphones. In May 2013, Nokia released the Asha platform for its low-end smartphone devices. "The Verge" commented that this might have been recognition on the part of Nokia that Windows Phones weren't selling at the bottom end of the smartphone market fast enough and that they might be "hedging their commitment" to the Windows Phone platform. In the same month, Nokia announced its partnership with the world's largest cellular operator, China Mobile, to offer Nokia's new

@@ -1,0 +1,3 @@
+# Nissan Leaf
+
+concluded that the increased environmental impacts of manufacturing the battery electric technology is more than offset with increased environmental performance during operational life. For the assessment, the study used the average electricity mix of the U.S. grid in 2014. In December 2014, Nissan announced that Leaf owners have accumulated together 1 billion kilometers (625 million miles) driven. This amount of electric miles translates into avoiding 180 million kilograms of emissions by driving an electric car in comparison to travelling with a gasoline-powered car. In December 2016, Nissan reported that Leaf owners worldwide achieved the milestone of 3 billion kilometers (1.9

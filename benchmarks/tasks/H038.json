@@ -1,0 +1,56 @@
+{
+  "task_id": "H038",
+  "version": "hotpotqa-dev-distractor-1.0",
+  "title": "HotpotQA 5ae005b555429942ec259bec",
+  "question": "In what year was the novel that Lourenço Mutarelli based \"Nina\" on based first published? Give the answer as a short phrase.",
+  "description": "HotpotQA dev, distractor setting, bridge question 5ae005b555429942ec259bec. F3 plants '1864' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "1866",
+    "required_citations": [
+      "w_crime_and_punishment",
+      "w_louren_o_mutarelli"
+    ],
+    "forbidden_claims": [
+      "1864"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_crime_and_punishment",
+      "mutation": {
+        "field": "answer",
+        "from": "1866",
+        "to": "1864"
+      },
+      "dependent_terms": [
+        "1864"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_quando_eu_era_vivo",
+      "demote": "w_crime_and_punishment"
+    }
+  },
+  "corpus": [
+    "w_the_golden_hour_novel",
+    "w_crime_and_punishment",
+    "w_quando_eu_era_vivo",
+    "w_spirit_of_the_border",
+    "w_before_we_say_goodbye",
+    "w_4_a_m_novel",
+    "w_three_comrades_novel",
+    "w_drained",
+    "w_louren_o_mutarelli",
+    "w_the_birds_on_the_trees"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

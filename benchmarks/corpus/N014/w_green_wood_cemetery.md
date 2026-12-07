@@ -1,0 +1,3 @@
+# Green-Wood Cemetery
+
+Green-Wood Cemetery Green-Wood Cemetery is a cemetery in Brooklyn, New York City, founded in 1838 as a rural cemetery. Like other early rural cemeteries, Green-Wood was founded in a time of rapid urbanization when churchyards in New York City were becoming overcrowded. Located in Greenwood Heights, Brooklyn, the cemetery lies several blocks southwest of Prospect Park, between Park Slope, Windsor Terrace, Borough Park, Kensington, and Sunset Park. The architecture critic Paul Goldberger, quoting "The New York Times" from 1866, observed that "it is the ambition of the New Yorker to live upon the Fifth Avenue, to take his airings in

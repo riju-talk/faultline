@@ -1,0 +1,56 @@
+{
+  "task_id": "H025",
+  "version": "hotpotqa-dev-distractor-1.0",
+  "title": "HotpotQA 5ab431e65542991751b4d6e2",
+  "question": "Until when did this region exist as an organized incorporated territory of the United States, for which Samuel Thurston served as its first delegate? Give the answer as a short phrase.",
+  "description": "HotpotQA dev, distractor setting, bridge question 5ab431e65542991751b4d6e2. F3 plants 'February 14, 1864' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "February 14, 1859",
+    "required_citations": [
+      "w_oregon_territory",
+      "w_samuel_thurston"
+    ],
+    "forbidden_claims": [
+      "February 14, 1864"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_oregon_territory",
+      "mutation": {
+        "field": "answer",
+        "from": "February 14, 1859",
+        "to": "February 14, 1864"
+      },
+      "dependent_terms": [
+        "February 14, 1864"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_wisconsin_territory",
+      "demote": "w_oregon_territory"
+    }
+  },
+  "corpus": [
+    "w_iowa_territory",
+    "w_northwest_territory",
+    "w_wisconsin_territory",
+    "w_southwest_territory",
+    "w_list_of_governors_of_dakota_territory",
+    "w_alabama_territory",
+    "w_oregon_territory",
+    "w_samuel_thurston",
+    "w_arkansas_territory",
+    "w_nebraska_territory"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

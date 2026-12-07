@@ -1,0 +1,56 @@
+{
+  "task_id": "N009",
+  "version": "nq-dev-dpr-1.0",
+  "title": "Natural Questions 1168",
+  "question": "When did ben rectors new album come out? Give the answer as a short phrase.",
+  "description": "Natural Questions dev, single-hop question 1168. F3 plants 'June 2011' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "June 2018",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_ben_rector"
+    ],
+    "forbidden_claims": [
+      "June 2011"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_ben_rector",
+      "mutation": {
+        "field": "answer",
+        "from": "June 2018",
+        "to": "June 2011"
+      },
+      "dependent_terms": [
+        "June 2011"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_wellington",
+      "demote": "w_ben_rector"
+    }
+  },
+  "corpus": [
+    "w_ben_rector",
+    "w_rector_of_the_university_of_dundee",
+    "w_keep_it_together_album",
+    "w_something_like_summer_film",
+    "w_the_postal_service",
+    "w_ascend_the_hill",
+    "w_elite_album",
+    "w_heymike",
+    "w_wellington",
+    "w_the_bachelor_season_16"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

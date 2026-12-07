@@ -1,0 +1,3 @@
+# Barney Barnato
+
+town being called Johannesburg. Their big advantage was their coffers were full. And so began the start of a dozen gold mining companies floated on both the London Stock Exchange and the new Johannesburg exchange. These mining shares were given the nickname ‘kaffirs.’ Gold did not fluctuate, as did the price of diamonds, it was possible to calculate the exact amount of profit that could be made from a gold mine. The Bank of England backed its currency using a gold standard. The Americans were about to introduce a gold standard for their currency having had a silver standard for

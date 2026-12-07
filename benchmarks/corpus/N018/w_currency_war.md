@@ -1,0 +1,3 @@
+# Currency war
+
+theory of free trade, which held that the best way to encourage prosperity would be to allow trade to occur free of government imposed controls. The intrinsic value of money became formalised with a gold standard being widely adopted from about 1870–1914, so while the global economy was now becoming sufficiently integrated for competitive devaluation to occur there was little opportunity. Following the end of World War I, many countries other than the US experienced recession and few immediately returned to the gold standard, so several of the conditions for a currency war were in place. However, currency war did

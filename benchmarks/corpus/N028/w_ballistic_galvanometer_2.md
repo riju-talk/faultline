@@ -1,0 +1,3 @@
+# Ballistic galvanometer
+
+suspension thread or in the current leads. The core (bobbin) of the coil is of a non-conductive material. When an electric charge is connected to the instrument, the coil starts moving in the magnetic field of the galvanometer's magnet, generating an opposing electromotive force and coming to a stop regardless of the time of the current flow. The change in the coil position is proportional only to the quantity of charge. The coil is returned to the zero position manually or by reversing the direction of the current. Ballistic galvanometer A ballistic galvanometer is a type of sensitive galvanometer; commonly

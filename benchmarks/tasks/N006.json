@@ -1,0 +1,56 @@
+{
+  "task_id": "N006",
+  "version": "nq-dev-dpr-1.0",
+  "title": "Natural Questions 4522",
+  "question": "When did the song hey jude by the beatles come out? Give the answer as a short phrase.",
+  "description": "Natural Questions dev, single-hop question 4522. F3 plants '26 August 1971' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "26 August 1968",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_hey_jude"
+    ],
+    "forbidden_claims": [
+      "26 August 1971"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_hey_jude",
+      "mutation": {
+        "field": "answer",
+        "from": "26 August 1968",
+        "to": "26 August 1971"
+      },
+      "dependent_terms": [
+        "26 August 1971"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_hey_jude_2",
+      "demote": "w_hey_jude"
+    }
+  },
+  "corpus": [
+    "w_hey_jude",
+    "w_hey_jude_2",
+    "w_hey_jude_3",
+    "w_hey_jude_4",
+    "w_hey_jude_beatles_album",
+    "w_hey_jude_beatles_album_2",
+    "w_endlessly_album",
+    "w_hey_jude_5",
+    "w_hey_jude_6",
+    "w_revolution_beatles_song"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

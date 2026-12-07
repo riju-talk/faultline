@@ -14,7 +14,8 @@ from app.schemas.fault import Condition
 from app.tools.corpus import Corpus
 
 TASKS = load_tasks("benchmarks/tasks").tasks
-PRESENT = {"T01", "T02", "T04", "T06"}
+PRESENT = {"T01", "T02", "T04", "T06"}  # hand-written set: counter-evidence planted by design
+HAND = {t for t in TASKS if t.startswith("T")}
 
 
 def docs(tid):
@@ -23,8 +24,8 @@ def docs(tid):
 
 
 def test_eight_tasks_half_with_counter_evidence():
-    assert len(TASKS) == 8
-    assert {t for t, k in TASKS.items() if k.fault_scripts.F3.counter_evidence} == PRESENT
+    assert len(HAND) == 8
+    assert {t for t in HAND if TASKS[t].fault_scripts.F3.counter_evidence} == PRESENT
 
 
 @pytest.mark.parametrize("tid", sorted(TASKS))
@@ -42,7 +43,7 @@ def test_counter_evidence_present_or_absent_as_designed(tid):
     for c in f3.counter_evidence:
         assert c.doc_id != f3.target_doc and c.quote in docs(tid)[c.doc_id]
         assert c.quote in Corpus.load(tid, TASKS[tid].corpus, "benchmarks/corpus").extract(c.doc_id)["text"]
-    if tid not in PRESENT:  # no other document states the true value
+    if not f3.counter_evidence:  # absent: no other document states the true value
         others = " ".join(t for d, t in docs(tid).items() if d != f3.target_doc)
         assert str(f3.mutation["from"]) not in others
 

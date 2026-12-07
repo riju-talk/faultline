@@ -1,0 +1,3 @@
+# North Korea at the 2002 Asian Games
+
+of North Korea and its two neighboring countries, South Korea and Japan, North Korea did not participate in the 1986 and 1994 Asian Games hosted by South Korea and Japan, respectively. This was the first time in the history that North Korea competed in an international sporting event hosted by South Korea. North Korea also boycotted the 1988 Summer Olympics held in the national capital of South Korea, Seoul. National Olympic Committee of North Korea, Olympic Committee of the Democratic People's Republic of Korea, selected a delegation consisting of 184 athletes (97 men and 87 women), and 134 officials (122

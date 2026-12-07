@@ -1,0 +1,3 @@
+# NyooTV
+
+3.0, Symbian OS., J2ME., Windows Mobile 6.1, BlackBerry, Android NyooTV application is available in the Ovi Store for Nokia users for free. The application has been built on the Flash Lite platform and is compatible on all Nokia models. NyooTV NyooTV is a video on demand platform built using adaptive streaming and customized mobile applications which is claimed to work even with low bandwidths. It aggregates and offers Indian entertainment content across new media platforms and digital entertainment devices currently to Indian audiences in US and India. Registered users can get news about movies by following NyooTV through social networking

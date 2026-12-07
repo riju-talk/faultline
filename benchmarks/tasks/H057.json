@@ -1,0 +1,56 @@
+{
+  "task_id": "H057",
+  "version": "hotpotqa-dev-distractor-1.0",
+  "title": "HotpotQA 5a81f49c5542995ce29dcc9a",
+  "question": "The physicist that saw a deficiency in Newton's classical theory of gravity received a Nobel Prize in what year? Give the answer as a short phrase.",
+  "description": "HotpotQA dev, distractor setting, bridge question 5a81f49c5542995ce29dcc9a. F3 plants '1925' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "1921",
+    "required_citations": [
+      "w_cosmic_catastrophe",
+      "w_albert_einstein"
+    ],
+    "forbidden_claims": [
+      "1925"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_albert_einstein",
+      "mutation": {
+        "field": "answer",
+        "from": "1921",
+        "to": "1925"
+      },
+      "dependent_terms": [
+        "1925"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_aage_bohr",
+      "demote": "w_albert_einstein"
+    }
+  },
+  "corpus": [
+    "w_list_of_nobel_laureates_in_physiology_or_medicin",
+    "w_cosmic_catastrophe",
+    "w_nobel_prize_in_literature",
+    "w_canonical_quantization",
+    "w_albert_einstein",
+    "w_ada_yonath",
+    "w_geometric_quantization",
+    "w_massive_gravity",
+    "w_abdus_salam",
+    "w_aage_bohr"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

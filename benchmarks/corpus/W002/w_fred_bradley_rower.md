@@ -1,0 +1,3 @@
+# Fred Bradley (rower)
+
+Frederick Bradley( 1908- date of death unknown) was an English rower.

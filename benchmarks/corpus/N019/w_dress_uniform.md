@@ -1,0 +1,3 @@
+# Dress uniform
+
+uniform for officers and warrant officers since 1937. It was also authorized for wear by enlisted men and women at their own expense when off duty. It was decided in 2006 that all U.S. Army personnel were to transition to the blue uniform. New blue Army Service Uniforms were issued to initial entry training soldiers beginning in the 4th-quarter of fiscal year 2010. This replaces the "Army Greens" as a service dress, which are scheduled to be phased out of use in the 4th-quarter of Fiscal Year 2015. Dark blue was the traditional color of most Continental/U.S. Army uniforms from

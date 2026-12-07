@@ -1,0 +1,56 @@
+{
+  "task_id": "H033",
+  "version": "hotpotqa-dev-distractor-1.0",
+  "title": "HotpotQA 5ac41ca75542991943173919",
+  "question": "How large of the area is the nature reserve south of Seacroft Esplanade? Give the answer as a short phrase.",
+  "description": "HotpotQA dev, distractor setting, bridge question 5ac41ca75542991943173919. F3 plants '5.3 km2' (number changed).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "4.3 km2",
+    "required_citations": [
+      "w_seacroft_lincolnshire",
+      "w_gibraltar_point"
+    ],
+    "forbidden_claims": [
+      "5.3 km2"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_gibraltar_point",
+      "mutation": {
+        "field": "answer",
+        "from": "4.3 km2",
+        "to": "5.3 km2"
+      },
+      "dependent_terms": [
+        "5.3 km2"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_p_lu_ng_nature_reserve",
+      "demote": "w_gibraltar_point"
+    }
+  },
+  "corpus": [
+    "w_mogumber_nature_reserve",
+    "w_kiehnmoor",
+    "w_seacroft_lincolnshire",
+    "w_darland_s_lake_nature_reserve",
+    "w_baikal_nature_reserve",
+    "w_danes_moss_nature_reserve",
+    "w_p_lu_ng_nature_reserve",
+    "w_woodford_halse_nature_reserve",
+    "w_gibraltar_point",
+    "w_gibraltar_nature_reserve"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

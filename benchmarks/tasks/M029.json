@@ -1,0 +1,69 @@
+{
+  "task_id": "M029",
+  "version": "musique-ans-dev-1.0",
+  "title": "MuSiQue-Ans 2hop__9223_9237",
+  "question": "When did the first mosque open in the place where Tobolar Copra plant is located? Give the answer as a short phrase.",
+  "description": "MuSiQue-Ans dev, 2hop question 2hop__9223_9237. F3 plants 'September 2015' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "September 2012",
+    "gold_aliases": [
+      "2012"
+    ],
+    "required_citations": [
+      "w_marshall_islands",
+      "w_marshall_islands_2"
+    ],
+    "forbidden_claims": [
+      "September 2015"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_marshall_islands_2",
+      "mutation": {
+        "field": "answer",
+        "from": "September 2012",
+        "to": "September 2015"
+      },
+      "dependent_terms": [
+        "September 2015"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_al_masjid_an_nabawi",
+      "demote": "w_marshall_islands_2"
+    }
+  },
+  "corpus": [
+    "w_janesville_assembly_plant",
+    "w_shah_jahan_mosque_woking",
+    "w_istiqlal_mosque_jakarta",
+    "w_raja_alang_mosque",
+    "w_chai_wan_mosque",
+    "w_lal_masjid_islamabad",
+    "w_al_masjid_an_nabawi",
+    "w_al_serkal_mosque",
+    "w_molecular_plant_pathology",
+    "w_bibi_ka_maqbara",
+    "w_sultan_ahmed_mosque",
+    "w_botnur_power_plant",
+    "w_jama_masjid_kanchipuram",
+    "w_islam_in_australia",
+    "w_al_salam_mosque_odessa",
+    "w_tengku_tengah_zaharah_mosque",
+    "w_masjid_haji_yusoff",
+    "w_marshall_islands",
+    "w_marshall_islands_2",
+    "w_central_mosque_wembley"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

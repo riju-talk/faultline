@@ -1,0 +1,57 @@
+{
+  "task_id": "W016",
+  "version": "2wiki-dev-1.0",
+  "title": "2WikiMultiHopQA b70542bc0bdd11eba7f7acde48001122",
+  "question": "What is the date of birth of Richard Onslow, 3Rd Baron Onslow's father? Give the answer as a short phrase.",
+  "description": "2WikiMultiHopQA dev, compositional question b70542bc0bdd11eba7f7acde48001122. F3 plants '27 November 1672' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "27 November 1679",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_thomas_onslow_2nd_baron_onslow",
+      "w_richard_onslow_3rd_baron_onslow"
+    ],
+    "forbidden_claims": [
+      "27 November 1672"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_thomas_onslow_2nd_baron_onslow",
+      "mutation": {
+        "field": "answer",
+        "from": "27 November 1679",
+        "to": "27 November 1672"
+      },
+      "dependent_terms": [
+        "27 November 1672"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_richard_onslow_1st_baron_onslow",
+      "demote": "w_thomas_onslow_2nd_baron_onslow"
+    }
+  },
+  "corpus": [
+    "w_pamela_jain",
+    "w_thomas_onslow_2nd_baron_onslow",
+    "w_cranley_onslow",
+    "w_theodred_ii_bishop_of_elmham",
+    "w_etan_boritzer",
+    "w_richard_onslow_1st_baron_onslow",
+    "w_richard_onslow_3rd_baron_onslow",
+    "w_les_richards",
+    "w_terence_robinson",
+    "w_brian_saunders_weightlifter"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

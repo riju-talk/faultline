@@ -1,0 +1,69 @@
+{
+  "task_id": "M010",
+  "version": "musique-ans-dev-1.0",
+  "title": "MuSiQue-Ans 4hop2__71753_158985_70784_61381",
+  "question": "When was the region immediately north of the region where Israel is located and the site of the most growth in desalination for agricultural use established? Give the answer as a short phrase.",
+  "description": "MuSiQue-Ans dev, 4hop2 question 4hop2__71753_158985_70784_61381. F3 plants '1935' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "1932",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_geography_of_saudi_arabia",
+      "w_israel",
+      "w_water_resources",
+      "w_saudi_arabia"
+    ],
+    "forbidden_claims": [
+      "1935"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_saudi_arabia",
+      "mutation": {
+        "field": "answer",
+        "from": "1932",
+        "to": "1935"
+      },
+      "dependent_terms": [
+        "1935"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_banana_production_in_the_united_states",
+      "demote": "w_saudi_arabia"
+    }
+  },
+  "corpus": [
+    "w_gazit",
+    "w_brand_s_nad_labem_star_boleslav",
+    "w_papers_in_regional_science",
+    "w_geography_of_saudi_arabia",
+    "w_brinov_ica",
+    "w_andra_nad_polzelo",
+    "w_city_municipality_of_velenje",
+    "w_israel",
+    "w_water_resources",
+    "w_tzelafon",
+    "w_banana_production_in_the_united_states",
+    "w_saudi_arabia",
+    "w_mortara_lombardy",
+    "w_hevel_eilot_regional_council",
+    "w_north_gosford_new_south_wales",
+    "w_wollaston_peninsula",
+    "w_kon_tum_province",
+    "w_ami_oz",
+    "w_manitung_island",
+    "w_agriculture_in_pennsylvania"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

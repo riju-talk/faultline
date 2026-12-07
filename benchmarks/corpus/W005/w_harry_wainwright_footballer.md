@@ -1,0 +1,3 @@
+# Harry Wainwright (footballer)
+
+Harry Wainwright( born 1899; date of death unknown) was an English footballer.

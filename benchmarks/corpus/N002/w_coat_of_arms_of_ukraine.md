@@ -1,0 +1,3 @@
+# Coat of arms of Ukraine
+
+constitutional provisions exist for establishing the great coat of arms, which is not yet officially adopted. The small coat of arms was designed by Andriy Grechylo, Olexiy Kokhan and Ivan Turetskyi. It is a representation of the seal-trident of Volodymyr the Great. The Great coat of arms which has not been adopted consists of the small coat of arms and the coat of arms of Zaporizhian Host (Constitution of Ukraine, Article 20). The trident was not thought of as a national symbol until 1917, when one of the most prominent Ukrainian historians, Mykhailo Hrushevsky, proposed to adopt it as a

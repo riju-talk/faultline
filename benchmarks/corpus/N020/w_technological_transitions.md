@@ -1,0 +1,3 @@
+# Technological transitions
+
+are radical" For a true transition to occur the technology has to be a radical innovation. "Change is Non-linear" The rate of change will vary over time. For example, the pace of change may be slow at the gestation period (at the niche level) but much more rapid when a breakthrough is occurring. Diffusion of an innovation is the concept of how it is picked up by society, at what rate and why. Everett (1962).The diffusion of a technological innovation into society can be considered in distinct phases. Pre-development is the gestation period where the new technology has yet to

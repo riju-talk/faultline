@@ -1,0 +1,69 @@
+{
+  "task_id": "M005",
+  "version": "musique-ans-dev-1.0",
+  "title": "MuSiQue-Ans 4hop1__342858_131850_33952_33939",
+  "question": "What was the population in 1900 of the second largest city in the US state having the Library District of the county containing Yuma? Give the answer as a short phrase.",
+  "description": "MuSiQue-Ans dev, 4hop1 question 4hop1__342858_131850_33952_33939. F3 plants '6,778' (number changed).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "7,531",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_tucson_arizona",
+      "w_tucson_arizona_2",
+      "w_yuma_county_library_district",
+      "w_yuma_colorado"
+    ],
+    "forbidden_claims": [
+      "6,778"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_tucson_arizona",
+      "mutation": {
+        "field": "answer",
+        "from": "7,531",
+        "to": "6,778"
+      },
+      "dependent_terms": [
+        "6,778"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_united_states",
+      "demote": "w_tucson_arizona"
+    }
+  },
+  "corpus": [
+    "w_ulyanovsk_oblast",
+    "w_krasnovishersky_district",
+    "w_united_states",
+    "w_vancouver_community_library",
+    "w_tucson_arizona",
+    "w_central_library_kansas_city_missouri",
+    "w_leninsk_kuznetsky_district",
+    "w_lyuberetsky_district",
+    "w_ulchsky_district",
+    "w_zarqa_governorate",
+    "w_badaml",
+    "w_tucson_arizona_2",
+    "w_yuma_county_library_district",
+    "w_siaogang_district",
+    "w_oklahoma_city",
+    "w_irkutsky_district",
+    "w_beryslav_raion",
+    "w_yuma_colorado",
+    "w_tennessee",
+    "w_minsk_region"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

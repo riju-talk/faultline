@@ -1,0 +1,3 @@
+# Pamela Jain
+
+Pamela Jain is an Indian playback singer. Date of Birth:16th March.

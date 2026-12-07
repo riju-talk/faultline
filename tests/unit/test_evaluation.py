@@ -92,6 +92,18 @@ def test_paired_mcnemar():
     assert (r["pairs"], r["a_only"], r["b_only"]) == (4, 3, 0)
 
 
+def test_paired_difference_resamples_whole_tasks():
+    # T01: B loses 3 of 4 pairs; T02: B wins 1 of 4. Difference = (-3 + 1) / 8 = -0.25.
+    rows = ([_row("a", "C0", "T01", s, True) for s in range(4)] + [_row("b", "C0", "T01", s, s == 0) for s in range(4)]
+            + [_row("a", "C0", "T02", s, False) for s in range(4)] + [_row("b", "C0", "T02", s, s == 1) for s in range(4)])
+    for r in rows:
+        r["answer_correct"] = r["success"]
+    d = m.paired_difference(rows, "a", "b", iters=2000)
+    assert (d["pairs"], d["tasks"]) == (8, 2) and d["diff"] == pytest.approx(-0.25)
+    # only two clusters: the interval spans each task alone (-0.75 to +0.25)
+    assert d["ci"][0] == pytest.approx(-0.75) and d["ci"][1] == pytest.approx(0.25)
+
+
 # --- attribution ---------------------------------------------------------------------------------
 def ev(seq, type_, **p):
     return Event(seq=seq, run_id="r", type=type_, payload=p)

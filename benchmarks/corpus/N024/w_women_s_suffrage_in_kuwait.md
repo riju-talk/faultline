@@ -1,0 +1,3 @@
+# Women's suffrage in Kuwait
+
+Kuwaiti Constitution, Parliament was allowed to reject and overrule the emir, and it did. However, for a period of 6 months, women had the right to vote. Unfortunately, there were no elections heard during this time before the emir was overruled. The movement began to gain speed after this, and the first non-violent demonstration kicked off in 1996 when 500 women stopped working for an hour to show solidarity in their right for suffrage. Small demonstrations continued throughout the next 6 years and in 2002 a few Kuwaiti women decided to protest outside voter registration centers. Things continued to escalate

@@ -1,0 +1,3 @@
+# 1937 Philippine women's suffrage plebiscite
+
+1937 Philippine women's suffrage plebiscite The National Assembly in the Philippines announced the Plebiscite in 1937, which would decide whether or not women should gain the right to vote or not. Multiple women's movement started during 1910 which led to the plebiscite in 1937 where women voted for or against for women's suffrage rights. Filipino women worked hard to mobilize and fight for women's suffrage in the early 1900s and gained victory after 447,725 out of 500,000 votes affirmed to having women's right to vote. Arguments against women gaining the right to vote in the Philippines were stated due to

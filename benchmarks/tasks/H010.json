@@ -1,0 +1,56 @@
+{
+  "task_id": "H010",
+  "version": "hotpotqa-dev-distractor-1.0",
+  "title": "HotpotQA 5a7d1e685542995ed0d165f7",
+  "question": "How many women in total competed at the Asian Games the year Lee Young-Sun achieved her personal best throw of 58.87 metres? Give the answer as a short phrase.",
+  "description": "HotpotQA dev, distractor setting, bridge question 5a7d1e685542995ed0d165f7. F3 plants '145 women' (number changed).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "179 women",
+    "required_citations": [
+      "w_lee_young_sun",
+      "w_athletics_at_the_2002_asian_games"
+    ],
+    "forbidden_claims": [
+      "145 women"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_athletics_at_the_2002_asian_games",
+      "mutation": {
+        "field": "answer",
+        "from": "179 women",
+        "to": "145 women"
+      },
+      "dependent_terms": [
+        "145 women"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_kris_kuehl",
+      "demote": "w_athletics_at_the_2002_asian_games"
+    }
+  },
+  "corpus": [
+    "w_kris_kuehl",
+    "w_cleopatra_borel",
+    "w_robert_szpak",
+    "w_zhao_qinggang",
+    "w_lee_young_sun",
+    "w_athletics_at_the_2002_asian_games",
+    "w_pavel_lyzhyn",
+    "w_luan_zhili",
+    "w_daniel_st_hl",
+    "w_ivan_mustapi"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

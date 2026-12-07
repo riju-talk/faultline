@@ -1,0 +1,3 @@
+# Electrocardiography
+
+the heartbeat was projected onto a photographic plate that was itself fixed to a toy train. This allowed a heartbeat to be recorded in real time. An initial breakthrough came when Willem Einthoven, working in Leiden, the Netherlands, used the string galvanometer (the first practical electrocardiograph) he invented in 1901. This device was much more sensitive than both the capillary electrometer Waller used and the string galvanometer that had been invented separately in 1897 by the French engineer Clément Ader. Einthoven had previously, in 1895, assigned the letters P, Q, R, S, and T to the deflections in the theoretical

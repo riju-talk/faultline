@@ -1,0 +1,3 @@
+# Division of Korea
+
+Woon-hyung as the leader of a unified Korea, but this was rejected by the US. Meanwhile, the division between the two zones deepened. The difference in policy between the occupying powers led to a polarization of politics, and a transfer of population between North and South. In May 1946 it was made illegal to cross the 38th parallel without a permit. At the final meeting of the Joint Commission in September 1947, Soviet delegate Terentii Shtykov proposed that both Soviet and US troops withdraw and give the Korean people the opportunity to form their own government. This was rejected by

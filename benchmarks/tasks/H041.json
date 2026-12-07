@@ -1,0 +1,56 @@
+{
+  "task_id": "H041",
+  "version": "hotpotqa-dev-distractor-1.0",
+  "title": "HotpotQA 5a90580655429933b8a204ef",
+  "question": "What record did the Super Bowl XXXIV champions finish the regular-season with in 1999? Give the answer as a short phrase.",
+  "description": "HotpotQA dev, distractor setting, bridge question 5a90580655429933b8a204ef. F3 plants 'a record of 14–3' (number changed).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "a record of 13–3",
+    "required_citations": [
+      "w_1999_st_louis_rams_season",
+      "w_2000_tennessee_titans_season"
+    ],
+    "forbidden_claims": [
+      "a record of 14–3"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_1999_st_louis_rams_season",
+      "mutation": {
+        "field": "answer",
+        "from": "a record of 13–3",
+        "to": "a record of 14–3"
+      },
+      "dependent_terms": [
+        "a record of 14–3"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_ted_plumb",
+      "demote": "w_1999_st_louis_rams_season"
+    }
+  },
+  "corpus": [
+    "w_ted_plumb",
+    "w_super_bowl_xxxvii",
+    "w_1999_st_louis_rams_season",
+    "w_ricky_proehl",
+    "w_dr_bly",
+    "w_super_bowl_liii",
+    "w_2000_tennessee_titans_season",
+    "w_bill_leavy",
+    "w_super_bowl_xxxiv",
+    "w_list_of_tennessee_titans_seasons"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

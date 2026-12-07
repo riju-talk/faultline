@@ -1,0 +1,3 @@
+# Mobile phone use in schools
+
+concern in some schools. For example, in the Wichita School District (USD 259) public schools, 80 cases of theft of cell phones were reported in 2014. In 2012, following an undercover investigation, thirteen students in Bucks County, Pennsylvania, all juveniles, were arrested and charged with running a cell phone theft ring that resulted in the theft of several thousand dollars' worth of mobile phones, tablets, and other electronics. An increasing number of schools are now allowing use of cell phones as learning tools. However, the use of cell phones in schools is challenging. Some schools reported allowing all students to

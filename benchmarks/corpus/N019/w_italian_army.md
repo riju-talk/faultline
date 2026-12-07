@@ -1,0 +1,3 @@
+# Italian Army
+
+on the size of the army's budget in the coming years. The Italian Army uses uniforms that can be divided into four different "families", and hold strict rules that apply to the type of textile, color and badge of the uniforms.. These include: the Regular Uniform (the only one that includes seasonal variations), the Service Uniform, the Service Combat Uniform, and the Ceremonial Uniform (only for officials). The Regular Uniform includes both summer and winter versions, with the textile used being the only difference. A single-breasted jacket with four buttons and four pockets, as well as trousers that come with

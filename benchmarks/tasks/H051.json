@@ -1,0 +1,56 @@
+{
+  "task_id": "H051",
+  "version": "hotpotqa-dev-distractor-1.0",
+  "title": "HotpotQA 5ae7e9af5542994a481bbe0e",
+  "question": "What is the 2010 census population of the city in which Antonio Carmona Añorve was the director of police? Give the answer as a short phrase.",
+  "description": "HotpotQA dev, distractor setting, bridge question 5ae7e9af5542994a481bbe0e. F3 plants '758,752' (number changed).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "689,775",
+    "required_citations": [
+      "w_antonio_carmona_a_orve",
+      "w_mexicali"
+    ],
+    "forbidden_claims": [
+      "758,752"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_mexicali",
+      "mutation": {
+        "field": "answer",
+        "from": "689,775",
+        "to": "758,752"
+      },
+      "dependent_terms": [
+        "758,752"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_namayan_mandaluyong",
+      "demote": "w_mexicali"
+    }
+  },
+  "corpus": [
+    "w_odessa_texas",
+    "w_list_of_cities_and_towns_in_arizona",
+    "w_wheeling_west_virginia_metropolitan_area",
+    "w_antonio_carmona_a_orve",
+    "w_cookeville_tennessee",
+    "w_mililani_hawaii",
+    "w_mexicali",
+    "w_london_kentucky",
+    "w_north_laurel_maryland",
+    "w_namayan_mandaluyong"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

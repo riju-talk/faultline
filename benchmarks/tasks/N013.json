@@ -1,0 +1,56 @@
+{
+  "task_id": "N013",
+  "version": "nq-dev-dpr-1.0",
+  "title": "Natural Questions 1599",
+  "question": "According to 2011 census the literacy rate of india is? Give the answer as a short phrase.",
+  "description": "Natural Questions dev, single-hop question 1599. F3 plants '60.04 percent' (number changed).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "74.04 percent",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_literacy_in_india"
+    ],
+    "forbidden_claims": [
+      "60.04 percent"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_literacy_in_india",
+      "mutation": {
+        "field": "answer",
+        "from": "74.04 percent",
+        "to": "60.04 percent"
+      },
+      "dependent_terms": [
+        "60.04 percent"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_toubul",
+      "demote": "w_literacy_in_india"
+    }
+  },
+  "corpus": [
+    "w_literacy_in_india",
+    "w_rudrapur_uttarakhand",
+    "w_literacy_in_india_2",
+    "w_india",
+    "w_literacy_in_india_3",
+    "w_toubul",
+    "w_shirgaon_census_town",
+    "w_bodvank",
+    "w_darbhanga_district",
+    "w_hinganghat"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

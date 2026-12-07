@@ -1,0 +1,3 @@
+# Court uniform and dress in the Empire of Japan
+
+, based on the uniform of a general in the Japanese army. The 1880 edict was replaced on November 14, 1913, by an Imperial Household ordinance. Along with a redesign of the army uniform-based outfit, a version based on naval uniform was also introduced. After this, the army- and navy-style uniforms were redefined and the corresponding ordinance modified whenever the base army and navy uniforms were themselves updated. When Japan lost the Second World War and the Imperial Japanese Army was dissolved in 1945, a new Imperial uniform was established. However, this new uniform was abolished on May 2, 1947,

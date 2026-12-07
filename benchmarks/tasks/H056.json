@@ -1,0 +1,56 @@
+{
+  "task_id": "H056",
+  "version": "hotpotqa-dev-distractor-1.0",
+  "title": "HotpotQA 5a873ec75542996432c57244",
+  "question": "The structure in Wyoming in which Bořeň is similar to has a summit that is how many feet above sea level? Give the answer as a short phrase.",
+  "description": "HotpotQA dev, distractor setting, bridge question 5a873ec75542996432c57244. F3 plants '5,623 feet' (number changed).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "5,112 feet",
+    "required_citations": [
+      "w_devils_tower",
+      "w_bo_e"
+    ],
+    "forbidden_claims": [
+      "5,623 feet"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_devils_tower",
+      "mutation": {
+        "field": "answer",
+        "from": "5,112 feet",
+        "to": "5,623 feet"
+      },
+      "dependent_terms": [
+        "5,623 feet"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_m_hukona",
+      "demote": "w_devils_tower"
+    }
+  },
+  "corpus": [
+    "w_bald_knob_cross",
+    "w_hoher_eichham",
+    "w_agua_dulce_mountains",
+    "w_holston_mountain",
+    "w_m_hukona",
+    "w_gile_mountain",
+    "w_stony_man_mountain",
+    "w_devils_tower",
+    "w_bo_e",
+    "w_tidal_flooding"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

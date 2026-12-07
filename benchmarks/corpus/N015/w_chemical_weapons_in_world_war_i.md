@@ -1,0 +1,3 @@
+# Chemical weapons in World War I
+
+took place before 2 January 1915: "In other war theatres it does not go better and it has been said that our Chlorine is very effective. 140 English officers have been killed. This is a horrible weapon ...". By 22 April 1915, the German Army had 168 tons of chlorine deployed in 5,730 cylinders from Langemark–Poelkapelle, north of Ypres. At 17:30, in a slight easterly breeze, the liquid chlorine was siphoned from the tanks, producing gas which formed a grey-green cloud that drifted across positions held by French Colonial troops from Martinique, as well as the 1st Tirailleurs and the

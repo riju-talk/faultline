@@ -1,0 +1,69 @@
+{
+  "task_id": "M013",
+  "version": "musique-ans-dev-1.0",
+  "title": "MuSiQue-Ans 4hop1__88342_49853_128008_80487",
+  "question": "When was the all-star game played for the league that includes the team with the most titles won just before the mlb mvp is awarded? Give the answer as a short phrase.",
+  "description": "MuSiQue-Ans dev, 4hop1 question 4hop1__88342_49853_128008_80487. F3 plants 'July 11, 2013' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "July 11, 2017",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_2017_major_league_baseball_all_star_game",
+      "w_major_league_baseball_most_valuable_player_award",
+      "w_new_york_yankees",
+      "w_world_series"
+    ],
+    "forbidden_claims": [
+      "July 11, 2013"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_2017_major_league_baseball_all_star_game",
+      "mutation": {
+        "field": "answer",
+        "from": "July 11, 2017",
+        "to": "July 11, 2013"
+      },
+      "dependent_terms": [
+        "July 11, 2013"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_miguel_cabrera",
+      "demote": "w_2017_major_league_baseball_all_star_game"
+    }
+  },
+  "corpus": [
+    "w_lebron_james",
+    "w_major_league_baseball_draft",
+    "w_exhibition_game",
+    "w_hart_memorial_trophy",
+    "w_2017_major_league_baseball_all_star_game",
+    "w_miguel_cabrera",
+    "w_kevin_durant",
+    "w_major_league_baseball_most_valuable_player_award",
+    "w_lin_chih_chieh",
+    "w_roberto_clemente",
+    "w_new_york_yankees",
+    "w_major_league_baseball_wild_card",
+    "w_roberto_clemente_2",
+    "w_jackie_robinson",
+    "w_los_angeles_dodgers",
+    "w_lebron_james_2",
+    "w_exhibition_game_2",
+    "w_major_league_baseball_all_star_game_most_valuabl",
+    "w_mlb_tonight",
+    "w_world_series"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

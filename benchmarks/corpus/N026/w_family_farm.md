@@ -1,0 +1,3 @@
+# Family farm
+
+of all US farms, 22 percent of total US farm area; median net farm income $154,538. Large family farms (GCFI $1,000,000 to $4,999,999); 2 percent of all US farms, 14 percent of total US farm area; median net farm income $476,234. Very large family farms (GCFI over $5,000,000); <1 percent of all US farms, 2 percent of total US farm area; median net farm income $1,910,454. Family farms include not only sole proprietorships and family partnerships, but also family corporations. Family-owned corporations account for 5 percent of all farms and 89 percent of corporate farms in the United States. About

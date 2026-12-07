@@ -1,0 +1,3 @@
+# History of mobile phones
+
+retroactively when referring to the earlier systems. First automatic analog cellular systems deployed were NTT's system first used in Tokyo in 1979, later spreading to the whole of Japan, and NMT in the Nordic countries in 1981. The first analog cellular system widely deployed in North America was the Advanced Mobile Phone System (AMPS). It was commercially introduced in the Americas in 13 October 1983, Israel in 1986, and Australia in 1987. AMPS was a pioneering technology that helped drive mass market usage of cellular technology, but it had several serious issues by modern standards. It was unencrypted and easily

@@ -1,0 +1,68 @@
+{
+  "task_id": "M012",
+  "version": "musique-ans-dev-1.0",
+  "title": "MuSiQue-Ans 3hop1__127821_157828_162309",
+  "question": "When did the country using Olivera Marković's native language as one of its official languages first have its own Olympic team? Give the answer as a short phrase.",
+  "description": "MuSiQue-Ans dev, 3hop1 question 3hop1__127821_157828_162309. F3 plants '2021' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "2016",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_olivera_markovi",
+      "w_serbian_language",
+      "w_yugoslavia_at_the_olympics"
+    ],
+    "forbidden_claims": [
+      "2021"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_yugoslavia_at_the_olympics",
+      "mutation": {
+        "field": "answer",
+        "from": "2016",
+        "to": "2021"
+      },
+      "dependent_terms": [
+        "2021"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_languages_of_the_united_states",
+      "demote": "w_yugoslavia_at_the_olympics"
+    }
+  },
+  "corpus": [
+    "w_cyprus",
+    "w_togo",
+    "w_olivera_markovi",
+    "w_kazakhstan_at_the_olympics",
+    "w_languages_of_india",
+    "w_madagascar",
+    "w_olivera_katarina",
+    "w_namibia",
+    "w_guyana",
+    "w_norfolk_island",
+    "w_moldova_at_the_1996_summer_olympics",
+    "w_portugal",
+    "w_languages_of_namibia",
+    "w_serbia_at_the_olympics",
+    "w_serbian_language",
+    "w_list_of_territorial_entities_where_english_is_an",
+    "w_languages_of_the_united_states",
+    "w_russian_language",
+    "w_yugoslavia_at_the_olympics",
+    "w_olympic_games_ceremony"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

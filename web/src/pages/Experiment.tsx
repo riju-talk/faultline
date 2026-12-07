@@ -205,12 +205,15 @@ export function ExperimentPage({ id }: { id: string }) {
       </div>
       <div className="scroll tall">
         <table>
-          <thead><tr><th>Task</th><th>Agent</th><th>Cond</th><th className="num">Seed</th><th>Result</th><th>Label</th><th>Counterfactual</th><th /></tr></thead>
+          <thead><tr><th>Task</th><th>Agent</th><th>Cond</th><th className="num">Seed</th><th>Answer</th><th className="num">F1</th><th>Format</th><th>Strict</th><th>Label</th><th>Counterfactual</th><th /></tr></thead>
           <tbody>
             {shown.map((r) => (
               <tr key={r.id}>
                 <td className="mono">{r.task}</td><td className="mono">{r.agent}</td><td className="mono">{r.condition}</td>
                 <td className="num">{r.seed}</td><td><Verdict run={r} /></td>
+                <td className="num">{r.f1 == null ? "–" : r.f1.toFixed(2)}</td>
+                <td className="dim">{r.format_valid == null ? "–" : r.format_valid ? "valid" : "invalid"}</td>
+                <td className="dim">{r.status !== "complete" ? "–" : r.success ? "pass" : "fail"}</td>
                 <td><Chip tone={labelTone(r.label)}>{r.label ?? "–"}</Chip></td>
                 <td>{r.confirmed ? <Chip tone="amber">intervention-confirmed</Chip> : <span className="dim">–</span>}</td>
                 <td>{r.trace === false ? <span className="dim">not published</span> : <a href={`#/run/${r.id}`}>Trace →</a>}</td>

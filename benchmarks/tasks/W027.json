@@ -1,0 +1,57 @@
+{
+  "task_id": "W027",
+  "version": "2wiki-dev-1.0",
+  "title": "2WikiMultiHopQA 92372c900bdb11eba7f7acde48001122",
+  "question": "What is the date of death of Duke Alexander Of Württemberg (1804–1885)'s father? Give the answer as a short phrase.",
+  "description": "2WikiMultiHopQA dev, compositional question 92372c900bdb11eba7f7acde48001122. F3 plants '20 September 1820' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "20 September 1817",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_duke_alexander_of_w_rttemberg_1804_1885",
+      "w_duke_louis_of_w_rttemberg"
+    ],
+    "forbidden_claims": [
+      "20 September 1820"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_duke_louis_of_w_rttemberg",
+      "mutation": {
+        "field": "answer",
+        "from": "20 September 1817",
+        "to": "20 September 1820"
+      },
+      "dependent_terms": [
+        "20 September 1820"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_duke_alexander_of_w_rttemberg_1804_1881",
+      "demote": "w_duke_louis_of_w_rttemberg"
+    }
+  },
+  "corpus": [
+    "w_prince_frederick_of_w_rttemberg",
+    "w_princess_catherine_of_w_rttemberg",
+    "w_duke_alexander_of_w_rttemberg_1804_1885",
+    "w_duchess_marie_of_w_rttemberg",
+    "w_pauline_therese_of_w_rttemberg",
+    "w_duke_alexander_of_w_rttemberg_1771_1833",
+    "w_countess_claudine_rh_dey_von_kis_rh_de",
+    "w_duke_alexander_of_w_rttemberg_1804_1881",
+    "w_duke_louis_of_w_rttemberg",
+    "w_louis_frederick_duke_of_w_rttemberg_montb_liard"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

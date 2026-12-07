@@ -1,0 +1,57 @@
+{
+  "task_id": "W020",
+  "version": "2wiki-dev-1.0",
+  "title": "2WikiMultiHopQA 51d93b7e0bdc11eba7f7acde48001122",
+  "question": "What is the date of death of Patricia Thompson (Writer)'s father? Give the answer as a short phrase.",
+  "description": "2WikiMultiHopQA dev, compositional question 51d93b7e0bdc11eba7f7acde48001122. F3 plants '14 April 1932' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "14 April 1930",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_vladimir_mayakovsky",
+      "w_patricia_thompson_writer"
+    ],
+    "forbidden_claims": [
+      "14 April 1932"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_vladimir_mayakovsky",
+      "mutation": {
+        "field": "answer",
+        "from": "14 April 1930",
+        "to": "14 April 1932"
+      },
+      "dependent_terms": [
+        "14 April 1932"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_theodred_ii_bishop_of_elmham",
+      "demote": "w_vladimir_mayakovsky"
+    }
+  },
+  "corpus": [
+    "w_bill_smith_footballer_born_1897",
+    "w_etan_boritzer",
+    "w_vladimir_mayakovsky",
+    "w_patricia_thompson",
+    "w_theodred_ii_bishop_of_elmham",
+    "w_helen_duncan_politician",
+    "w_helen_sharman",
+    "w_patricia_thompson_writer",
+    "w_pat_friday",
+    "w_thomas_scott_diver"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

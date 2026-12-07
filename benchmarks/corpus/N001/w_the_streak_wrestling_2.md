@@ -1,0 +1,3 @@
+# The Streak (wrestling)
+
+Way Out in their submissions match, A-Train would attack Taker, while Nathan Jones would aid Taker. Just prior to their match, however, Jones would be attacked by their opponents at Wrestlemania, turning the tag team match into a handicap match instead. Jones helped Undertaker win by delivering kicks to both Big Show and A-Train, and allowing The Undertaker to hit a Tombstone Piledriver on A-Train to get the pinfall win. This bout at WrestleMania XIX would be the last match Undertaker would have under the "American Badass" persona. Survivor Series 2003 spelled the end of Undertaker's Big Evil persona, as

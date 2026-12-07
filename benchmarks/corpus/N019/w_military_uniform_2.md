@@ -1,0 +1,3 @@
+# Military uniform
+
+of sun protection for the eyes). The U.S. Army has since developed the OCP uniform (starting in 2016), going back to a green camo pattern, with coyote brown undershirts, boots, and belt. The U.S. Army is still in transition between the old ACU pattern and the new OCP pattern. The U.S. Military uses different camo patterns when deployed in different combat zones (in theater). U.S. Army mostly uses the Multi-Cam pattern in Iraq and Afghanistan, but is subject to change due to the new OCP uniform being issued. Based on recommendations made during a comprehensive briefing by Task Force Uniform

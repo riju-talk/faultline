@@ -1,0 +1,68 @@
+{
+  "task_id": "M014",
+  "version": "musique-ans-dev-1.0",
+  "title": "MuSiQue-Ans 3hop1__857_846_7821",
+  "question": "How many miles of highways are in the city where the Yongle emperor greeted the person to whom the edict was addressed? Give the answer as a short phrase.",
+  "description": "MuSiQue-Ans dev, 3hop1 question 3hop1__857_846_7821. F3 plants '126 mi' (number changed).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "140 mi",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_sino_tibetan_relations_during_the_ming_dynasty_5",
+      "w_sino_tibetan_relations_during_the_ming_dynasty_7",
+      "w_nanjing_2"
+    ],
+    "forbidden_claims": [
+      "126 mi"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_nanjing_2",
+      "mutation": {
+        "field": "answer",
+        "from": "140 mi",
+        "to": "126 mi"
+      },
+      "dependent_terms": [
+        "126 mi"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_nanjing",
+      "demote": "w_nanjing_2"
+    }
+  },
+  "corpus": [
+    "w_qing_dynasty",
+    "w_sino_tibetan_relations_during_the_ming_dynasty",
+    "w_nanjing",
+    "w_sino_tibetan_relations_during_the_ming_dynasty_2",
+    "w_heresy",
+    "w_houston",
+    "w_miles_wisconsin",
+    "w_sino_tibetan_relations_during_the_ming_dynasty_3",
+    "w_sino_tibetan_relations_during_the_ming_dynasty_4",
+    "w_sino_tibetan_relations_during_the_ming_dynasty_5",
+    "w_sino_tibetan_relations_during_the_ming_dynasty_6",
+    "w_ah82",
+    "w_ah87",
+    "w_qing_dynasty_2",
+    "w_athanasius_of_alexandria",
+    "w_sino_tibetan_relations_during_the_ming_dynasty_7",
+    "w_tomlinson_hill_texas",
+    "w_nanjing_2",
+    "w_sino_tibetan_relations_during_the_ming_dynasty_8",
+    "w_sino_tibetan_relations_during_the_ming_dynasty_9"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "task_id": "H009",
+  "version": "hotpotqa-dev-distractor-1.0",
+  "title": "HotpotQA 5abe4a365542993f32c2a0dc",
+  "question": "Rosi Golan's songs were featured in commercials for a brand of Artsana, that's been working for over 50 years, and is present in how many countries? Give the answer as a short phrase.",
+  "description": "HotpotQA dev, distractor setting, bridge question 5abe4a365542993f32c2a0dc. F3 plants 'more than 156 countries' (number changed).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "more than 120 countries",
+    "required_citations": [
+      "w_rosi_golan",
+      "w_chicco"
+    ],
+    "forbidden_claims": [
+      "more than 156 countries"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_chicco",
+      "mutation": {
+        "field": "answer",
+        "from": "more than 120 countries",
+        "to": "more than 156 countries"
+      },
+      "dependent_terms": [
+        "more than 156 countries"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_let_there_be_love_1953_joni_james_album",
+      "demote": "w_chicco"
+    }
+  },
+  "corpus": [
+    "w_let_there_be_love_1953_joni_james_album",
+    "w_royal_stag",
+    "w_lynn_goldsmith",
+    "w_rosi_golan",
+    "w_chicco",
+    "w_visa_debit",
+    "w_association_football_culture",
+    "w_damien_lewis",
+    "w_kelly_clarkson_discography",
+    "w_ian_partridge"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

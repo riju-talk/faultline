@@ -1,0 +1,3 @@
+# International propagation of Salafism and Wahhabism
+
+asked Saudis for money and materials. Taliban leader Mullah Omar told Ahmed Badeeb, the chief of staff of the Saudi General Intelligence: `Whatever Saudi Arabia wants me to do, ... I will do`. The Saudis in turn "provided fuel, money, and hundreds of new pickups to the Taliban ... Much of this aid was flown in to Kandahar from the Gulf port city of Dubai," according to Rashid. Another source, a witness to lawyers for the families of 9/11 victims, testified in a sworn statement that in 1998 he had seen an emissary for the director general of Al Mukhabarat

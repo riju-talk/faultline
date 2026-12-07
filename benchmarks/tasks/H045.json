@@ -1,0 +1,56 @@
+{
+  "task_id": "H045",
+  "version": "hotpotqa-dev-distractor-1.0",
+  "title": "HotpotQA 5a8a833855429970aeb702fe",
+  "question": "How many rooms are in the hotel that is home to the Cirque du Soleil show Mystere? Give the answer as a short phrase.",
+  "description": "HotpotQA dev, distractor setting, bridge question 5a8a833855429970aeb702fe. F3 plants '2,930' (number changed).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "2,664",
+    "required_citations": [
+      "w_myst_re_cirque_du_soleil",
+      "w_treasure_island_hotel_and_casino"
+    ],
+    "forbidden_claims": [
+      "2,930"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_treasure_island_hotel_and_casino",
+      "mutation": {
+        "field": "answer",
+        "from": "2,664",
+        "to": "2,930"
+      },
+      "dependent_terms": [
+        "2,930"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_zumanity",
+      "demote": "w_treasure_island_hotel_and_casino"
+    }
+  },
+  "corpus": [
+    "w_criss_angel_believe",
+    "w_cirque_du_soleil_fire_within",
+    "w_viva_elvis_album",
+    "w_myst_re_cirque_du_soleil",
+    "w_la_nouba",
+    "w_treasure_island_hotel_and_casino",
+    "w_viva_elvis",
+    "w_zumanity",
+    "w_beno_t_jutras",
+    "w_cirque_du_soleil_worlds_away"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

@@ -1,0 +1,3 @@
+# Bodvank
+
+Rajya Sabha, the upper house of the Indian Parliament Shri Kanjibhai Patel is residing in this village. According to the 2011 census of India, Bodvank has 549 family residing. Bodvank village has higher literacy rate compared to Gujarat. In 2011, In Bodvank Male literacy stands at 91.92 % while female literacy rate was 81.26 %, literacy rate of Bodvank village was 86.56 % compared to 78.03 % of Gujarat. Bodvank Bodvank is a village in the Navsari District of Gujarat, India. It is located in the Chikhli taluka. Bodvank is located 30 km towards East from Navsari city (District Headquarter),

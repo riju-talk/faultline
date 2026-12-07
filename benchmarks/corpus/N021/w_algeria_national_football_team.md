@@ -1,0 +1,3 @@
+# Algeria national football team
+
+and with the start of the 2014 Fifa World Cup qualifiers Algeria beat Rwanda 4–0 to start off brightly. Qualifying for The 2013 African cup of Nations was the next target for Les Fennecs and they started off with beating Gambia 2–1 in Banjul followed by a 4–1 victory in Blida to advance to the final qualifying round, where the Algerians would take on north African neighbors Libya. The desert warriors ended up winning 3–0 on aggregate against the Libyans to qualify for the 2013 Africa Cup of Nations. 2013 Africa Cup of Nations: Shock results Algeria arrived to the

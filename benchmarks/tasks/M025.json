@@ -1,0 +1,67 @@
+{
+  "task_id": "M025",
+  "version": "musique-ans-dev-1.0",
+  "title": "MuSiQue-Ans 2hop__17508_17335",
+  "question": "When did the person all of the diadochi painted themselves to look like die? Give the answer as a short phrase.",
+  "description": "MuSiQue-Ans dev, 2hop question 2hop__17508_17335. F3 plants '387 BC' (number changed).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "323 BC",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_hellenistic_period",
+      "w_hellenistic_period_2"
+    ],
+    "forbidden_claims": [
+      "387 BC"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_hellenistic_period_2",
+      "mutation": {
+        "field": "answer",
+        "from": "323 BC",
+        "to": "387 BC"
+      },
+      "dependent_terms": [
+        "387 BC"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_alexa_meade",
+      "demote": "w_hellenistic_period_2"
+    }
+  },
+  "corpus": [
+    "w_hellenistic_period",
+    "w_perspective_graphical",
+    "w_portrait_of_mlle_rachel",
+    "w_elfin_oak",
+    "w_live_fast_die_young",
+    "w_looks_like_a_job_for",
+    "w_look_mickey",
+    "w_mademoiselle_rose",
+    "w_dude_looks_like_a_lady",
+    "w_hellenistic_period_2",
+    "w_hieronymus_of_cardia",
+    "w_autoportrait_tamara_in_a_green_bugatti",
+    "w_blue_horses",
+    "w_portrait_of_jan_de_leeuw",
+    "w_the_valkhof_at_nijmegen",
+    "w_aerodynamic_forms_in_space",
+    "w_the_bride_of_the_wind",
+    "w_it_s_beginning_to_look_a_lot_like_christmas",
+    "w_die_hard_trilogy_2_viva_las_vegas",
+    "w_alexa_meade"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

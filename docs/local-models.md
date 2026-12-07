@@ -33,13 +33,14 @@ At AirLLM's rate a run needing several hundred output tokens takes over an hour,
 ```
 uv run python scripts/run_local_models.py bench                      # speed per backend
 # `run` defaults to Transformers with 2 agents at once (--backend, --parallel), one model server per agent
-uv run python scripts/run_local_models.py run --label pilot --seeds 1 --keep
+uv run python scripts/run_local_models.py fetch --models qwen7b       # download first; resumes after a dropped connection
+uv run python scripts/run_local_models.py run --label pilot --seeds 1
 uv run python scripts/run_local_models.py run --label main --seeds 5
 uv run python scripts/run_local_models.py clean                      # delete all cached weights
 ```
 
 Rerunning the same `--label` resumes the stored experiment and retries harness errors.
-Weights live in `data/hf-cache`; a model's folder is deleted once its experiment completes with no harness errors.
+Weights live in `data/hf-cache` and are kept; `--delete-weights` removes a model's folder after a complete run, `clean` removes all.
 
 ## Models (one per family, ungated)
 
@@ -50,6 +51,9 @@ Weights live in `data/hf-cache`; a model's folder is deleted once its experiment
 | granite | ibm-granite/granite-3.3-2b-instruct | 707f574c6205 | 5.07 GB | fp16 |
 | falcon | tiiuae/Falcon3-1B-Instruct | 28ba2251970a | 3.34 GB | fp16 |
 | phi | microsoft/Phi-3.5-mini-instruct | 2fe192450127 | 7.64 GB | 4-bit NF4 |
+| qwen7b | Qwen/Qwen2.5-7B-Instruct | a09a35458c70 | 15.2 GB | 4-bit NF4 |
+| granite8b | ibm-granite/granite-3.3-8b-instruct | 51dd4bc2ade4 | 16.3 GB | 4-bit NF4 |
+| mistral7b | mistralai/Mistral-7B-Instruct-v0.3 | c170c708c41d | 14.5 GB | 4-bit NF4 (fallback, used only if needed) |
 
 Sizes and revisions read from the Hugging Face API on 2026-12-04. Each model keeps its own license.
 Phi is quantized because fp16 does not fit in 8 GB, so its numbers are not a like-for-like precision comparison.

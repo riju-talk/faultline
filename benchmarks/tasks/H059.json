@@ -1,0 +1,56 @@
+{
+  "task_id": "H059",
+  "version": "hotpotqa-dev-distractor-1.0",
+  "title": "HotpotQA 5ab2a54b554299295394678e",
+  "question": "What is the size of the hydroelectric dam that will inundate part of Bui National Park? Give the answer as a short phrase.",
+  "description": "HotpotQA dev, distractor setting, bridge question 5ab2a54b554299295394678e. F3 plants '480 MW' (number changed).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "400 MW",
+    "required_citations": [
+      "w_bui_national_park",
+      "w_bui_dam"
+    ],
+    "forbidden_claims": [
+      "480 MW"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_bui_dam",
+      "mutation": {
+        "field": "answer",
+        "from": "400 MW",
+        "to": "480 MW"
+      },
+      "dependent_terms": [
+        "480 MW"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_chalillo_dam",
+      "demote": "w_bui_dam"
+    }
+  },
+  "corpus": [
+    "w_keban_dam",
+    "w_gorky_reservoir",
+    "w_tha_thung_na_dam",
+    "w_bui_national_park",
+    "w_mae_ngat_somboon_chon_dam",
+    "w_warrensburg_hydroelectric_dam",
+    "w_veazie_dam",
+    "w_nam_ngum_dam",
+    "w_chalillo_dam",
+    "w_bui_dam"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

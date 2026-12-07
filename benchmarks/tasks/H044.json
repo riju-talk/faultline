@@ -1,0 +1,56 @@
+{
+  "task_id": "H044",
+  "version": "hotpotqa-dev-distractor-1.0",
+  "title": "HotpotQA 5ae206c45542994d89d5b311",
+  "question": "Through which Tv series, one of the stars of Whats up korean film Kim Ji-won gained attention? Give the answer as a short phrase.",
+  "description": "HotpotQA dev, distractor setting, bridge question 5ae206c45542994d89d5b311. F3 plants '\"The Heirs\" (2017)' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "\"The Heirs\" (2013)",
+    "required_citations": [
+      "w_kim_ji_won_actress",
+      "w_what_s_up_tv_series"
+    ],
+    "forbidden_claims": [
+      "\"The Heirs\" (2017)"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_kim_ji_won_actress",
+      "mutation": {
+        "field": "answer",
+        "from": "\"The Heirs\" (2013)",
+        "to": "\"The Heirs\" (2017)"
+      },
+      "dependent_terms": [
+        "\"The Heirs\" (2017)"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_yellow_hair_2",
+      "demote": "w_kim_ji_won_actress"
+    }
+  },
+  "corpus": [
+    "w_fight_for_my_way",
+    "w_kim_ji_won_actress",
+    "w_yellow_hair_2",
+    "w_ko_joo_yeon",
+    "w_bobby_rapper",
+    "w_descendants_of_the_sun",
+    "w_what_s_up_tv_series",
+    "w_2016_kbs_drama_awards",
+    "w_gap_dong",
+    "w_kim_ji_won_badminton"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

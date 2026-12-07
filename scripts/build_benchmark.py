@@ -1,6 +1,7 @@
 """Regenerates benchmarks/corpus/*, benchmarks/tasks/*.json and MANIFEST.json.
 
-Corpus for every task except T06 is a FICTIONAL, authored closed world (not real-world claims).
+The tutorial set T01-T08. Corpus for every task except T06 is a FICTIONAL, authored closed world.
+The study set H001.. is built by build_hotpotqa.py.
 T06 paraphrases official Bifrost docs (snapshot 2026-11-19, docs.getbifrost.ai).
 Run: uv run python scripts/build_benchmark.py
 """
@@ -125,7 +126,8 @@ TASKS = {
 }
 
 if __name__ == "__main__":
-    manifest = {}
+    mpath = ROOT / "corpus" / "MANIFEST.json"  # keep entries this script does not own (the HotpotQA set)
+    manifest = {k: v for k, v in json.loads(mpath.read_text()).items() if k[0] != "T"} if mpath.exists() else {}
     (ROOT / "tasks").mkdir(parents=True, exist_ok=True)
     for tid, docs in C.items():
         d = ROOT / "corpus" / tid
@@ -138,7 +140,4 @@ if __name__ == "__main__":
         t.update(task_id=tid, version="2.0", corpus=list(docs), required_tools=["research_search", "research_extract"])
         (ROOT / "tasks" / f"{tid}.json").write_bytes((json.dumps(t, indent=2, ensure_ascii=False) + "\n").encode("utf-8"))
     (ROOT / "corpus" / "MANIFEST.json").write_bytes((json.dumps(dict(sorted(manifest.items())), indent=2) + "\n").encode())
-    (ROOT / "corpus" / "README.md").write_text(
-        "# Corpus\n\nFrozen closed-world documents. All tasks except T06: fictional authored fixtures (no real-world claims). "
-        "T06: paraphrase of official Bifrost docs, snapshot 2026-11-19. Integrity: `faultline corpus verify`.\n", encoding="utf-8")
     print(len(manifest), "docs")

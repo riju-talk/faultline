@@ -1,0 +1,3 @@
+# WWE 2K14
+
+would be featured on the cover of "WWE 2K14". The official cover and trailer were revealed on the June 24 episode of "WWE Raw". In July, The Ultimate Warrior was announced as a pre-order exclusive playable character. On August 1, 2K Games announced a special "Phenom Edition" which included Undertaker-themed extras, including the "American Badass" playable character. Three DLC packs were released for the game, focusing on the nWo, new superstars, and additional moves. Additionally, pre-order bonuses for Biker Undertaker and the Ultimate Warrior were made available to buy separate as well. "WWE 2K14" received mixed to positive reviews, with

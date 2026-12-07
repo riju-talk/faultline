@@ -1,0 +1,68 @@
+{
+  "task_id": "M002",
+  "version": "musique-ans-dev-1.0",
+  "title": "MuSiQue-Ans 3hop2__132957_132968_40768",
+  "question": "When did the maker of Acura Legend, the company that makes Daihatsu Charmant, and Nissan open US assembly plants? Give the answer as a short phrase.",
+  "description": "MuSiQue-Ans dev, 3hop2 question 3hop2__132957_132968_40768. F3 plants '1976' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "1981",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_daihatsu_charmant",
+      "w_acura_legend",
+      "w_1973_oil_crisis"
+    ],
+    "forbidden_claims": [
+      "1976"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_1973_oil_crisis",
+      "mutation": {
+        "field": "answer",
+        "from": "1981",
+        "to": "1976"
+      },
+      "dependent_terms": [
+        "1976"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_toyota",
+      "demote": "w_1973_oil_crisis"
+    }
+  },
+  "corpus": [
+    "w_acura_rdx",
+    "w_ipod",
+    "w_daihatsu_charmant",
+    "w_acura_el",
+    "w_acura_rl",
+    "w_red",
+    "w_samcor",
+    "w_acura_rlx",
+    "w_tejo_power_station_history",
+    "w_jonga",
+    "w_acura_legend",
+    "w_norfolk_assembly",
+    "w_ford_motor_company_assembly_plant",
+    "w_infiniti_j30",
+    "w_1973_oil_crisis",
+    "w_toyota",
+    "w_nissan_rogue",
+    "w_seattle",
+    "w_wagner_manufacturing_company",
+    "w_levi_strauss_co"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

@@ -1,0 +1,3 @@
+# Looks Like a Job For...
+
+Looks Like a Job For... is the fifth album by emcee Big Daddy Kane, released in 1993 on Cold Chillin' Records.

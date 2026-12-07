@@ -1,11 +1,11 @@
 """Run FaultLine experiments on small open models, one model at a time, then clean the cache.
 
     uv run python scripts/run_local_models.py bench                 # speed: AirLLM vs Transformers
-    uv run python scripts/run_local_models.py run --seeds 1 --tasks T02,T06 --label pilot --keep
+    uv run python scripts/run_local_models.py run --seeds 1 --tasks T02,T06 --label pilot
     uv run python scripts/run_local_models.py run --seeds 5 --label main
 
 Needs the GPU environment in .venv-llm (docs/local-models.md). Weights go to data/hf-cache and each model's
-folder there is deleted after its experiment completes (unless --keep). Nothing outside that folder is touched.
+folder there is deleted after its experiment completes only with --delete-weights. Nothing outside that folder is touched.
 """
 import argparse
 import json
@@ -45,11 +45,12 @@ MODELS = {
     # Larger models for when the 1-2B models fail the clean gate (decision D4)
     "qwen7b": ("Qwen/Qwen2.5-7B-Instruct", "a09a35458c70", True),
     "granite8b": ("ibm-granite/granite-3.3-8b-instruct", "51dd4bc2ade4", True),
+    "mistral7b": ("mistralai/Mistral-7B-Instruct-v0.3", "c170c708c41d", True),  # fallback (D4, ADR-029)
 }
 
 
 # Copies of each model that fit in 8 GB VRAM at once (a second copy that spills to system RAM is far slower).
-MAX_COPIES = {"qwen": 2, "smollm": 1, "granite": 1, "falcon": 1, "phi": 2, "qwen7b": 1, "granite8b": 1}
+MAX_COPIES = {"qwen": 2, "smollm": 1, "granite": 1, "falcon": 1, "phi": 2, "qwen7b": 1, "granite8b": 1, "mistral7b": 1}
 
 
 def full_revision(repo: str, prefix: str) -> str:
@@ -184,7 +185,7 @@ def run_model(key: str, args, settings, engine, state: dict) -> None:
         status = s.get(Experiment, exp_id).status
         errors = len(list(s.exec(select(Run).where(Run.experiment_id == exp_id, Run.status == "harness_error"))))
     print(f"[{key}] experiment {exp_id}: {status}, {errors} harness errors")
-    if status == "complete" and not errors and not args.keep:  # otherwise rerun resumes; weights stay
+    if status == "complete" and not errors and args.delete_weights:  # weights are kept unless asked
         clean(key)
 
 
@@ -214,7 +215,8 @@ def main() -> None:
     ap.add_argument("--token-budget", type=int, default=24000, help="total tokens per run, all agents alike")
     ap.add_argument("--temperature", type=float, default=0.7)
     ap.add_argument("--label", default="pilot")
-    ap.add_argument("--keep", action="store_true", help="keep model weights after the run")
+    ap.add_argument("--delete-weights", action="store_true", help="delete model weights after a complete run")
+    ap.add_argument("--keep", action="store_true", help=argparse.SUPPRESS)  # old flag; keeping is now the default
     args = ap.parse_args()
     if args.action == "clean":
         for key in args.models:

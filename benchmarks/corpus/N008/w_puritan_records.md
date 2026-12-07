@@ -1,0 +1,3 @@
+# Puritan Records
+
+Puritan Records Puritan Records was an American record label which lasted from 1917 to 1929. For most of its existence Puritan was a product of the Wisconsin Chair Company, which also marketed Paramount Records, but as a label Puritan briefly predates Paramount and began with United Phonographs Corporation. Frederick Dennett, founder of the Wisconsin Chair Company, had been manufacturing phonograph cabinets for Edison for several years when he decided to get into the record business himself. After selling one of his manufacturing plants to Edison, Dennett organized the United Phonographs Corporation in late 1916 and went into production of phonograph

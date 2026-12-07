@@ -1,0 +1,3 @@
+# Universal suffrage
+
+for the short-lived 18th century Corsican Republic) to grant active universal suffrage by giving women the right to vote. It did not grant universal full suffrage (the right to both vote and be a candidate, or both active and passive suffrage) until 1919. In 1902, Australia become the first country to grant full suffrage for women, i.e. the first country in the world to give women both the right to vote and to run for office. However, universal suffrage was not implemented, as aboriginals did not get the right to vote until 1962. Several European nations that had enacted universal

@@ -1,0 +1,56 @@
+{
+  "task_id": "H012",
+  "version": "hotpotqa-dev-distractor-1.0",
+  "title": "HotpotQA 5ae157ed5542990adbacf75d",
+  "question": "When was the English writer and screenwriter,died who was creator and writer of \"Are You Being Served?\" with David Croft? Give the answer as a short phrase.",
+  "description": "HotpotQA dev, distractor setting, bridge question 5ae157ed5542990adbacf75d. F3 plants '23 December 2007' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "23 December 2014",
+    "required_citations": [
+      "w_jeremy_lloyd",
+      "w_grace_amp_favour"
+    ],
+    "forbidden_claims": [
+      "23 December 2007"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_jeremy_lloyd",
+      "mutation": {
+        "field": "answer",
+        "from": "23 December 2014",
+        "to": "23 December 2007"
+      },
+      "dependent_terms": [
+        "23 December 2007"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_david_croft_tv_producer",
+      "demote": "w_jeremy_lloyd"
+    }
+  },
+  "corpus": [
+    "w_which_way_to_the_war",
+    "w_jeremy_lloyd",
+    "w_john_d_collins",
+    "w_barbara_new",
+    "w_oh_doctor_beeching",
+    "w_allo_allo",
+    "w_grace_amp_favour",
+    "w_room_service_uk_tv_series",
+    "w_are_you_being_served",
+    "w_david_croft_tv_producer"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

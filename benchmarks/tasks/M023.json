@@ -1,0 +1,67 @@
+{
+  "task_id": "M023",
+  "version": "musique-ans-dev-1.0",
+  "title": "MuSiQue-Ans 2hop__22885_36240",
+  "question": "What specific part of the religious scripture that can be fit into a large, loose definition of legal literature does this document reference for Mary? Give the answer as a short phrase.",
+  "description": "MuSiQue-Ans dev, 2hop question 2hop__22885_36240. F3 plants 'Genesis 1:15' (number changed).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "Genesis 3:15",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_literature",
+      "w_immaculate_conception_2"
+    ],
+    "forbidden_claims": [
+      "Genesis 1:15"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_immaculate_conception_2",
+      "mutation": {
+        "field": "answer",
+        "from": "Genesis 3:15",
+        "to": "Genesis 1:15"
+      },
+      "dependent_terms": [
+        "Genesis 1:15"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_tonsure",
+      "demote": "w_immaculate_conception_2"
+    }
+  },
+  "corpus": [
+    "w_immaculate_conception",
+    "w_literature",
+    "w_charter_for_the_kingdom_of_the_netherlands",
+    "w_belarus",
+    "w_old_english",
+    "w_mega_manila",
+    "w_usb",
+    "w_maryland_toleration_act",
+    "w_freemasonry",
+    "w_indigenous_peoples_of_the_americas",
+    "w_black_people",
+    "w_szlachta",
+    "w_middle_ages",
+    "w_immaculate_conception_2",
+    "w_boveri_sutton_chromosome_theory",
+    "w_ellen_jens",
+    "w_tonsure",
+    "w_separation_of_church_and_state_in_the_united_sta",
+    "w_jehovah_s_witnesses",
+    "w_child_labour"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

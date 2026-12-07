@@ -1,0 +1,3 @@
+# United States Army enlisted rank insignia
+
+when worn with the jacket and long-sleeved shirt; and a Class "B" uniform when worn without the jacket. It becomes an evening-dress, or mess-dress, uniform when worn with a dark-blue bow-tie. Female personnel wear the service and dress uniform with a white blouse and a navy-blue crossover tie. The headquarters of each company-sized unit is assigned a senior non-commissioned officer (NCO) who, as the highest ranking enlisted person in the company/battery/troop, monitors the enlisted personnel and is their advocate with the commanding officer. This position is known as the "first sergeant," though the person carrying that title does not have

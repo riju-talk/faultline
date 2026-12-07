@@ -1,0 +1,3 @@
+# White Americans
+
+income of a White American age 25 or older was $33,030, with those who were full-time employed, and of age 25 to 64, earning $34,432. Since 42% of all households had two income earners, the median household income was considerably higher than the median personal income, which was $48,554 in 2005. Jewish Americans rank first in household income, personal income, and educational attainment among White Americans. In 2005, White households had a median household income of $48,977, which is 10% above the national median of $44,389. Among Cuban Americans, with 86% classified as White, those born in the US have

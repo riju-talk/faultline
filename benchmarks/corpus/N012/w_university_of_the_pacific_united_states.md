@@ -1,0 +1,3 @@
+# University of the Pacific (United States)
+
+best in the country, Speech-Language Pathology 84th best, and Physical Therapy 99th best. In 2015, PayScale, the online salary information company, ranked Pacific 74th for Highest Paid Graduates in the United States. The aforementioned rankings are for Pacific graduates with an undergraduate degree only (so those with any type of graduate degree are not included in the ranking). According to the PayScale ranking, the average starting salary for a Pacific graduate is $51,500 and the average mid-career salary is $98,300. Pacific had previously competed in the NCAA Division II California Collegiate Athletic Association conference but left in 1950. In 1952,

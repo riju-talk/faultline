@@ -1,0 +1,3 @@
+# William Craven, 5th Baron Craven
+
+William Craven, 5th Baron Craven( 19 September 1705 – 17 March 1769) was an English nobleman and Member of Parliament. He was born the son of John Craven of Whitley, Coventry in Warwickshire and educated at Emmanuel College, Cambridge. He was the Member of Parliament for Warwickshire from 24 December 1746 to 10 November 1764. He married in 1749 Jane, the daughter of the Rev. Rowland Berkeley of Cotheridge, Worcestershire but had no children. He succeeded his cousin, Fulwar Craven, as Baron Craven in 1764, inheriting and residing at Coombe Abbey in Warwickshire. He was succeeded in turn by his nephew William Craven, 6th Baron Craven, the son of his brother John.

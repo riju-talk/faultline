@@ -1,0 +1,56 @@
+{
+  "task_id": "H058",
+  "version": "hotpotqa-dev-distractor-1.0",
+  "title": "HotpotQA 5ae28058554299495565da90",
+  "question": "In what year was the fantasy and science fiction author of the short story \"Recovery\" born? Give the answer as a short phrase.",
+  "description": "HotpotQA dev, distractor setting, bridge question 5ae28058554299495565da90. F3 plants '1962' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "1958",
+    "required_citations": [
+      "w_troy_denning",
+      "w_recovery_novel"
+    ],
+    "forbidden_claims": [
+      "1962"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_troy_denning",
+      "mutation": {
+        "field": "answer",
+        "from": "1958",
+        "to": "1962"
+      },
+      "dependent_terms": [
+        "1962"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_sam_j_miller",
+      "demote": "w_troy_denning"
+    }
+  },
+  "corpus": [
+    "w_troy_denning",
+    "w_cassandra_short_story",
+    "w_gardner_dozois",
+    "w_recovery_novel",
+    "w_nebula_award_for_best_short_story",
+    "w_hugo_award_for_best_related_work",
+    "w_sam_j_miller",
+    "w_scott_mackay",
+    "w_jason_sanford",
+    "w_the_dandelion_girl"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

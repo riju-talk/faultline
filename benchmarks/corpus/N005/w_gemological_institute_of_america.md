@@ -1,0 +1,3 @@
+# Gemological Institute of America
+
+appointed as new head of the laboratory. Internal investigation was also initiated due to a lawsuit filed in April 2005 by Max Pincione, a jewelry dealer and former head of retail operations at elite jeweler Harry Winston. The lawsuit was filed against Vivid Collection LLC, Moty Spector, Ali Khazeneh and the GIA alleging that Vivid made payments to the GIA to upgrade the quality of the diamonds submitted for grading which he further sold to the members of Saudi Royal family. On discovering the fraud the members of Saudi Royal family demanded their money back and refused to do any

@@ -1,0 +1,3 @@
+# Advanced Mobile Phone System
+
+developed portable cellular telephony, and Mitchell was among the Motorola employees granted a patent for this work in 1973. The first call on the prototype connected, reportedly, to a wrong number. While Motorola was developing a cellular phone, from 1968-1983 Bell Labs worked out a system called Advanced Mobile Phone System (AMPS), which became the first cellular network standard in the United States. The first system was successfully deployed in Chicago, Illinois, in 1979. Motorola and others designed and built the cellular phones for this and other cellular systems. Martin Cooper, a former general manager for the systems division at

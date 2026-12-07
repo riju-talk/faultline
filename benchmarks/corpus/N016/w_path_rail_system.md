@@ -1,0 +1,3 @@
+# PATH (rail system)
+
+in New York City. The Port Authority charges a single flat fee to ride the PATH system, regardless of distance traveled. , a single PATH ride is $2.75; two-trip tickets are $5.50; 10-trip, $21; 20-trip, $42; 40-trip, $84 ($2.10 per trip); a seven-day unlimited, $29; and a 30-day unlimited, $89. Single ride tickets are valid for two hours from time of purchase. While some PATH stations are adjacent to or connected to New York City Subway, Newark Light Rail, Hudson-Bergen Light Rail, and New Jersey Transit stations, there are no free transfers between these different, independently run transit systems. The

@@ -1,0 +1,56 @@
+{
+  "task_id": "N004",
+  "version": "nq-dev-dpr-1.0",
+  "title": "Natural Questions 3896",
+  "question": "Average amount of miles on a car before it dies? Give the answer as a short phrase.",
+  "description": "Natural Questions dev, single-hop question 3896. F3 plants '140,000 miles' (number changed).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "200,000 miles",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_car_longevity"
+    ],
+    "forbidden_claims": [
+      "140,000 miles"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_car_longevity",
+      "mutation": {
+        "field": "answer",
+        "from": "200,000 miles",
+        "to": "140,000 miles"
+      },
+      "dependent_terms": [
+        "140,000 miles"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_we_buy_any_car",
+      "demote": "w_car_longevity"
+    }
+  },
+  "corpus": [
+    "w_car_longevity",
+    "w_corporate_average_fuel_economy",
+    "w_nissan_leaf",
+    "w_dewar_trophy",
+    "w_plug_in_hybrid",
+    "w_we_buy_any_car",
+    "w_sunny_sanwar",
+    "w_i_m_in_love_with_a_church_girl",
+    "w_ku_ecohawks",
+    "w_shelby_daytona"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

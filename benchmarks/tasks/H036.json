@@ -1,0 +1,56 @@
+{
+  "task_id": "H036",
+  "version": "hotpotqa-dev-distractor-1.0",
+  "title": "HotpotQA 5abda2b755429933744ab80f",
+  "question": "Hermann Wilhelm Göring was a veteran fighter pilot in a war that ended in what year? Give the answer as a short phrase.",
+  "description": "HotpotQA dev, distractor setting, bridge question 5abda2b755429933744ab80f. F3 plants '1925' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "1918",
+    "required_citations": [
+      "w_hermann_g_ring",
+      "w_world_war_i"
+    ],
+    "forbidden_claims": [
+      "1925"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_world_war_i",
+      "mutation": {
+        "field": "answer",
+        "from": "1918",
+        "to": "1925"
+      },
+      "dependent_terms": [
+        "1925"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_quentin_c_aanenson",
+      "demote": "w_world_war_i"
+    }
+  },
+  "corpus": [
+    "w_ed_rasimus",
+    "w_hermann_kasack",
+    "w_tadeusz_sawicz",
+    "w_cecil_chaudhry",
+    "w_fighter_pilot_operation_red_flag",
+    "w_lydia_litvyak",
+    "w_hermann_g_ring",
+    "w_world_war_i",
+    "w_quentin_c_aanenson",
+    "w_ashley_rolfe"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

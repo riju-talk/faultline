@@ -1,0 +1,3 @@
+# Barbarian
+
+ethnic group, there is a difference between the transcriptions "Yao" 猺 "jackal" and "Yao" 瑤 "jade" but none between the romanizations "Yao" and "Yau". According to the archeologist William Meacham, it was only by the time of the late Shang dynasty that one can speak of "Chinese," "Chinese culture," or "Chinese civilization." "There is a sense in which the traditional view of ancient Chinese history is correct (and perhaps it originated ultimately in the first appearance of dynastic civilization): those on the fringes and outside this esoteric event were "barbarians" in that they did not enjoy (or suffer from) the

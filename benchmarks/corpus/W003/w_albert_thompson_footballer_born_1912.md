@@ -1,0 +1,3 @@
+# Albert Thompson (footballer, born 1912)
+
+Albert Thompson( born 1912, date of death unknown) was a Welsh footballer.

@@ -1,0 +1,3 @@
+# Talking ATM
+
+Kredi Bankası implemented the first Talking ATMs in Turkey in December 2010. The Talking ATM function is specifically designed for visually impaired or partially sighted customers of Yapi Kredi or other banks. Utilising the text-to-speech technology, customers can perform cash withdrawal or balance inquiry transactions via Talking ATMs. The audible transaction starts when a headphone plug is connected to the Talking ATM's headphone jack, and is terminated for security when the jack is disconnected. Optionally, the customer may select to mask the account information on the ATM screen. Barclays is the only major high street bank in the UK to

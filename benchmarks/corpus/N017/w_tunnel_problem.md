@@ -1,0 +1,3 @@
+# Tunnel problem
+
+car should continue straight and kill the child, while 36% said it should swerve and kill the passenger. In addition, 48% of respondents reported that the decision was "easy", while 28% and 24% claimed it was "moderately difficult" and "difficult" respectively. When asked who should make the decision, only 12% felt the designer/manufacturer should make it, 44% felt the passenger should make it, and 33% thought it should be left to lawmakers. Tunnel problem The tunnel problem is a philosophical thought experiment first introduced by Jason Millar. It is a variation on the classic trolley problem designed to focus on

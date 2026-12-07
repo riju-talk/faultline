@@ -1,0 +1,3 @@
+# Motorola International 3200
+
+Motorola International 3200 The Motorola International 3200 was the first digital hand-held mobile telephone introduced in 1992, along with the more compact 5200, 7200 and 7500 "flip phones" introduced in 1994. It was preceded by the International 1000 and 2000 GSM phones, quite big (small portable suitcase), and although being the first GSM portable phones, they were not GSM certified, therefore couldn't be officially connected to the network (first to be certified was Orbitel TPU 900). The International 3200 was designed to substitute the phones using the original analog cell technology developed in the late 1960s and early 1970s and

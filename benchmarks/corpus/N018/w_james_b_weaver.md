@@ -1,0 +1,3 @@
+# James B. Weaver
+
+The greenbacks had helped to finance the war when the government's gold supply did not keep pace with the expanding costs of maintaining the armies. When the crisis had passed, many in both parties, especially in the East, wanted to place the nation's currency on a gold standard as soon as possible. The Specie Payment Resumption Act, passed in 1875, ordered that greenbacks be gradually withdrawn and replaced with gold-backed currency beginning in 1879. At the same time, the depression had made it more expensive for debtors to pay debts they had contracted when currency was less valuable. Beyond their

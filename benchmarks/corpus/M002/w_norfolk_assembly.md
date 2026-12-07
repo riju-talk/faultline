@@ -1,0 +1,3 @@
+# Norfolk Assembly
+
+Norfolk Assembly was a Ford manufacturing plant that opened on April 20, 1925 on the Elizabeth River, near downtown Norfolk, Virginia -- closing in 2007.

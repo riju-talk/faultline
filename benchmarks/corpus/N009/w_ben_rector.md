@@ -1,0 +1,3 @@
+# Ben Rector
+
+"Hawaii Five-O", and was also featured in the trailers for "Edge of Seventeen" and Disney's "Moana". On June 22, 2018, Rector released his seventh studio album, "Magic", which was led by its first single, "Drive". "Magic" debuted at No. 1 on "Billboard"s Americana/Folk Albums chart, and peaked at No. 44 on the "Billboard" 200. Ben Rector Benjamin Evans Rector (born November 6, 1986) is an American singer, songwriter and musician based in Nashville, Tennessee. His most recent record, "Magic", was released in June 2018. Rector was born in Tulsa, Oklahoma. He took piano lessons as a child, but he did

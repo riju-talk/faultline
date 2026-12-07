@@ -1,0 +1,3 @@
+# Endlessly (album)
+
+got and I'm in paradise". The lyrical sentiment of "My Boy" is echoed in the latter, with the song being sung "Girl, girl/Stay away, girl/Come back another day, girl/Better still don't come back ever stay away from here forever." The album's final song, the string-led "Hard for the Heart" continues the soul pop sound of "Rockferry" and was described as a "soulful pop confection" by "Uncut", whilst being labelled as the stand-out song on the album by many reviewers. The song's climax was compared to the song "Hey Jude" (1968) by The Beatles, whilst a reviewer for the BBC asserted

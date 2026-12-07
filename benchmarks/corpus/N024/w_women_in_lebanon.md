@@ -1,0 +1,3 @@
+# Women in Lebanon
+
+five years after men did in the new Republic (in the year 1947). The Lebanese constitution — specifically Article 7, proclaimed that "All Lebanese are equal under the law, enjoying equally civil and political rights, and performing duties and public responsibility without any discrimination among them." This however did not protect against gender discrimination and thus women were not equally protected. Women were refused the right to vote by early Lebanese government until they organized and began petitioning for equal rights. In 1952 the Women's Political Rights Agreement came about and guaranteed that women would be able to vote. Women

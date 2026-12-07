@@ -1,0 +1,56 @@
+{
+  "task_id": "N024",
+  "version": "nq-dev-dpr-1.0",
+  "title": "Natural Questions 2769",
+  "question": "When did the fight for women 's right to vote began? Give the answer as a short phrase.",
+  "description": "Natural Questions dev, single-hop question 2769. F3 plants '1863' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "1868",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_women_s_suffrage"
+    ],
+    "forbidden_claims": [
+      "1863"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_women_s_suffrage",
+      "mutation": {
+        "field": "answer",
+        "from": "1868",
+        "to": "1863"
+      },
+      "dependent_terms": [
+        "1863"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_women_s_suffrage_in_kuwait",
+      "demote": "w_women_s_suffrage"
+    }
+  },
+  "corpus": [
+    "w_women_s_suffrage",
+    "w_fredrikke_marie_qvam",
+    "w_feminism",
+    "w_pennsylvania_avenue_national_historic_site",
+    "w_may_wright_sewall",
+    "w_women_s_suffrage_in_kuwait",
+    "w_women_in_lebanon",
+    "w_universal_suffrage",
+    "w_1937_philippine_women_s_suffrage_plebiscite",
+    "w_1937_philippine_women_s_suffrage_plebiscite_2"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

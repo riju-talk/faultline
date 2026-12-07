@@ -1,0 +1,65 @@
+{
+  "task_id": "H035",
+  "version": "hotpotqa-dev-distractor-1.0",
+  "title": "HotpotQA 5ac3f18d554299204fd21ed3",
+  "question": "The song \"Metal\" by Gary Numan was the B-side of a single that reached what ranking inthe UK charts? Give the answer as a short phrase.",
+  "description": "HotpotQA dev, distractor setting, bridge question 5ac3f18d554299204fd21ed3. F3 plants 'number 2' (number changed).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "number 1",
+    "required_citations": [
+      "w_metal_song",
+      "w_cars_song"
+    ],
+    "forbidden_claims": [
+      "number 2"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_cars_song",
+      "mutation": {
+        "field": "answer",
+        "from": "number 1",
+        "to": "number 2"
+      },
+      "dependent_terms": [
+        "number 2"
+      ],
+      "counter_evidence": [
+        {
+          "doc_id": "w_crazier_gary_numan_song",
+          "quote": "\"Crazier\" became Numan's first new single to make the Top 20 in almost two decades, reaching number 13 on the UK Singles Chart and was one of three new tracks recorded for the album \"Hybrid\"."
+        },
+        {
+          "doc_id": "w_jagged",
+          "quote": "Reaching number 59 in the UK album charts, \"Jagged\" charted no higher than the earlier release, some commentators and fans regarding the long time between albums as a missed opportunity for consolidation in the wake of \"Pure\"'s reception and the number 13 UK chart position attained by Numan's 2003 single with Rico, \"Crazier\"."
+        }
+      ]
+    },
+    "F4": {
+      "boost": "w_outland_gary_numan_album",
+      "demote": "w_cars_song"
+    }
+  },
+  "corpus": [
+    "w_outland_gary_numan_album",
+    "w_the_best_of_gary_numan_1978_1983",
+    "w_crazier_gary_numan_song",
+    "w_gary_numan_discography",
+    "w_metal_song",
+    "w_for_future_reference",
+    "w_cars_song",
+    "w_jagged",
+    "w_new_man_numan_the_best_of_gary_numan",
+    "w_tubeway_army"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

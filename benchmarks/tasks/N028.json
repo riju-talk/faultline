@@ -1,0 +1,56 @@
+{
+  "task_id": "N028",
+  "version": "nq-dev-dpr-1.0",
+  "title": "Natural Questions 1626",
+  "question": "When is a galvanometer said to be sensitive? Give the answer as a short phrase.",
+  "description": "Natural Questions dev, single-hop question 1626. F3 plants '90 microamperes' (number changed).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "100 microamperes",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_galvanometer"
+    ],
+    "forbidden_claims": [
+      "90 microamperes"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_galvanometer",
+      "mutation": {
+        "field": "answer",
+        "from": "100 microamperes",
+        "to": "90 microamperes"
+      },
+      "dependent_terms": [
+        "90 microamperes"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_electrical_telegraph",
+      "demote": "w_galvanometer"
+    }
+  },
+  "corpus": [
+    "w_galvanometer",
+    "w_vibration_galvanometer",
+    "w_ballistic_galvanometer",
+    "w_galvanometer_2",
+    "w_electrical_telegraph",
+    "w_ballistic_galvanometer_2",
+    "w_chart_recorder",
+    "w_frog_galvanoscope",
+    "w_mirror_galvanometer",
+    "w_electrocardiography"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

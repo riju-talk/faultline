@@ -1,0 +1,3 @@
+# We Buy Any Car
+
+second hand cars. It also identified that the current "average" car sold in Britain is a five-year-old Vauxhall Corsa with 57,000 miles on the clock. In 2014 the company released the results of a mock Driving Theory Test on their website, revealing that 6 in 10 people who sat their test failed. We Buy Any Car sponsors the charity Brake. In October 2012 it launched ‘See Me Stay Safe’ a campaign supported by Brake, to encourage children to stay visible as the days get darker. webuyanycar.com distributed 5,000 hi-visibility vests to 5,000 children from Chester before the clocks went back.

@@ -1,0 +1,3 @@
+# Serbia at the Olympics
+
+Serbia first participated at the Olympic Games in 1912 as the Kingdom of Serbia. Serbia returned to the Olympics as an independent team after ninety-six years at the 2008 Summer Olympics.

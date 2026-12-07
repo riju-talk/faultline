@@ -1,0 +1,3 @@
+# Social Security (United States)
+
+always pay much better retirement and disability benefits than Social Security. These plans typically require vesting—working for 5–10 years for the same employer before becoming eligible for retirement. But their retirement typically only depends on the average of the best 3–10 years salaries times some retirement factor (typically 0.875%–3.0%) times years employed. This retirement benefit can be a "reasonably good" (75–85% of salary) retirement at close to the monthly salary they were last employed at. For example, if a person joined the University of California retirement system at age 25 and worked for 35 years they could receive 87.5% (2.5%

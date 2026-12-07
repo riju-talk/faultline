@@ -1,0 +1,3 @@
+# Ethnic issues in Japan
+
+in 1923. Many Korean refugees also came to the country during the Jeju uprising in the First Republic of South Korea. Though most migrants returned to Korea, GHQ estimates in 1946 indicated that 650,000 Koreans remained in Japan. After World War II, the Korean community in Japan was split between allegiance to South Korea (Mindan) and North Korea (Chongryon). Zainichi who identify themselves with Chongryon are also an important money source of North Korea. One estimate suggests that the total annual transfers from Japan to North Korea may exceed US$200 million. Japanese law does not allow dual citizenship for adults

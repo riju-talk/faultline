@@ -1,0 +1,56 @@
+{
+  "task_id": "H046",
+  "version": "hotpotqa-dev-distractor-1.0",
+  "title": "HotpotQA 5ae31ca155429928c4239608",
+  "question": "Lucy Pevensie is a character in the series of fantasy novels that have sold more than how many copies? Give the answer as a short phrase.",
+  "description": "HotpotQA dev, distractor setting, bridge question 5ae31ca155429928c4239608. F3 plants '70 million' (number changed).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "100 million",
+    "required_citations": [
+      "w_the_chronicles_of_narnia",
+      "w_lucy_pevensie"
+    ],
+    "forbidden_claims": [
+      "70 million"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_the_chronicles_of_narnia",
+      "mutation": {
+        "field": "answer",
+        "from": "100 million",
+        "to": "70 million"
+      },
+      "dependent_terms": [
+        "70 million"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_lantern_waste",
+      "demote": "w_the_chronicles_of_narnia"
+    }
+  },
+  "corpus": [
+    "w_lantern_waste",
+    "w_cosmological_interpretation_of_quantum_mechanics",
+    "w_lucy_barfield",
+    "w_sophie_wilcox",
+    "w_the_chronicles_of_narnia",
+    "w_lucy_pevensie",
+    "w_georgie_henley",
+    "w_eustace_scrubb",
+    "w_from_unknown_worlds",
+    "w_mr_tumnus"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

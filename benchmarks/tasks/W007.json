@@ -1,0 +1,57 @@
+{
+  "task_id": "W007",
+  "version": "2wiki-dev-1.0",
+  "title": "2WikiMultiHopQA 9de793120bdc11eba7f7acde48001122",
+  "question": "When did Henry Grey, 4Th Earl Of Kent's father die? Give the answer as a short phrase.",
+  "description": "2WikiMultiHopQA dev, compositional question 9de793120bdc11eba7f7acde48001122. F3 plants '25 December 1509' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "25 December 1505",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_george_grey_2nd_earl_of_kent",
+      "w_henry_grey_4th_earl_of_kent"
+    ],
+    "forbidden_claims": [
+      "25 December 1509"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_george_grey_2nd_earl_of_kent",
+      "mutation": {
+        "field": "answer",
+        "from": "25 December 1505",
+        "to": "25 December 1509"
+      },
+      "dependent_terms": [
+        "25 December 1509"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_henry_grey_8th_earl_of_kent",
+      "demote": "w_george_grey_2nd_earl_of_kent"
+    }
+  },
+  "corpus": [
+    "w_henry_grey_6th_earl_of_kent",
+    "w_elizabeth_grey_countess_of_kent",
+    "w_george_grey_2nd_earl_of_kent",
+    "w_john_manners_4th_earl_of_rutland",
+    "w_henry_lascelles_5th_earl_of_harewood",
+    "w_henry_grey_1st_duke_of_kent",
+    "w_henry_grey_4th_earl_of_kent",
+    "w_anthony_grey_9th_earl_of_kent",
+    "w_eleanor_holland_countess_of_salisbury",
+    "w_henry_grey_8th_earl_of_kent"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

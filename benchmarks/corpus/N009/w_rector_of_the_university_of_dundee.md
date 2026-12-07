@@ -1,0 +1,3 @@
+# Rector of the University of Dundee
+
+stand in this. Although Mervyn did not win, he beat Paul Foot for third place. As mentioned above, the position exists in common throughout the ancient universities of Scotland with Rectorships at the Universities of Glasgow, Edinburgh, Aberdeen and St Andrews. Together, the Rectors combine to form the Scottish Rectors Group. Rectors also appoint a Rector's Assessor, who may carry out their functions when temporarily absent from the University. In many cases, such as the terms of Lorraine Kelly or Tony Slattery, the relevant Assessor carried out the majority of the Rector's functions: both only rarely attended court meetings in

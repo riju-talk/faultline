@@ -1,0 +1,3 @@
+# Production of phonograph records
+
+It was "rather unstable technology" which produced poor sound quality in comparison to shellac records and was rarely used after 1935. RCA Victor introduced home phonograph disk recorders in October 1930. These phonographs featured a large counterbalanced tone arm with horseshoe magnet pick-up. These types of pick-ups could also be "driven" to actually move the needle and RCA took advantage of that by designing a system of home recording that used "pre-grooved" records. The material that the records were made from (advertised as "Victrolac") was soft and it was possible to somewhat modulate the grooves using the pick-up with proper

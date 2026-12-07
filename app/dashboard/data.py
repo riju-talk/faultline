@@ -50,7 +50,8 @@ def _summary_row(r: Run) -> dict:
             "status": r.status, "success": r.success, "label": r.failure_label,
             "confirmed": m.get("intervention_confirmed"), "outcome": outcome(r),
             "tokens": m.get("tokens"), "tool_calls": m.get("tool_calls"), "steps": m.get("steps"),
-            "wall": m.get("wall"), "format_errors": m.get("format_errors")}
+            "wall": m.get("wall"), "format_errors": m.get("format_errors"),
+            "em": m.get("em"), "f1": m.get("f1"), "format_valid": m.get("format_valid")}
 
 
 def index_data(s: Session) -> dict:
@@ -58,9 +59,19 @@ def index_data(s: Session) -> dict:
     for e in s.exec(select(Experiment).order_by(Experiment.created_at.desc())):
         runs = list(s.exec(select(Run).where(Run.experiment_id == e.id)))
         valid = [r for r in runs if r.status == "complete"]
+        f1 = [r.metrics.get("f1") for r in valid if r.metrics.get("f1") is not None]
+        fv = [r.metrics.get("format_valid") for r in valid if r.metrics.get("format_valid") is not None]
+        toks = sorted(r.metrics.get("tokens") or 0 for r in valid)
+        walls = sorted(r.metrics.get("wall") or 0.0 for r in valid)
         out.append({"id": e.id, "name": e.name, "suite": e.suite, "status": e.status, "runs": len(runs),
                     "valid": len(valid), "passed": sum(1 for r in valid if r.success),
                     "correct": sum(1 for r in valid if outcome(r) == "correct"),
+                    "outcomes": {k: sum(1 for r in valid if outcome(r) == k) for k in ("correct", "wrong", "malformed", "no_answer")},
+                    "mean_f1": sum(f1) / len(f1) if f1 else None,
+                    "format_valid": sum(fv) / len(fv) if fv else None,
+                    "median_tokens": toks[len(toks) // 2] if toks else None,
+                    "median_wall": walls[len(walls) // 2] if walls else None,
+                    "tool_calls": sum(r.metrics.get("tool_calls") or 0 for r in valid),
                     "synthetic": bool(e.configuration.get("synthetic")),
                     "model": (e.configuration.get("llm") or {}).get("model", "")})
     return {"experiments": out}

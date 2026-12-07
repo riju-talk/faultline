@@ -1,0 +1,67 @@
+{
+  "task_id": "M007",
+  "version": "musique-ans-dev-1.0",
+  "title": "MuSiQue-Ans 2hop__267938_92763",
+  "question": "What is the enrollment at Jack Clay's employer? Give the answer as a short phrase.",
+  "description": "MuSiQue-Ans dev, 2hop question 2hop__267938_92763. F3 plants '15,121' (number changed).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "16,801",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_university_of_miami",
+      "w_jack_clay"
+    ],
+    "forbidden_claims": [
+      "15,121"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_university_of_miami",
+      "mutation": {
+        "field": "answer",
+        "from": "16,801",
+        "to": "15,121"
+      },
+      "dependent_terms": [
+        "15,121"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_first_light_freddie_hubbard_album",
+      "demote": "w_university_of_miami"
+    }
+  },
+  "corpus": [
+    "w_university_of_miami",
+    "w_jack_clay",
+    "w_clay_hill_alabama",
+    "w_pretty_in_pink",
+    "w_margaret_boozer",
+    "w_first_light_freddie_hubbard_album",
+    "w_confederation_of_finnish_industries",
+    "w_samuel_estreicher",
+    "w_form_i_9",
+    "w_full_employment",
+    "w_clay_center_township_clay_county_kansas",
+    "w_bowie_independent_school_district",
+    "w_full_time",
+    "w_jack_p_shepherd",
+    "w_employment_standards_act_of_british_columbia",
+    "w_sophia_batchelor",
+    "w_rixton_clay_pits",
+    "w_clashmore",
+    "w_glen_west_virginia",
+    "w_bickmore_west_virginia"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

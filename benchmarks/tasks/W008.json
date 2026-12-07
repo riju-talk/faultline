@@ -1,0 +1,57 @@
+{
+  "task_id": "W008",
+  "version": "2wiki-dev-1.0",
+  "title": "2WikiMultiHopQA 360a02a00bde11eba7f7acde48001122",
+  "question": "What is the date of death of Garci Lasso Ruiz De La Vega's father? Give the answer as a short phrase.",
+  "description": "2WikiMultiHopQA dev, compositional question 360a02a00bde11eba7f7acde48001122. F3 plants '1358' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "1351",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_garci_lasso_ruiz_de_la_vega",
+      "w_garci_lasso_de_la_vega_ii"
+    ],
+    "forbidden_claims": [
+      "1358"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_garci_lasso_de_la_vega_ii",
+      "mutation": {
+        "field": "answer",
+        "from": "1351",
+        "to": "1358"
+      },
+      "dependent_terms": [
+        "1358"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_george_j_lewis",
+      "demote": "w_garci_lasso_de_la_vega_ii"
+    }
+  },
+  "corpus": [
+    "w_milagros_de_la_vega",
+    "w_garci_lasso_ruiz_de_la_vega",
+    "w_jos_mar_a_de_peralta_y_la_vega",
+    "w_garci_lasso_de_la_vega_ii",
+    "w_carlos_de_la_vega",
+    "w_gatha_ruiz_de_la_prada",
+    "w_blas_ruiz",
+    "w_george_j_lewis",
+    "w_leonor_lasso_de_la_vega",
+    "w_pedro_de_la_vega"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

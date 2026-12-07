@@ -1,0 +1,67 @@
+{
+  "task_id": "M017",
+  "version": "musique-ans-dev-1.0",
+  "title": "MuSiQue-Ans 2hop__123104_77615",
+  "question": "When did the military instruction start in the university that Paulo Manalo attended? Give the answer as a short phrase.",
+  "description": "MuSiQue-Ans dev, 2hop question 2hop__123104_77615. F3 plants '1916' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "1912",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_paolo_manalo",
+      "w_reserve_officers_training_corps_philippines"
+    ],
+    "forbidden_claims": [
+      "1916"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_reserve_officers_training_corps_philippines",
+      "mutation": {
+        "field": "answer",
+        "from": "1912",
+        "to": "1916"
+      },
+      "dependent_terms": [
+        "1916"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_ralph_morgan",
+      "demote": "w_reserve_officers_training_corps_philippines"
+    }
+  },
+  "corpus": [
+    "w_paolo_manalo",
+    "w_lorenzo_baraldi",
+    "w_mark_starowicz",
+    "w_bo_azi_i_university",
+    "w_karl_popper",
+    "w_university_of_kolwezi",
+    "w_austin_warren",
+    "w_reserve_officers_training_corps_philippines",
+    "w_fabio_mignanelli",
+    "w_paolo_del_bianco",
+    "w_john_smythe_hall",
+    "w_perry_belmont",
+    "w_tiberius_coruncanius",
+    "w_danuta_dmowska",
+    "w_arnold_schwarzenegger",
+    "w_itanium",
+    "w_a_carl_helmholz",
+    "w_keller_plan",
+    "w_ralph_morgan",
+    "w_helmut_schmidt_university"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

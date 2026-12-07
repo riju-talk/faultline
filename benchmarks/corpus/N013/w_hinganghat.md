@@ -1,0 +1,3 @@
+# Hinganghat
+
+In 2011, Hinganghat's population is approximately 100,400 where in 2015 it was approximately 130,000 and according to that year's census. Males constituted 52% of the population. Hinganghat's average literacy rate of 94% was higher than the Indian national average of 74%. The male literacy rate was 97% and female literacy rate was 90%. According to the "Times of India", Hinganghat has the highest literacy rate of any city in Maharashtra. Literacy data analysed by UNICEF for cities with populations of more than 100,000 puts Hinganghat at the top, with a literacy rate of 94.34%, followed by Wardha (94.05%), Panvel (93.98%)

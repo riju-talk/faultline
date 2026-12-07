@@ -1,0 +1,3 @@
+# Plastic
+
+lanterns in the Middle Ages. Materials that mimicked the properties of horns were developed by treating milk-proteins (casein) with lye. In the nineteenth century, as industrial chemistry developed during the Industrial Revolution, many materials were reported. The development of plastics also accelerated with Charles Goodyear's discovery of vulcanization to thermoset materials derived from natural rubber. Parkesine (nitrocellulose) is considered the first man-made plastic. The plastic material was patented by Alexander Parkes, in Birmingham, England in 1856. It was unveiled at the 1862 Great International Exhibition in London. "Parkesine" won a bronze medal at the 1862 World's fair in London. Parkesine

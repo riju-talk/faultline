@@ -165,6 +165,48 @@ def report(experiment_id: str, out: str = typer.Option("", help="write markdown 
         typer.echo(md)
 
 
+audit_app = typer.Typer(help="Hand audit of the automatic scoring", no_args_is_help=True)
+app.add_typer(audit_app, name="audit")
+
+
+@audit_app.command("sample")
+def audit_sample(experiment_id: str, out: str = typer.Option("audit.csv"), n: int = 30, seed: int = 7,
+                 site: str = typer.Option("https://faultline-demo-beta.vercel.app", help="base URL for trace links")):
+    """Write a CSV of n runs (stratified by condition) for a person to check."""
+    from sqlmodel import Session, select
+
+    from app.dashboard.data import slug
+    from app.evaluation.audit import sample, write_sheet
+    from app.storage.database import init_db, make_engine
+    from app.storage.models import Run
+
+    tasks = load_tasks(get_settings().tasks_dir).tasks
+    engine = make_engine(get_settings().database_url)
+    init_db(engine)
+    with Session(engine) as s:
+        rows = []
+        for r in s.exec(select(Run).where(Run.experiment_id == experiment_id, Run.status == "complete")):
+            m, t = r.metrics or {}, tasks.get(r.task_id)
+            rows.append({"run_id": r.id, "trace_url": f"{site}/#/run/{slug(r.id)}", "task": r.task_id,
+                         "condition": r.condition, "agent": r.agent_id, "seed": r.seed,
+                         "gold": t.oracle.gold_answer if t else "", "answer": ((m.get("final") or {}).get("answer") or "")[:300],
+                         "auto_correct": int(bool(m.get("answer_correct"))),
+                         "auto_evidence_label": (m.get("evidence") or {}).get("label") or ""})
+    picked = sample(rows, n, seed)
+    write_sheet(Path(out), picked)
+    typer.echo(f"wrote {len(picked)} runs to {out}. Fill human_correct (1/0) and, for F3 runs, human_evidence_label.")
+
+
+@audit_app.command("agreement")
+def audit_agreement(sheet: str):
+    """Agreement between the filled-in sheet and the automatic scoring."""
+    import json
+
+    from app.evaluation.audit import agreement
+
+    typer.echo(json.dumps(agreement(Path(sheet)), indent=2))
+
+
 @app.command()
 def serve(host: str = "127.0.0.1", port: int = 8000):
     """Start the web application."""

@@ -1,0 +1,3 @@
+# Personal income in the United States
+
+Personal income in the United States Personal income is an individual's total earnings from wages, investment interest, and other sources. The Bureau of Labor Statistics reported a median personal income of $865 weekly for all full-time workers in 2017. The U.S Bureau of the Census has the annual median personal income at $31,099 in 2016. Inflation-adjusted ("real") per-capita disposable personal income rose steadily in the U.S. from 1945 to 2008, but has since remained generally level. Income patterns are evident on the basis of age, sex, ethnicity and educational characteristics. In 2005 roughly half of all those with graduate degrees

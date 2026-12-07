@@ -1,0 +1,3 @@
+# House of Plantagenet
+
+after an invasion of foreign mercenaries led by Henry Tudor, who claimed the throne through his mother Margaret Beaufort. Tudor assumed the throne as Henry VII, founding the Tudor dynasty and bringing the Plantagenet line of kings to an end. When Henry Tudor seized the throne there were eighteen Plantagenet descendants who might today be thought to have a stronger hereditary claim, and by 1510 this number had been increased further by the birth of sixteen Yorkist children. Henry mitigated this situation with his marriage to Elizabeth of York. She was the eldest daughter of Edward IV, and all their

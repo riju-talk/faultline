@@ -1,0 +1,56 @@
+{
+  "task_id": "N015",
+  "version": "nq-dev-dpr-1.0",
+  "title": "Natural Questions 6019",
+  "question": "When was chlorine gas first used in ww1? Give the answer as a short phrase.",
+  "description": "Natural Questions dev, single-hop question 6019. F3 plants 'before 2 January 1908' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "before 2 January 1915",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_chemical_weapons_in_world_war_i"
+    ],
+    "forbidden_claims": [
+      "before 2 January 1908"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_chemical_weapons_in_world_war_i",
+      "mutation": {
+        "field": "answer",
+        "from": "before 2 January 1915",
+        "to": "before 2 January 1908"
+      },
+      "dependent_terms": [
+        "before 2 January 1908"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_urine",
+      "demote": "w_chemical_weapons_in_world_war_i"
+    }
+  },
+  "corpus": [
+    "w_chemical_weapons_in_world_war_i",
+    "w_chlorine",
+    "w_chlorine_gas_poisoning",
+    "w_chlorine_2",
+    "w_trench_warfare",
+    "w_chlorine_3",
+    "w_industrial_gas",
+    "w_chlorine_dioxide",
+    "w_hugo_stoltzenberg",
+    "w_urine"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

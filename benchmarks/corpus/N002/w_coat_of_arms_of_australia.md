@@ -1,0 +1,3 @@
+# Coat of arms of Australia
+
+Coat of arms of Australia The coat of arms of Australia, officially called the Commonwealth Coat of Arms, is the formal symbol of the Commonwealth of Australia. A shield, depicting symbols of Australia's six states, is held up by the native Australian animals the kangaroo and the emu. The seven-pointed Commonwealth Star surmounting the crest also represents the states and territories, while floral emblems appear below the shield. The first arms were authorised by King Edward VII on 7 May 1908, and the current version by King George V on 19 September 1912, although the 1908 version continued to be

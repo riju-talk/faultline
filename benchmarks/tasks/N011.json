@@ -1,0 +1,58 @@
+{
+  "task_id": "N011",
+  "version": "nq-dev-dpr-1.0",
+  "title": "Natural Questions 3128",
+  "question": "When did the ancient chinese civilization begin and end? Give the answer as a short phrase.",
+  "description": "Natural Questions dev, single-hop question 3128. F3 plants '206 BC' (number changed).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "256 BC",
+    "gold_aliases": [
+      "8500"
+    ],
+    "required_citations": [
+      "w_history_of_china"
+    ],
+    "forbidden_claims": [
+      "206 BC"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_history_of_china",
+      "mutation": {
+        "field": "answer",
+        "from": "256 BC",
+        "to": "206 BC"
+      },
+      "dependent_terms": [
+        "206 BC"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_yamato_period",
+      "demote": "w_history_of_china"
+    }
+  },
+  "corpus": [
+    "w_history_of_china",
+    "w_barbarian",
+    "w_siege",
+    "w_cradle_of_civilization",
+    "w_yamato_period",
+    "w_yellow_river_civilization",
+    "w_liao_civilization",
+    "w_chinese_sun_and_moon_mirrors",
+    "w_chinese_clothing",
+    "w_chinese_calendar"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

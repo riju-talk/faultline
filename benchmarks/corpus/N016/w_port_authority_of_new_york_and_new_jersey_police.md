@@ -1,0 +1,3 @@
+# Port Authority of New York and New Jersey Police Department
+
+railroad management's goal of having an "Emergency Response Vehicle" operated by the police bore fruit. The initial team members were trained in underground rescue, extrication of passengers from PATH train cars and first aid, with emphasis on the procedure of lifting railroad cars from trapped persons by use of Vetter air bags. Prior to the PATH Emergency Unit, emergencies which occurred on the PATH train were handled by the local police within the jurisdictions around the PATH train (Jersey City, New York, Newark, etc.). Emergency Services Unit members, who have received specialized training to respond to emergency and rescue operations

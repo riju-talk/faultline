@@ -1,4 +1,4 @@
-"""Metrics (docs/methodology.md). Harness-error runs MUST be excluded before calling (valid runs only)."""
+"""Metrics (docs/experiments.md). Harness-error runs MUST be excluded before calling (valid runs only)."""
 import math
 import random
 import statistics
@@ -107,17 +107,40 @@ def summarize(rows: list[dict]) -> dict:
     return dict(out)
 
 
-def paired_mcnemar(rows: list[dict], agent_a: str, agent_b: str) -> dict:
-    """Paired on (task, condition, seed). b = A pass & B fail; c = A fail & B pass."""
-    idx = {(r["task"], r["condition"], r["seed"]): r["success"] for r in rows if r["agent"] == agent_a}
-    b = c = 0
-    pairs = 0
-    for r in rows:
-        if r["agent"] != agent_b:
-            continue
-        key = (r["task"], r["condition"], r["seed"])
-        if key in idx:
-            pairs += 1
-            b += int(idx[key] and not r["success"])
-            c += int(not idx[key] and r["success"])
-    return {"a": agent_a, "b": agent_b, "pairs": pairs, "a_only": b, "b_only": c, "p": mcnemar_exact(b, c)}
+def _pairs(rows: list[dict], agent_a: str, agent_b: str, outcome: str) -> list[tuple[str, bool, bool]]:
+    """(task, A outcome, B outcome) for runs paired on model, task, condition and seed."""
+    key = lambda r: (r.get("model"), r["task"], r["condition"], r["seed"])  # noqa: E731
+    idx = {key(r): bool(r[outcome]) for r in rows if r["agent"] == agent_a}
+    return [(r["task"], idx[key(r)], bool(r[outcome])) for r in rows if r["agent"] == agent_b and key(r) in idx]
+
+
+def paired_mcnemar(rows: list[dict], agent_a: str, agent_b: str, outcome: str = "success") -> dict:
+    """Exact McNemar on paired runs. a_only = A right and B wrong; b_only = the reverse."""
+    pairs = _pairs(rows, agent_a, agent_b, outcome)
+    b = sum(1 for _, x, y in pairs if x and not y)
+    c = sum(1 for _, x, y in pairs if y and not x)
+    return {"a": agent_a, "b": agent_b, "outcome": outcome, "pairs": len(pairs), "a_only": b, "b_only": c,
+            "p": mcnemar_exact(b, c)}
+
+
+def paired_difference(rows: list[dict], agent_a: str, agent_b: str, outcome: str = "answer_correct",
+                      iters: int = 5_000, seed: int = 0) -> dict:
+    """Accuracy of B minus accuracy of A on paired runs, with a 95% interval from resampling whole tasks.
+    Runs of one task are correlated, so tasks, not runs, are the unit that is resampled."""
+    pairs = _pairs(rows, agent_a, agent_b, outcome)
+    if not pairs:
+        return {"a": agent_a, "b": agent_b, "outcome": outcome, "pairs": 0, "tasks": 0, "diff": None, "ci": None}
+    by_task: dict[str, list[int]] = {}
+    for task, x, y in pairs:
+        by_task.setdefault(task, []).append(int(y) - int(x))
+    tasks = sorted(by_task)
+    diff = sum(sum(v) for v in by_task.values()) / len(pairs)
+    rng = random.Random(seed)
+    draws = []
+    for _ in range(iters):
+        pick = [by_task[tasks[rng.randrange(len(tasks))]] for _ in tasks]
+        n = sum(len(v) for v in pick)
+        draws.append(sum(sum(v) for v in pick) / n)
+    draws.sort()
+    return {"a": agent_a, "b": agent_b, "outcome": outcome, "pairs": len(pairs), "tasks": len(tasks), "diff": diff,
+            "ci": (draws[int(0.025 * iters)], draws[int(0.975 * iters) - 1])}

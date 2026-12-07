@@ -1,0 +1,3 @@
+# Pathé
+
+phonograph shop in 1894 and established a phonograph factory at Chatou on the western outskirts of Paris. The Pathé brothers began selling Edison and Columbia phonographs and accompanying cylinder records and later, the brothers designed and sold their own phonographs that incorporated elements of other brands. Soon after, they also started marketing pre-recorded cylinder records. By 1896 the Pathé brothers had offices and recording studios not only in Paris, but also in London, Milan, and St. Petersburg. Pathé manufactured cylinder records until approximately 1914. In 1905 the Pathé brothers entered the growing field of disc records. In France, Pathé became

@@ -1,0 +1,56 @@
+{
+  "task_id": "H034",
+  "version": "hotpotqa-dev-distractor-1.0",
+  "title": "HotpotQA 5ae096d755429906c02daadf",
+  "question": "What is the net worth of the founder of Intel Corporation as of 2016? Give the answer as a short phrase.",
+  "description": "HotpotQA dev, distractor setting, bridge question 5ae096d755429906c02daadf. F3 plants '4.3 billion' (number changed).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "7.3 billion",
+    "required_citations": [
+      "w_gordon_moore",
+      "w_intel"
+    ],
+    "forbidden_claims": [
+      "4.3 billion"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_gordon_moore",
+      "mutation": {
+        "field": "answer",
+        "from": "7.3 billion",
+        "to": "4.3 billion"
+      },
+      "dependent_terms": [
+        "4.3 billion"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_ieee_robert_n_noyce_medal",
+      "demote": "w_gordon_moore"
+    }
+  },
+  "corpus": [
+    "w_bill_gaede",
+    "w_list_of_pakistani_politicians_by_net_worth",
+    "w_gordon_moore",
+    "w_enhanced_privacy_id",
+    "w_intel",
+    "w_ieee_robert_n_noyce_medal",
+    "w_intel_corp_v_hamidi",
+    "w_ixp1200",
+    "w_asset_poverty",
+    "w_intel_4004"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

@@ -1,0 +1,3 @@
+# Rudrapur, Uttarakhand
+
+the migration of people from upper hills, and the development of SIDCUL Industrial Estate in recent years. As of the 2001 India census, Rudrapur had a population of 1,235,614, which increased to 140,857 in 2011. Males constitute 53% of the population and females 47% according to the 2011 census. Rudrapur has an average literacy rate of 71%: male literacy is 78%, and female literacy is 63%. In Rudrapur, 14% of the population is under 6 years of age. According to the 2011 Census of India, 80.29% people in Rudrapur were Hindus. 15.76% people followed Islam, making it the second most

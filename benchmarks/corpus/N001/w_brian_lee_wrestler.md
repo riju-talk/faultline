@@ -1,0 +1,3 @@
+# Brian Lee (wrestler)
+
+the first wrestler to ever be managed by Tammy Sytch. In 1994, he briefly joined the World Wrestling Federation to perform as an impostor version of The Undertaker. "The Million Dollar Man" Ted DiBiase, who originally introduced The Undertaker into the WWF at Survivor Series 1990, claimed to have found The Undertaker, who disappeared after losing a casket match to Yokozuna at the 1994 Royal Rumble. Shortly after this, Lee began appearing dressed as The Undertaker. DiBiase claimed that he had convinced The Undertaker to come back with his vast amounts of money and made him a member of his

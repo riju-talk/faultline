@@ -1,0 +1,3 @@
+# Pennsylvania Avenue National Historic Site
+
+Alice Paul led the National American Woman Suffrage Association (a women's rights organization and precursor to the League of Women Voters) in a parade up Pennsylvania Avenue in which they demanded the right to vote. The association was the largest and most important organization in the fight for women's suffrage in the United States. The march was a critical event in the successful fight for the right to vote. The women's rights march was strongly opposed by government officials, so when the association won the right to march it set a precedent under which almost any group could march on

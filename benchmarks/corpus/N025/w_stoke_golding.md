@@ -1,0 +1,3 @@
+# Stoke Golding
+
+the rural coronation of Henry VII, the first Tudor monarch. His defeat of King Richard III, last of the Plantagenets, at the Battle of Bosworth marked the end of the Wars of the Roses and heralded the accession to the throne of the Tudor dynasty of three Kings and two Queens. In so doing Stoke Golding claims to be the "Birthplace of the Tudor Dynasty". After Henry Tudor was victorious over Richard III at the Battle of Bosworth, which took place in the healthy marshland known as the Redemore between Stoke Golding, Dadlington, Shenton and Sutton Cheney. Henry's entourage retired

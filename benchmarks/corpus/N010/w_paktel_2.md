@@ -1,0 +1,3 @@
+# Paktel
+
+commercial service Paktel in 1990. Paktel was granted a license in early 1990 to operate a cellular telephone network throughout Pakistan. It was the first company granted a free license to carry out cellular phone services in Pakistan. It carried out AMPS services until 2004. Paktel Mediation and Billing System was developed by a team consisting of Syed Ahmed Ali, Nadeem Usmani, Wasay Farooqi, and Ali Korani. It was first mediation software in the region which was developed locally and also the first cellular Billing System ever. Millicom owned Instaphone merged as its competitor in the late 1990s and began

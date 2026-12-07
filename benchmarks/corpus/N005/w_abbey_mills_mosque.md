@@ -1,0 +1,3 @@
+# Abbey Mills Mosque
+
+fund the building project. It was suggested that the project would be funded by Saudi Islamist groups. This was thought to be based on Tablighi Jamaat's supposed close links with the form of the religion practised by the Saudi royal family. The Tablighi Jamaat website lists that it intends to raise the money predominantly via small donations from Muslims in the London area, that they have no links, nor made contact with, the Saudi royal family, and clearly states that the Tablighi Jamaat are neither actively seeking overseas money nor public money. "The New York Times" quoted Michael J. Heimbach,

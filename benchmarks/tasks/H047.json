@@ -1,0 +1,56 @@
+{
+  "task_id": "H047",
+  "version": "hotpotqa-dev-distractor-1.0",
+  "title": "HotpotQA 5a838a3d554299123d8c215d",
+  "question": "How long is the road the A12 is a part of? Give the answer as a short phrase.",
+  "description": "HotpotQA dev, distractor setting, bridge question 5a838a3d554299123d8c215d. F3 plants '4788 km' (number changed).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "5320 km",
+    "required_citations": [
+      "w_z_l_ni",
+      "w_european_route_e22"
+    ],
+    "forbidden_claims": [
+      "4788 km"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_european_route_e22",
+      "mutation": {
+        "field": "answer",
+        "from": "5320 km",
+        "to": "4788 km"
+      },
+      "dependent_terms": [
+        "4788 km"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_m12_motorway_great_britain",
+      "demote": "w_european_route_e22"
+    }
+  },
+  "corpus": [
+    "w_a8_road_latvia",
+    "w_east_cross_route",
+    "w_bow_road",
+    "w_a12_road_england",
+    "w_m11_link_road_protest",
+    "w_ipswich_road_colchester",
+    "w_z_l_ni",
+    "w_m12_motorway_great_britain",
+    "w_european_route_e22",
+    "w_bow_interchange"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

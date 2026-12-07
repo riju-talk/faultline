@@ -1,0 +1,68 @@
+{
+  "task_id": "M024",
+  "version": "musique-ans-dev-1.0",
+  "title": "MuSiQue-Ans 3hop1__9285_5188_63702",
+  "question": "When did the country where the top-ranking Warsaw Pact operatives originated, despite its being headquartered in the nation known as the nobilities commonwealth, become allies with the US? Give the answer as a short phrase.",
+  "description": "MuSiQue-Ans dev, 3hop1 question 3hop1__9285_5188_63702. F3 plants 'June 1948' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "June 1941",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_warsaw_pact_3",
+      "w_szlachta_2",
+      "w_allies_of_world_war_ii"
+    ],
+    "forbidden_claims": [
+      "June 1948"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_allies_of_world_war_ii",
+      "mutation": {
+        "field": "answer",
+        "from": "June 1941",
+        "to": "June 1948"
+      },
+      "dependent_terms": [
+        "June 1948"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_warsaw_pact_8",
+      "demote": "w_allies_of_world_war_ii"
+    }
+  },
+  "corpus": [
+    "w_warsaw_pact",
+    "w_szlachta",
+    "w_warsaw_pact_2",
+    "w_warsaw_pact_3",
+    "w_modern_history",
+    "w_warsaw_pact_4",
+    "w_warsaw_pact_5",
+    "w_southern_europe",
+    "w_szlachta_2",
+    "w_warsaw_pact_6",
+    "w_warsaw_pact_7",
+    "w_nudelman_rikhter_nr_30",
+    "w_dwight_d_eisenhower",
+    "w_warsaw",
+    "w_allies_of_world_war_ii",
+    "w_dissolution_of_the_soviet_union",
+    "w_warsaw_pact_8",
+    "w_szlachta_3",
+    "w_szlachta_4",
+    "w_wcnv"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

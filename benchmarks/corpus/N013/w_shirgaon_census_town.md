@@ -1,0 +1,3 @@
+# Shirgaon Census Town
+
+male literacy rate was 93.36 percent and the female literacy rate was 82.55 percent. Shirgaon Census Town Shirgaon Census Town is a Census Town situated at Palghar district of the State of Maharashtra, India. The total geographical area of Shirgaon census town is 8 square kilometers which makes it the 3rd biggest census town by area in the Palghar district. The total has a population of 5,971 people out of which 3,097 are males and 2,874 are females. The Average Sex Ratio of Shirgaon is 928. According to the 2011 Indian Census The total literacy rate of Shirgaon is 88.18

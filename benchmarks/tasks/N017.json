@@ -1,0 +1,56 @@
+{
+  "task_id": "N017",
+  "version": "nq-dev-dpr-1.0",
+  "title": "Natural Questions 5476",
+  "question": "When was the channel tunnel first thought of? Give the answer as a short phrase.",
+  "description": "Natural Questions dev, single-hop question 5476. F3 plants 'as early as 1804' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "as early as 1802",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_channel_tunnel"
+    ],
+    "forbidden_claims": [
+      "as early as 1804"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_channel_tunnel",
+      "mutation": {
+        "field": "answer",
+        "from": "as early as 1802",
+        "to": "as early as 1804"
+      },
+      "dependent_terms": [
+        "as early as 1804"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_great_central_main_line",
+      "demote": "w_channel_tunnel"
+    }
+  },
+  "corpus": [
+    "w_channel_tunnel",
+    "w_great_central_main_line",
+    "w_2008_channel_tunnel_fire",
+    "w_channel_tunnel_2",
+    "w_british_isles",
+    "w_shakespeare_cliff_halt_railway_station",
+    "w_backwards_tunnel",
+    "w_tunnel_problem",
+    "w_washburn_tunnel",
+    "w_aime_thome_de_gamond"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

@@ -1,0 +1,3 @@
+# New York City Department of Correction
+
+Department of Correction headquarters has now moved to the Bulova building in the northern section of Jackson Heights, Queens, minutes from Rikers Island. The agency is headed by the Correction Commissioner, who is chosen and appointed by the Mayor of New York City. The New York City Department of Correction was first founded as a separate entity in New York City in 1895 after a split from the Department of Public Charities and Correction. Roosevelt Island, then called Blackwell's Island, was the main penal institution under the jurisdiction of the DOC until the 1930s when it was closed. The penal

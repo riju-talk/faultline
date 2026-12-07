@@ -1,0 +1,3 @@
+# Hey Jude (Beatles album)
+
+Hey Jude (Beatles album) Hey Jude (original title: The Beatles Again) is a 1970 collection of non-album singles and B-sides by the Beatles. It included "I Should Have Known Better" and "Can't Buy Me Love", two singles released by Capitol Records whose only previous American album appearance had been on the "A Hard Day's Night" soundtrack album, which had been released by United Artists Records. The "Hey Jude" LP had been out of print since the late 1980s, although it remained available on cassette during the 1990s. The album was issued on CD for the first time in 2014, as

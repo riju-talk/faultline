@@ -1,0 +1,3 @@
+# Chinese clothing
+
+Chinese clothing Chinese clothing is ancient and modern as it has varied by region and time, and is recorded by the artifacts and arts of Chinese culture. Chinese clothing has been shaped through its dynastic traditions as well as foreign influences. Chinese clothing showcases the traditional fashion sensibilities of Chinese culture traditions and forms one of the major cultural facets of Chinese civilization. Hanfu () or traditional Han clothing comprises all traditional clothing classifications of the Han Chinese with a recorded history of more than three millennia until the end of the Ming Dynasty. Depending on one's status in society,

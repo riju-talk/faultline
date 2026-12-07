@@ -1,0 +1,3 @@
+# Plug-in hybrid
+
+610 million miles (976 million km) logged by its electrified vehicles through its telematics system, that drivers of these vehicles run an average of annually on their vehicles, with about half of those miles operating in all-electric mode. A break down of these figures show an average daily commute of for Ford Energi plug-in hybrid drivers. Ford notes that with the enhanced electric range of the 2017 model year model, the average Fusion Energi commuter could go the entire day using no gasoline, if the car is fully charged both, before leaving for work and before leaving for home. According

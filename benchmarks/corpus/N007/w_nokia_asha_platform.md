@@ -1,0 +1,3 @@
+# Nokia Asha platform
+
+Nokia Asha platform The Nokia Asha platform is a mobile operating system (OS) and computing platform designed for low-end borderline smartphones, based on software from Smarterphone which was acquired by Nokia. The platform inherits UI similarities mostly from MeeGo "Harmattan", and replaces Series 40 on Nokia's low-end devices. The user interface design team was headed by Peter Skillman, who had worked previously on webOS and the design of MeeGo for the Nokia N9. It is the successor to the Meltemi project which Nokia was developing as a Linux platform to replace Series 40, but was cancelled in July 2012. The

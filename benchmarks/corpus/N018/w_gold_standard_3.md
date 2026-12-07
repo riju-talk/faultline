@@ -1,0 +1,3 @@
+# Gold standard
+
+a system, when exchange rates rise above or fall below the fixed mint rate by more than the cost of shipping gold, inflows or outflows occur until rates return to the official level. International gold standards often limit which entities have the right to redeem currency for gold. A return to the gold standard was considered by the US Gold Commission back in 1982, but found only minority support. In 2001 Malaysian Prime Minister Mahathir bin Mohamad proposed a new currency that would be used initially for international trade among Muslim nations, using the Islamic gold dinar, defined as 4.25

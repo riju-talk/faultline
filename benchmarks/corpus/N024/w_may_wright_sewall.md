@@ -1,0 +1,3 @@
+# May Wright Sewall
+
+movement in March 1878, when she was among the nine women and one man who secretly met to discuss formation of the Indianapolis Equal Suffrage Society. Sewall's work with this group brought her national recognition in women's movement, most notably her affiliation with the National Woman Suffrage Association}. Sewall became involved in the state fight for women's right to vote in 1880, when the Indianapolis suffragists lobbied the Indiana General Assembly to pass a bill that would give Indiana women the right to vote on an equal basis with men. The suffrage supporters, including Sewall, were successful in getting the

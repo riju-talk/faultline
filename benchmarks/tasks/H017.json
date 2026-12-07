@@ -1,0 +1,56 @@
+{
+  "task_id": "H017",
+  "version": "hotpotqa-dev-distractor-1.0",
+  "title": "HotpotQA 5a7aa5e75542992d025e66d9",
+  "question": "Ho Iat Seng  is a member of a legislative assembly that has how many members ? Give the answer as a short phrase.",
+  "description": "HotpotQA dev, distractor setting, bridge question 5a7aa5e75542992d025e66d9. F3 plants '30-member' (number changed).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "33-member",
+    "required_citations": [
+      "w_legislative_assembly_of_macau",
+      "w_ho_iat_seng"
+    ],
+    "forbidden_claims": [
+      "30-member"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_legislative_assembly_of_macau",
+      "mutation": {
+        "field": "answer",
+        "from": "33-member",
+        "to": "30-member"
+      },
+      "dependent_terms": [
+        "30-member"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_ho_teng_iat",
+      "demote": "w_legislative_assembly_of_macau"
+    }
+  },
+  "corpus": [
+    "w_speaker_of_the_chhattisgarh_legislative_assembly",
+    "w_ho_ion_sang",
+    "w_legislative_assembly_of_macau",
+    "w_durai_ramasamy",
+    "w_australian_labor_party_new_south_wales_branch",
+    "w_s_t_adityan",
+    "w_ho_iat_seng",
+    "w_women_in_the_victorian_legislative_assembly",
+    "w_executive_council_of_alberta",
+    "w_ho_teng_iat"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

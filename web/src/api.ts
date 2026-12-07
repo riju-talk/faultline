@@ -5,6 +5,7 @@ export type RunRow = {
   status: string; success: boolean | null; label: string | null; confirmed: boolean | null; trace?: boolean;
   outcome?: "correct" | "wrong" | "malformed" | "no_answer" | null; tokens?: number | null; tool_calls?: number | null;
   steps?: number | null; wall?: number | null; format_errors?: number | null;
+  em?: boolean | null; f1?: number | null; format_valid?: boolean | null;
 };
 export type Ev = { seq: number; type: string; payload: Record<string, any> };
 export type RunDetail = RunRow & {
@@ -14,6 +15,8 @@ export type RunDetail = RunRow & {
 export type ExperimentRow = {
   id: string; name: string; suite: string; status: string; runs: number; valid: number; passed: number;
   synthetic: boolean; model: string; correct?: number;
+  outcomes?: Record<string, number>; mean_f1?: number | null; format_valid?: number | null;
+  median_tokens?: number | null; median_wall?: number | null; tool_calls?: number;
 };
 export type Cell = {
   n: number; c: number; pass1: number | null; wilson: [number, number]; pass_hat_k: Record<string, number | null>;

@@ -1,0 +1,3 @@
+# David Levy (inventor)
+
+California and lived in Cambridge, Massachusetts , for many years, but as of 2010 has been a resident of Berkeley, California. In 1989, he started his first company TH Inc., without venture capital to license his own patents. In 1999, Levy started a company called Digit Wireless , with the help of angel investors and venture capital, ultimately raising $21 million. Digit Wireless was started with the purpose of developing Levy's Fastap keypad technology for cell phones/PDA devices. As of 2007, there were three Fastap-enabled cell phones introduced in North America—two in Canada and one in the United States. In

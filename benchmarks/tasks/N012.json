@@ -1,0 +1,56 @@
+{
+  "task_id": "N012",
+  "version": "nq-dev-dpr-1.0",
+  "title": "Natural Questions 4750",
+  "question": "Average salary of a person in the united states? Give the answer as a short phrase.",
+  "description": "Natural Questions dev, single-hop question 4750. F3 plants '$27,990' (number changed).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "$31,099",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_personal_income_in_the_united_states"
+    ],
+    "forbidden_claims": [
+      "$27,990"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_personal_income_in_the_united_states",
+      "mutation": {
+        "field": "answer",
+        "from": "$31,099",
+        "to": "$27,990"
+      },
+      "dependent_terms": [
+        "$27,990"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_social_security_united_states",
+      "demote": "w_personal_income_in_the_united_states"
+    }
+  },
+  "corpus": [
+    "w_personal_income_in_the_united_states",
+    "w_women_in_the_united_states",
+    "w_social_security_united_states",
+    "w_paralegal",
+    "w_credit_assistant",
+    "w_credit_assistant_2",
+    "w_women_s_soccer_in_the_united_states",
+    "w_university_of_the_pacific_united_states",
+    "w_salary_survey",
+    "w_major_professional_sports_leagues_in_the_united_"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

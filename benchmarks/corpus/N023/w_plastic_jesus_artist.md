@@ -1,0 +1,3 @@
+# Plastic Jesus (artist)
+
+in Hollywood, made an even greater impact since actor Philip Seymour Hoffman has recently died from a heroin overdose. With this piece, as well as the Oscar snorting cocaine he installed the following year, Plastic Jesus focuses a spotlight on drug abuse within the entertainment industry. In 2016, Plastic Jesus installed his first female Oscar, a golden stripper referencing the objectification of women in Hollywood; in 2017, it was the rapper Kanye West re-imagined as a golden, crucified Jesus. In 2018, Plastic Jesus created a lifesize, golden statue of Harvey Weinstein in a bathrobe on a casting couch with an

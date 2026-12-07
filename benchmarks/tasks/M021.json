@@ -1,0 +1,67 @@
+{
+  "task_id": "M021",
+  "version": "musique-ans-dev-1.0",
+  "title": "MuSiQue-Ans 2hop__6827_75783",
+  "question": "When was countrywide bought by the company that bought FleetBoston Financial? Give the answer as a short phrase.",
+  "description": "MuSiQue-Ans dev, 2hop question 2hop__6827_75783. F3 plants 'July 1, 2005' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "July 1, 2008",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_bank_of_america_home_loans",
+      "w_boston"
+    ],
+    "forbidden_claims": [
+      "July 1, 2005"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_bank_of_america_home_loans",
+      "mutation": {
+        "field": "answer",
+        "from": "July 1, 2008",
+        "to": "July 1, 2005"
+      },
+      "dependent_terms": [
+        "July 1, 2005"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_the_ritz_carlton_hotel_company",
+      "demote": "w_bank_of_america_home_loans"
+    }
+  },
+  "corpus": [
+    "w_the_horse_that_bud_bought",
+    "w_bank_of_america_home_loans",
+    "w_litton_industries",
+    "w_khwaja_abdul_ghani",
+    "w_ariyana_gostar_kish_f_c",
+    "w_jofa",
+    "w_bank_of_america_home_loans_2",
+    "w_tantalizingly_hot",
+    "w_live_in_the_uk_2008",
+    "w_wilton_candy_kitchen",
+    "w_bank_of_america",
+    "w_wences_casares",
+    "w_boston",
+    "w_the_ritz_carlton_hotel_company",
+    "w_tanzania",
+    "w_pizzaexpress",
+    "w_hotel_dajti",
+    "w_cinematronics",
+    "w_kennedy_compound",
+    "w_unavoidable_girl"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

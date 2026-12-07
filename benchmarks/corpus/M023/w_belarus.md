@@ -1,0 +1,3 @@
+# Belarus
+
+Belarusian literature began with 11th- to 13th-century religious scripture, such as the 12th-century poetry of Cyril of Turaw.By the 16th century, Polotsk resident Francysk Skaryna translated the Bible into Belarusian. It was published in Prague and Vilnius sometime between 1517 and 1525, making it the first book printed in Belarus or anywhere in Eastern Europe. The modern era of Belarusian literature began in the late 19th century; one prominent writer was Yanka Kupala. Many Belarusian writers of the time, such as Uładzimir Žyłka, Kazimir Svayak, Yakub Kolas, Źmitrok Biadula, and Maksim Haretski, wrote for Nasha Niva, a Belarusian-language paper published that was previously published in Vilnius but now is published in Minsk.

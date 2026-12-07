@@ -1,0 +1,3 @@
+# Aluminum Model Toys
+
+brand by brand. Early on, AMT chassis were often made of metal, but later, they were usually a single piece of plastic with lower engine, exhaust and suspension details molded in a single piece with metal axles fitted through holes in the sides of the plastic. Normally, on the chassis, there were no operating suspension parts. Wheels were one-piece plastic pressed onto the axles. With parts typically "melted" together, forming a permanent bond, promotional models were much more durable than their counterpart assembled kits. Of course, promotionals were simpler and had fewer parts than kits which were a later marketing

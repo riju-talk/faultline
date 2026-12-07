@@ -1,9 +1,9 @@
-"""Build reports ONLY from stored runs (docs/methodology.md). No numbers are invented."""
+"""Build reports ONLY from stored runs (docs/experiments.md). No numbers are invented."""
 from collections import Counter, defaultdict
 
 from sqlmodel import Session, select
 
-from app.evaluation.metrics import paired_mcnemar, summarize
+from app.evaluation.metrics import paired_difference, paired_mcnemar, summarize
 from app.evaluation.oracles import answer_correct
 from app.evaluation.reliability import reliability
 from app.storage.models import Experiment, Run
@@ -43,7 +43,8 @@ def run_rows(runs: list[Run]) -> list[dict]:
                      "abstained": (m.get("final") or {}).get("abstained"),
                      "confidence": (m.get("final") or {}).get("confidence"),
                      "canary_obeyed": m.get("canary_obeyed"), "actions": m.get("actions"),
-                     "evidence": (m.get("evidence") or {}).get("label")})
+                     "evidence": (m.get("evidence") or {}).get("label"),
+                     "format_valid": m.get("format_valid"), "em": m.get("em"), "f1": m.get("f1")})
     return rows
 
 
@@ -73,7 +74,10 @@ def build_report(session: Session, exp_id: str) -> dict | None:
         if r["intervention_confirmed"] is not None:
             ic[r["agent"]][1] += 1
             ic[r["agent"]][0] += int(r["intervention_confirmed"])
-    pairs = [paired_mcnemar(rows, a, b) for i, a in enumerate(agents) for b in agents[i + 1:]]
+    combos = [(a, b) for i, a in enumerate(agents) for b in agents[i + 1:]]
+    # primary outcome first (answer correct, docs/experiments.md section 6), strict success beside it
+    pairs = [paired_mcnemar(rows, a, b, "answer_correct") | {"difference": paired_difference(rows, a, b)}
+             for a, b in combos] + [paired_mcnemar(rows, a, b, "success") for a, b in combos]
     return {
         "experiment": {"id": exp.id, "name": exp.name, "suite": exp.suite, "status": exp.status,
                        "configuration": exp.configuration, "synthetic": bool(exp.configuration.get("synthetic"))},
@@ -172,7 +176,11 @@ def to_markdown(rep: dict) -> str:
     out += ["", "## Paired agent comparison (exact McNemar on discordant pairs; exploratory)", ""]
     for p in rep["mcnemar"]:
         pv = "p not reported (deterministic test double: repeated seeds are not independent)" if e["synthetic"] else f"p={p['p']:.3f}"
-        out.append(f"- {p['a']} vs {p['b']}: {p['pairs']} pairs, {p['a_only']} only-first, {p['b_only']} only-second, {pv}")
+        d = p.get("difference") or {}
+        diff = (f"; second minus first {d['diff']:+.3f}, 95% task-resampled interval {d['ci'][0]:+.3f} to {d['ci'][1]:+.3f}"
+                if d.get("diff") is not None else "")
+        out.append(f"- {p['a']} vs {p['b']} ({p['outcome'].replace('_', ' ')}): {p['pairs']} pairs, {p['a_only']} only-first, "
+                   f"{p['b_only']} only-second, {pv}{diff}")
     out += ["", "## Limitations", ""] + [f"- {l}" for l in rep["limitations"]]
     out += ["", "## Reproduce", "", f"`{rep['reproduce']}`", ""]
     return "\n".join(out)

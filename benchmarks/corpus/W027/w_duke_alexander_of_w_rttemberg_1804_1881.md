@@ -1,0 +1,3 @@
+# Duke Alexander of Württemberg (1804–1881)
+
+Duke Alexander of Württemberg( 20 December 1804 – 28 October 1881) was a member of the dynasty which ruled the German kingdom of Württemberg. To marry a daughter of the French king he agreed that their children would be raised in their mother's faith, thereby becoming ancestor of the Roman Catholic branch of his family.

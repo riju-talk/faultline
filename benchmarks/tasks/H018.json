@@ -1,0 +1,56 @@
+{
+  "task_id": "H018",
+  "version": "hotpotqa-dev-distractor-1.0",
+  "title": "HotpotQA 5ab8756755429934fafe6dd3",
+  "question": "When was the American writer of the a series of four vampire-themed fantasy romance novels born? Give the answer as a short phrase.",
+  "description": "HotpotQA dev, distractor setting, bridge question 5ab8756755429934fafe6dd3. F3 plants 'December 24, 1968' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "December 24, 1973",
+    "required_citations": [
+      "w_stephenie_meyer",
+      "w_twilight_novel_series"
+    ],
+    "forbidden_claims": [
+      "December 24, 1968"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_stephenie_meyer",
+      "mutation": {
+        "field": "answer",
+        "from": "December 24, 1973",
+        "to": "December 24, 1968"
+      },
+      "dependent_terms": [
+        "December 24, 1968"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_the_dark_heroine",
+      "demote": "w_stephenie_meyer"
+    }
+  },
+  "corpus": [
+    "w_eilis_flynn",
+    "w_house_of_night",
+    "w_jane_feather",
+    "w_the_dark_heroine",
+    "w_harper_allen",
+    "w_night_huntress",
+    "w_sarah_maclean",
+    "w_tagalog_pocketbooks",
+    "w_stephenie_meyer",
+    "w_twilight_novel_series"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

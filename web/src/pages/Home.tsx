@@ -1,6 +1,7 @@
 import { CONDITIONS, Experiment, ExperimentRow, pct, RunRow, useData } from "../api";
 import { Chip, labelTone, Loading, Meta, Synthetic, Verdict } from "../ui";
-import { GateBars } from "../viz";
+import { CREDITS } from "../credits";
+import { ExperimentStack, GateBars } from "../viz";
 
 const FEATURED = [
   ["T06", "baseline_react", "F3", "A value is silently corrupted", "The search result says 409 instead of 402. The baseline repeats it."],
@@ -26,6 +27,13 @@ function pick(runs: RunRow[]) {
   }).slice(0, 4);
 }
 
+function bars(exps: ExperimentRow[]) {
+  return exps.map((e) => ({
+    id: e.id, label: e.model.split("/").pop() ?? e.model, c: e.correct ?? 0, n: e.valid,
+    value: e.valid ? (e.correct ?? 0) / e.valid : 0,
+  })).sort((a, b) => b.value - a.value);
+}
+
 export function Home() {
   const index = useData<{ experiments: ExperimentRow[] }>("data/index.json");
   const latest = index.data?.experiments[0];
@@ -41,14 +49,31 @@ export function Home() {
   });
 
   const real = index.data.experiments.filter((e) => !e.synthetic);
+  const studyGate = real.filter((e) => e.name.startsWith("gate-hotpot-"));
+  const oldGate = real.filter((e) => e.name.startsWith("gate-v2-"));
+  const study = real.filter((e) => e.name.startsWith("study-"));
+  const passed = studyGate.filter((e) => e.valid && (e.correct ?? 0) / e.valid >= 0.4);
+  const group = (e: ExperimentRow) => e.name.startsWith("study-") ? "study run" : e.name.startsWith("gate-hotpot-") ? "study gate" : e.name.startsWith("gate-v2-") ? "tutorial gate (superseded)" : e.name;
+  const valid = real.reduce((n, e) => n + e.valid, 0);
+  const correct = real.reduce((n, e) => n + (e.correct ?? 0), 0);
+  const weighted = (k: "mean_f1" | "format_valid", es: ExperimentRow[]) => {
+    const w = es.filter((e) => e[k] != null);
+    const n = w.reduce((s, e) => s + e.valid, 0);
+    return n ? w.reduce((s, e) => s + (e[k] ?? 0) * e.valid, 0) / n : null;
+  };
+  const med = (k: "median_tokens" | "median_wall") => {
+    const v = real.map((e) => e[k]).filter((x): x is number => x != null).sort((a, b) => a - b);
+    return v.length ? v[Math.floor(v.length / 2)] : null;
+  };
+  const f1 = weighted("mean_f1", real), fmt = weighted("format_valid", real), tok = med("median_tokens"), sec = med("median_wall");
   return (
     <>
       {latest?.synthetic && <Synthetic />}
       {latest && !latest.synthetic && (
         <div className="banner real" role="note">
-          {real.every((e) => e.name.startsWith("gate-"))
-            ? <>Real model runs: the clean gate for {real.length} model{real.length > 1 ? "s" : ""} (no faults, baseline agent). Each must answer at least 40% of clean runs correctly before fault effects are measured; {real.filter((e) => e.valid && (e.correct ?? 0) / e.valid >= 0.4).length} of {real.length} have. The fault study has not run yet.</>
-            : <>Real model runs ({real.length} experiment{real.length > 1 ? "s" : ""}). Small benchmark: exploratory, and string-matching oracles can misjudge an answer.</>}
+          {study.length
+            ? <>Study results: {study.length} model{study.length > 1 ? "s" : ""}, 150 questions from four datasets, five conditions, three agents. Exploratory beyond the three pre-registered hypotheses.</>
+            : <>Real runs only. Study gate: {passed.length} of {studyGate.length} model{studyGate.length === 1 ? "" : "s"} gated so far clear the 40% bar on the 60 study questions. The fault study has not run yet.</>}
         </div>
       )}
       <section className="hero">
@@ -64,26 +89,40 @@ export function Home() {
           </div>
         )}
       </section>
-      {real.some((e) => e.name.startsWith("gate-")) && (
+      {latest && (
+        <Meta big items={[
+          ["Real runs", valid.toLocaleString()],
+          ["Answered correctly", valid ? `${Math.round((correct / valid) * 100)}%` : "–"],
+          ["Mean F1 (study set)", f1 == null ? "–" : f1.toFixed(2)],
+          ["Valid answer format", fmt == null ? "–" : `${Math.round(fmt * 100)}%`],
+          ["Median tokens / run", tok == null ? "–" : Math.round(tok).toLocaleString()],
+          ["Median seconds / run", sec == null ? "–" : sec.toFixed(1)],
+          ["Models in the study", `${passed.length} of ${studyGate.length}`],
+        ]} />
+      )}
+
+      {real.length > 0 && (
         <section className="section">
-          <div className="head"><h2>Clean gate: can each model do the tasks at all?</h2>
-            <span className="dim">No faults, plain agent, 8 tasks × 5 repeats. A model needs 40% correct before fault effects are measured. Click a bar for its runs.</span></div>
-          <GateBars bar={{ at: 0.4, label: "40% bar" }} onPick={(id) => { location.hash = `#/experiment/${id}`; }}
-            rows={real.filter((e) => e.name.startsWith("gate-")).map((e) => ({
-              id: e.id, label: e.model.split("/").pop() ?? e.model, c: e.correct ?? 0, n: e.valid,
-              value: e.valid ? (e.correct ?? 0) / e.valid : 0,
-            })).sort((a, b) => b.value - a.value)} />
+          <div className="head"><h2>Every run at a glance</h2>
+            <span className="dim">{real.length} experiments, {valid.toLocaleString()} runs. Each bar is one experiment; hover a segment for counts, click a bar to open it.</span></div>
+          <ExperimentStack onPick={(id) => { location.hash = `#/experiment/${id}`; }}
+            rows={real.map((e) => ({ id: e.id, label: e.model.split("/").pop() ?? e.model, group: group(e), counts: e.outcomes ?? { correct: e.correct ?? 0 } }))} />
         </section>
       )}
 
-      {latest && (
-        <Meta big items={[
-          ["Models gated", real.length],
-          ["Real runs", real.reduce((n, e) => n + e.runs, 0)],
-          ["Cleared the 40% bar", real.filter((e) => e.valid && (e.correct ?? 0) / e.valid >= 0.4).length],
-          ["Fault types", Object.keys(CONDITIONS).length - 1],
-          ["Agent strategies", new Set(runs.map((r) => r.agent)).size || "–"],
-        ]} />
+      {studyGate.length > 0 && (
+        <section className="section">
+          <div className="head"><h2>Study gate: can each model answer the questions at all?</h2>
+            <span className="dim">No faults, plain agent, 60 HotpotQA questions × 3 repeats, exact match. A model needs 40% to enter the study. Click a bar for its runs.</span></div>
+          <GateBars bar={{ at: 0.4, label: "40% bar" }} onPick={(id) => { location.hash = `#/experiment/${id}`; }} rows={bars(studyGate)} />
+        </section>
+      )}
+      {oldGate.length > 0 && (
+        <section className="section">
+          <div className="head"><h2>Earlier gate on the tutorial tasks (superseded)</h2>
+            <span className="dim">8 hand-written tasks × 5 repeats with strict answer format. Most failures were format errors, which is why the study scores the answer and reports format separately.</span></div>
+          <GateBars bar={{ at: 0.4, label: "40% bar" }} onPick={(id) => { location.hash = `#/experiment/${id}`; }} rows={bars(oldGate)} />
+        </section>
       )}
 
       {featured.length > 0 && (
@@ -130,6 +169,21 @@ export function Home() {
               </tbody>
             </table>
           )}
+        </div>
+      </section>
+
+      <section className="section" id="credits">
+        <div className="head"><h2>References and credits</h2>
+          <span className="dim">Data, models, methods and software this project uses or builds on. Licences as published by each project.</span></div>
+        <div className="credits">
+          {CREDITS.map((g) => (
+            <div key={g.group}>
+              <h3 className="label">{g.group}</h3>
+              <ul>{g.items.map((c) => (
+                <li key={c.name}><a href={c.href} target="_blank" rel="noreferrer">{c.name}</a><span>{c.detail}</span></li>
+              ))}</ul>
+            </div>
+          ))}
         </div>
       </section>
     </>

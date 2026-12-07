@@ -1,0 +1,3 @@
+# Women's soccer in the United States
+
+government-recognized poverty line in the United States and is less than an equivalent Federal minimum wage job of 40 hours per week. Its highest-paid players who lack a national team affiliation face a maximum cap of $39,700 and teams are held to a salary cap of $278,000, while some players join teams under amateur agreements where the players cannot be paid even if they take the field or start the game. This is far less than the NWSL's predecessors, such as the WPS, where the average salary of $32,000 was almost double the NWSL's maximum average salary of $16,850. It

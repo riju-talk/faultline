@@ -1,0 +1,65 @@
+{
+  "task_id": "H001",
+  "version": "hotpotqa-dev-distractor-1.0",
+  "title": "HotpotQA 5adfa570554299025d62a31c",
+  "question": "How many novels are there in series of novels which were adapted for a 2015 BBC TV  series in which Ruby Bentall plays a character called Verity ? Give the answer as a short phrase.",
+  "description": "HotpotQA dev, distractor setting, bridge question 5adfa570554299025d62a31c. F3 plants '11' (number changed).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "12",
+    "required_citations": [
+      "w_poldark",
+      "w_ruby_bentall"
+    ],
+    "forbidden_claims": [
+      "11"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_poldark",
+      "mutation": {
+        "field": "answer",
+        "from": "12",
+        "to": "11"
+      },
+      "dependent_terms": [
+        "11"
+      ],
+      "counter_evidence": [
+        {
+          "doc_id": "w_list_of_high_school_dxd_episodes",
+          "quote": "Produced by TNK, directed by Tetsuya Yanagisawa, and written by Takao Yoshioka, the anime aired on AT-X from January 6, 2012 to March 23, 2012."
+        },
+        {
+          "doc_id": "w_doctor_puppet",
+          "quote": "Created by Alisa Stern in 2012 in her New York apartment, Doctor Puppet consists of a Tumblr blog, an eight episode series of short films featuring the likenesses of the Eleventh Doctor (Matt Smith) and other Doctors and characters from the BBC TV series, other short films with the Twelfth Doctor (Peter Capaldi) and Clara Oswald (Jenna Coleman), three Christmas specials, music videos, behind the scenes documentaries and Google Hangouts with the creative team."
+        }
+      ]
+    },
+    "F4": {
+      "boost": "w_madhu_rye",
+      "demote": "w_poldark"
+    }
+  },
+  "corpus": [
+    "w_pig_bodine",
+    "w_verity_birdwood",
+    "w_list_of_high_school_dxd_episodes",
+    "w_legenden_om_ljusets_rike",
+    "w_madhu_rye",
+    "w_poldark",
+    "w_walter_raymond",
+    "w_damon_dark",
+    "w_ruby_bentall",
+    "w_doctor_puppet"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

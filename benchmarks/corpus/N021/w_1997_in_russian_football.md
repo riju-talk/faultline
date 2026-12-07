@@ -1,0 +1,3 @@
+# 1997 in Russian football
+
+return leg. FC Dynamo Moscow, FC Torpedo-Luzhniki Moscow and FC Lokomotiv Nizhny Novgorod all won their groups, but were knocked out in the semi-finals. Russia national football team came second in their qualification group for the 1998 FIFA World Cup. They lost to Italy in the playoffs for the second-placed teams and did not qualify for the World Cup. Boris Ignatyev was the head coach, with Yuri Syomin assisting throughout and Leonid Pakhomov assisting from the third game on. The next game was officially billed as "Russia All Stars vs. FIFA World XI" and does not count as an official

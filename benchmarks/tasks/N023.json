@@ -1,0 +1,56 @@
+{
+  "task_id": "N023",
+  "version": "nq-dev-dpr-1.0",
+  "title": "Natural Questions 950",
+  "question": "When was the first piece of plastic made? Give the answer as a short phrase.",
+  "description": "Natural Questions dev, single-hop question 950. F3 plants '1858' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "1856",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_plastic"
+    ],
+    "forbidden_claims": [
+      "1858"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_plastic",
+      "mutation": {
+        "field": "answer",
+        "from": "1856",
+        "to": "1858"
+      },
+      "dependent_terms": [
+        "1858"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_rhytidectomy",
+      "demote": "w_plastic"
+    }
+  },
+  "corpus": [
+    "w_plastic",
+    "w_embroidery_hoop",
+    "w_raichle_flexon",
+    "w_vac_u_form",
+    "w_vac_u_form_2",
+    "w_optical_disc_packaging",
+    "w_plastic_jesus_artist",
+    "w_aluminum_model_toys",
+    "w_chess_piece",
+    "w_rhytidectomy"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

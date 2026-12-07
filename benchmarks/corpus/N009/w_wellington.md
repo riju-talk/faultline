@@ -1,0 +1,3 @@
+# Wellington
+
+the Royal New Zealand Ballet, the New Zealand School of Dance and contemporary dance company Footnote. Many of New Zealand's prominent comedians have either come from Wellington or got their start there, such as Ginette McDonald ("Lyn of Tawa"), Raybon Kan, Dai Henwood, Ben Hurley, Steve Wrigley, Guy Williams, the Flight of the Conchords and the satirist John Clarke ("Fred Dagg"). The comedy group Breaking the 5th Wall operated out of Wellington and regularly did shows around the city, performing a mix of sketch comedy and semi-improvised theatre. In 2012 the group disbanded when some of its members moved to

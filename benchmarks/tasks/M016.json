@@ -1,0 +1,67 @@
+{
+  "task_id": "M016",
+  "version": "musique-ans-dev-1.0",
+  "title": "MuSiQue-Ans 2hop__278022_71701",
+  "question": "what year did the Japanese get to city where Wang Yue died and the rest of Guangdong province? Give the answer as a short phrase.",
+  "description": "MuSiQue-Ans dev, 2hop question 2hop__278022_71701. F3 plants 'November 4' (number changed).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "November 5",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_twenty_first_army_japan",
+      "w_death_of_wang_yue"
+    ],
+    "forbidden_claims": [
+      "November 4"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_twenty_first_army_japan",
+      "mutation": {
+        "field": "answer",
+        "from": "November 5",
+        "to": "November 4"
+      },
+      "dependent_terms": [
+        "November 4"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_zou_rong",
+      "demote": "w_twenty_first_army_japan"
+    }
+  },
+  "corpus": [
+    "w_tha_wang_phrao",
+    "w_xinhui_people_s_hospital",
+    "w_mei_river",
+    "w_hourui_station",
+    "w_uss_arizona_memorial",
+    "w_battle_of_weihaiwei",
+    "w_utrecht_sodomy_trials",
+    "w_nanjing",
+    "w_restful_place",
+    "w_pacific_war",
+    "w_twenty_first_army_japan",
+    "w_zou_rong",
+    "w_special_economic_zones_of_china",
+    "w_ming_ming_giant_panda",
+    "w_joe_ah_chan",
+    "w_xingning_basin",
+    "w_death_of_wang_yue",
+    "w_death_note_light_up_the_new_world",
+    "w_wo_hu",
+    "w_sue_ryder"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

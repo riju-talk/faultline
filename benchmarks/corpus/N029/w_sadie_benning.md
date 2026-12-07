@@ -1,0 +1,3 @@
+# Sadie Benning
+
+PixelVision, which was a Christmas gift from her father, the experimental filmmaker James Benning. At first, she was standoffish to the PixelVision camera which recorded pixelated, black and white video images onto standard audio cassettes. Benning is quoted as saying, "I thought, 'This is a piece of shit. It's black-and-white. It's for kids. He'd told me I was getting this surprise. I was expecting a camcorder." Her first mysterious video was in a film festival when still a teenager. The majority of Benning's shorts combined performance, experimental narrative, handwriting, and cut-up music to explore, among other subjects, gender and sexuality.

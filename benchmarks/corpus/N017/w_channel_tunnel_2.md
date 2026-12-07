@@ -1,0 +1,3 @@
+# Channel Tunnel
+
+reading of the Channel Tunnel Bill took place in the House of Commons, and was carried by 94 votes to 22. The Channel Tunnel Act gained Royal assent and passed into law in July. Parliamentary support for the project came partly from provincial members of Parliament on the basis of promises of regional Eurostar through train services that never materialised; the promises were repeated in 1996 when the contract for construction of the Channel Tunnel Rail Link was awarded. The tunnel is a build-own-operate-transfer (BOOT) project with a concession.<ref name="Flyvbjerg p. 96/97">Flyvbjerg et al. pp. 96–97</ref> TML would design and

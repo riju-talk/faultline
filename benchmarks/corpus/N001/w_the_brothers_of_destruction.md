@@ -1,0 +1,3 @@
+# The Brothers of Destruction
+
+with Kane and X-Pac. The Undertaker eventually was injured in the fall of 1999, with Kane going his own way again. They reunited again in the summer of 2000; at this time, Undertaker had taken on the "American Badass" biker persona instead of the satanic character he had portrayed previously. They challenged Tag Team Champions Edge and Christian for the tag titles on an episode of "Raw is War", but they were disqualified, so they didn't win the titles. On the August 14 episode of "Raw is War", Undertaker faced Chris Benoit in a match, where Kane turned on Undertaker

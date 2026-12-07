@@ -1,0 +1,56 @@
+{
+  "task_id": "H008",
+  "version": "hotpotqa-dev-distractor-1.0",
+  "title": "HotpotQA 5a7cb8bc554299452d57b9be",
+  "question": "What is the capacity of the stadium that is the home ground of the Lahore Eagles? Give the answer as a short phrase.",
+  "description": "HotpotQA dev, distractor setting, bridge question 5a7cb8bc554299452d57b9be. F3 plants '18,900' (number changed).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "27,000",
+    "required_citations": [
+      "w_gaddafi_stadium",
+      "w_lahore_eagles"
+    ],
+    "forbidden_claims": [
+      "18,900"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_gaddafi_stadium",
+      "mutation": {
+        "field": "answer",
+        "from": "27,000",
+        "to": "18,900"
+      },
+      "dependent_terms": [
+        "18,900"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_subiaco_oval",
+      "demote": "w_gaddafi_stadium"
+    }
+  },
+  "corpus": [
+    "w_khurram_shehzad",
+    "w_azhar_ali",
+    "w_lahore_lions",
+    "w_ullevaal_stadion",
+    "w_mohammad_naeem_cricketer_born_1991",
+    "w_gaddafi_stadium",
+    "w_aamer_iqbal_cricketer_born_1990",
+    "w_imran_ali_cricketer_born_1985",
+    "w_subiaco_oval",
+    "w_lahore_eagles"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

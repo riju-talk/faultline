@@ -1,0 +1,69 @@
+{
+  "task_id": "H039",
+  "version": "hotpotqa-dev-distractor-1.0",
+  "title": "HotpotQA 5ae5d82f554299546bf82f9a",
+  "question": "How many periods in office were held by the British Prime Minister who led the \"Who? Who?\" ministry? Give the answer as a short phrase.",
+  "description": "HotpotQA dev, distractor setting, bridge question 5ae5d82f554299546bf82f9a. F3 plants '1' (number changed).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "3",
+    "required_citations": [
+      "w_who_who_ministry",
+      "w_edward_smith_stanley_14th_earl_of_derby"
+    ],
+    "forbidden_claims": [
+      "1"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_edward_smith_stanley_14th_earl_of_derby",
+      "mutation": {
+        "field": "answer",
+        "from": "3",
+        "to": "1"
+      },
+      "dependent_terms": [
+        "1"
+      ],
+      "counter_evidence": [
+        {
+          "doc_id": "w_home_office_under_theresa_may",
+          "quote": "She held the post until she succeeded Cameron as prime minister on 13 July 2016."
+        },
+        {
+          "doc_id": "w_abd_allah_siraj",
+          "quote": "He then migrated to the Jordan, where under Emir Abd Allah he served as Prime Minister from 1931 to 1933 while simultaneously holding the portfolios of Finance and the Interior Ministry, as well as the office of Chief Justice."
+        },
+        {
+          "doc_id": "w_telavi_ministry",
+          "quote": "The Telavi Ministry was the 13th ministry of the Government of Tuvalu, led by Prime Minister Willy Telavi."
+        }
+      ]
+    },
+    "F4": {
+      "boost": "w_home_office_under_theresa_may",
+      "demote": "w_edward_smith_stanley_14th_earl_of_derby"
+    }
+  },
+  "corpus": [
+    "w_prime_minister_s_department_malaysia",
+    "w_prime_minister_s_official_spokesperson",
+    "w_home_office_under_theresa_may",
+    "w_abd_allah_siraj",
+    "w_duale_adan_mohamed",
+    "w_who_who_ministry",
+    "w_swedish_governmental_line_of_succession",
+    "w_telavi_ministry",
+    "w_edward_smith_stanley_14th_earl_of_derby",
+    "w_prime_minister_s_office_israel"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

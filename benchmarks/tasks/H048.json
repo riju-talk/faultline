@@ -1,0 +1,56 @@
+{
+  "task_id": "H048",
+  "version": "hotpotqa-dev-distractor-1.0",
+  "title": "HotpotQA 5a72d3525542991f9a20c5ab",
+  "question": "What was the founding year of the county where Weber's Store is located? Give the answer as a short phrase.",
+  "description": "HotpotQA dev, distractor setting, bridge question 5a72d3525542991f9a20c5ab. F3 plants '1912' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "1905",
+    "required_citations": [
+      "w_sanders_county_montana",
+      "w_weber_s_store"
+    ],
+    "forbidden_claims": [
+      "1912"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_sanders_county_montana",
+      "mutation": {
+        "field": "answer",
+        "from": "1905",
+        "to": "1912"
+      },
+      "dependent_terms": [
+        "1912"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_stavanger",
+      "demote": "w_sanders_county_montana"
+    }
+  },
+  "corpus": [
+    "w_karaj_payam_noor_university",
+    "w_louaize_club",
+    "w_diocesan_native_female_training_school",
+    "w_sanders_county_montana",
+    "w_gufo_temple",
+    "w_muscular_dystrophy_canada",
+    "w_symphony_of_southeast_texas",
+    "w_stavanger",
+    "w_skultuna_m_ssingsbruk",
+    "w_weber_s_store"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

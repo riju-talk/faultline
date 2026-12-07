@@ -1,0 +1,56 @@
+{
+  "task_id": "N008",
+  "version": "nq-dev-dpr-1.0",
+  "title": "Natural Questions 1637",
+  "question": "When did the records take over the production of the phonographs? Give the answer as a short phrase.",
+  "description": "Natural Questions dev, single-hop question 1637. F3 plants '1888' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "1881",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_phonograph"
+    ],
+    "forbidden_claims": [
+      "1888"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_phonograph",
+      "mutation": {
+        "field": "answer",
+        "from": "1881",
+        "to": "1888"
+      },
+      "dependent_terms": [
+        "1888"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_dictation_machine",
+      "demote": "w_phonograph"
+    }
+  },
+  "corpus": [
+    "w_phonograph",
+    "w_puritan_records",
+    "w_phonograph_cylinder",
+    "w_dictation_machine",
+    "w_pathe_records",
+    "w_edison_bell",
+    "w_gennett_records",
+    "w_production_of_phonograph_records",
+    "w_pathe_records_2",
+    "w_pathe"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

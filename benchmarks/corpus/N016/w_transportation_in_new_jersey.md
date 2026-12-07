@@ -1,0 +1,3 @@
+# Transportation in New Jersey
+
+Numerous other small companies and owner-operators provide jitney bus service along major bus corridors in Hudson County. The Port Authority of New York and New Jersey operates the Port Authority Trans-Hudson (PATH), linking the New Jersey cities of Newark, Harrison, Jersey City and Hoboken to Manhattan. Opened in 1908 as the Hudson and Manhattan Railroad, PATH has been operated by PANYNJ since 1962. PATH has 13 stations and spans of route mileage (not including track overlap). PATH operates 24 hours a day, seven days a week. During normal hours, PATH operates four train services, using three terminals in New Jersey

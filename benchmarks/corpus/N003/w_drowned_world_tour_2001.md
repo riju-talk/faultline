@@ -1,0 +1,3 @@
+# Drowned World Tour 2001
+
+fifth number-one release on the "Billboard" Top Music Videos chart, and achieved platinum certification there, as well as Australia, Brazil, France, and the United Kingdom. The Drowned World Tour was the fifth concert tour by Madonna. It supported her seventh and eighth studio albums "Ray of Light" and "Music" respectively, and visited Europe and North America. It was also her first tour in eight years, following The Girlie Show World Tour in 1993. The tour was supposed to start in 1999, but was delayed until 2001 as Madonna gave birth to her son Rocco, got married to Guy Ritchie, was

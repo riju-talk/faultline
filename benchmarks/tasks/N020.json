@@ -1,0 +1,56 @@
+{
+  "task_id": "N020",
+  "version": "nq-dev-dpr-1.0",
+  "title": "Natural Questions 4832",
+  "question": "What is the gestation period of a human being? Give the answer as a short phrase.",
+  "description": "Natural Questions dev, single-hop question 4832. F3 plants 'about 48 weeks' (number changed).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "about 40 weeks",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_gestation"
+    ],
+    "forbidden_claims": [
+      "about 48 weeks"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_gestation",
+      "mutation": {
+        "field": "answer",
+        "from": "about 40 weeks",
+        "to": "about 48 weeks"
+      },
+      "dependent_terms": [
+        "about 48 weeks"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_tzolk_in",
+      "demote": "w_gestation"
+    }
+  },
+  "corpus": [
+    "w_gestation",
+    "w_gestation_2",
+    "w_hypophyseal_portal_system",
+    "w_gestation_3",
+    "w_tzolk_in",
+    "w_obstetrical_dilemma",
+    "w_mole_animal",
+    "w_pe_re_david_s_deer",
+    "w_technological_transitions",
+    "w_serer_creation_myth"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

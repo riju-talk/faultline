@@ -1,0 +1,3 @@
+# Lee Gordon (promoter)
+
+Lee Gordon went out into the audience and was approached by a girl who asked to know when they were supposed to start chanting, and Gordon, who was having none of it, again retaliated by locking O'Keefe in his dressing room. During 1960 Gordon went to Sydney radio station 2UE to record radio advertisements for the upcoming Everly Brothers Big Show tour, which local DJ Graham "Spider" Webb had been hired to read. As the session progressed, the young staff panel operator expressed his displeasure with the rather staid presentation, and when challenged by Gordon, he proposed adding music 'stings'

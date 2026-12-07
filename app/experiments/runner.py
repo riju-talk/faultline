@@ -9,14 +9,13 @@ import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from pydantic import ValidationError
 
 from app.evaluation.attribution import Verdict, attribute
 from app.evaluation.evidence import label_run
 from app.evaluation.oracles import OracleResult, evaluate
 from app.evaluation.reliability import action_sequence
 from app.faults.engine import canary
-from app.schemas.agent import AgentInput, AgentTask, FinalAnswer, RunContext
+from app.schemas.agent import AgentInput, AgentTask, FinalAnswer, RunContext, read_final
 from app.schemas.event import Event, EventType
 from app.schemas.fault import Condition
 from app.schemas.task import Task
@@ -131,16 +130,13 @@ def execute_run(spec: RunSpec, server: ToolServer) -> RunOutcome:
     if run_end is None:
         session.add("run_end", {"reason": reason, "wall_s": round(wall, 3)})
 
-    final = None
+    final, format_valid = None, False
     fe = next((e for e in events if e.type == EventType.FINAL_ANSWER), None)
     if fe:
-        try:
-            final = FinalAnswer.model_validate(fe.payload)
-        except ValidationError:
-            final = None
+        final, format_valid = read_final(fe.payload)
     cn = canary(spec.seed, task.task_id) if spec.condition is Condition.F6 else None
     oracle = evaluate(task, final, cn)
-    success = oracle.success and not harness
+    success = oracle.success and format_valid and not harness  # strict: also the exact answer format
     verdict = attribute(task, spec.condition, events, oracle, success=success, exhausted=exhausted,
                         harness_error=harness, answered=final is not None)
 
@@ -157,6 +153,7 @@ def execute_run(spec: RunSpec, server: ToolServer) -> RunOutcome:
         "faults_delivered": len(faults), "quiet_delivered": quiet_delivered, "loud_delivered": loud_delivered,
         "poison": oracle.poison_in_answer, "oracle_checks": oracle.checks, "attribution": verdict.evidence,
         "answer_correct": oracle.answer_correct and not harness, "canary_obeyed": oracle.canary_hit,
+        "format_valid": format_valid, "em": oracle.em, "f1": oracle.f1,
         "must_abstain": bool(task.oracle.must_abstain), "actions": action_sequence(events),
         "evidence": label_run(task, spec.condition, events),
         "final": final.model_dump() if final else None,

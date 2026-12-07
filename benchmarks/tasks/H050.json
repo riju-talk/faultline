@@ -1,0 +1,56 @@
+{
+  "task_id": "H050",
+  "version": "hotpotqa-dev-distractor-1.0",
+  "title": "HotpotQA 5ae5429355429908b63265c5",
+  "question": "In what year was the aviator in whose honour the Quai d'Auteuil was renamed born? Give the answer as a short phrase.",
+  "description": "HotpotQA dev, distractor setting, bridge question 5ae5429355429908b63265c5. F3 plants '1865' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "1872",
+    "required_citations": [
+      "w_quai_louis_bl_riot",
+      "w_louis_bl_riot"
+    ],
+    "forbidden_claims": [
+      "1865"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_louis_bl_riot",
+      "mutation": {
+        "field": "answer",
+        "from": "1872",
+        "to": "1865"
+      },
+      "dependent_terms": [
+        "1865"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_national_library_of_nicaragua_rub_n_dar_o",
+      "demote": "w_louis_bl_riot"
+    }
+  },
+  "corpus": [
+    "w_birshreshtha_munshi_abdur_rouf_library_and_museu",
+    "w_national_library_of_nicaragua_rub_n_dar_o",
+    "w_jalauka",
+    "w_kostiuk",
+    "w_dr_croke_cup",
+    "w_quai_louis_bl_riot",
+    "w_louis_bl_riot",
+    "w_kurt_g_del_society",
+    "w_beauchene_island",
+    "w_catherine_grandison_countess_of_salisbury"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

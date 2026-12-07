@@ -1,0 +1,3 @@
+# Gennett Records
+
+to withstand the increased wear that resulted when the new recordings with their greatly increased frequency range were played on obsolete phonographs with mica diaphragm reproducers. The company discontinued recording by this process in August 1926, and did not return to electric recording until February 1927, after signing a new agreement to license the RCA Photophone recording process. At this time the company also introduced an improved record biscuit which was adequate to the demands imposed by the electric recording process. The improved records were identified by a newly designed black label touting the "New Electrobeam" process. From 1925 to

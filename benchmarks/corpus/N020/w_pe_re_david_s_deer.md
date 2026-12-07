@@ -1,0 +1,3 @@
+# Père David's deer
+
+of being solitary. The gestation period is about nine months, roughly around 280 days, after which a single offspring is usually born; twins are born in rare cases. The gestation period is significantly longer than any other deer besides the roe deer. Père David's deer are considered seasonal breeders due to the fact that three out of four calves born during the month of April in captive European populations. The breeding season is 160 days with the mating season usually being in June and July. Calf weight, calculated using Robbins and Robbins equation, tends to be between 11.3 and 13.2

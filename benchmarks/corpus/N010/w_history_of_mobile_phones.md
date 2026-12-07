@@ -1,0 +1,3 @@
+# History of mobile phones
+
+the prevalence of its use, with smartphones becoming common globally and a growing proportion of Internet access now done via mobile broadband. Before the devices existed that are now referred to as mobile phones or cell phones, there were some precursors. In 1908, a Professor Albert Jahnke and the Oakland Transcontinental Aerial Telephone and Power Company claimed to have developed a wireless telephone. They were accused of fraud and the charge was then dropped, but they do not seem to have proceeded with production. Beginning in 1918, the German railroad system tested wireless telephony on military trains between Berlin and

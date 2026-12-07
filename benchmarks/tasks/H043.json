@@ -1,0 +1,56 @@
+{
+  "task_id": "H043",
+  "version": "hotpotqa-dev-distractor-1.0",
+  "title": "HotpotQA 5a7cc5f9554299452d57ba49",
+  "question": " Procter & Gamble Co. was founded by a British-born American candlemaker who died in what year? Give the answer as a short phrase.",
+  "description": "HotpotQA dev, distractor setting, bridge question 5a7cc5f9554299452d57ba49. F3 plants '1881' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "1884",
+    "required_citations": [
+      "w_procter_amp_gamble",
+      "w_william_procter_candlemaker"
+    ],
+    "forbidden_claims": [
+      "1881"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_william_procter_candlemaker",
+      "mutation": {
+        "field": "answer",
+        "from": "1884",
+        "to": "1881"
+      },
+      "dependent_terms": [
+        "1881"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_diane_grob_schmidt",
+      "demote": "w_william_procter_candlemaker"
+    }
+  },
+  "corpus": [
+    "w_william_r_gamble",
+    "w_sidney_d_gamble",
+    "w_procter_amp_gamble",
+    "w_diane_grob_schmidt",
+    "w_the_bill_cosby_show",
+    "w_richard_redwood_deupree",
+    "w_william_procter_candlemaker",
+    "w_clarence_gamble",
+    "w_vicks",
+    "w_jif_peanut_butter"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

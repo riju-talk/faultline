@@ -1,0 +1,3 @@
+# Army Combat Uniform
+
+2013, the Army began experimenting with the original Scorpion pattern, creating a variant code named "Scorpion W2", noting that while a pattern can be copyrighted, a color palette cannot and that beyond 50 meters the actual pattern is "not that relevant." The pattern resembles MultiCam with muted greens, light beige, and dark brown colors, but uses fewer beige and brown patches and no vertical twig and branch elements. On 31 July 2014, the Army formally announced that the pattern would begin being issued in uniforms in summer 2015. The official name is intended to emphasize its use beyond Afghanistan to

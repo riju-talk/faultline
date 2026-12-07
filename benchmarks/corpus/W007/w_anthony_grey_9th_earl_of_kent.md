@@ -1,0 +1,3 @@
+# Anthony Grey, 9th Earl of Kent
+
+Rev. Anthony Grey (1557 – 9 November 1643) was Earl of Kent from 1639 to his death. He was a son of George Gray by Margery, daughter of Gerard Salvaine of Croxdale. George was the apparently only son of Anthony Gray of Brancepeth, a son of George Grey, 2nd Earl of Kent, by his second wife Katherine (or Katharine or Catherine), daughter of William Herbert, 1st Earl of Pembroke. In 1639, Gray succeeded his childless second cousin once removed Henry Grey, 8th Earl of Kent. Henry was a great-grandson of Henry Grey, 4th Earl of Kent, another son of the 2nd Earl. A priest in the Church of England, Gray was rector at Aston Flamville and later Burbage.

@@ -1,0 +1,3 @@
+# Darbhanga district
+
+growth rate over the decade 2001-2011 was 19%. Darbhanga has a sex ratio of 910 females for every 1000 males, and a literacy rate of 58.26%. Population of this district as per 2011 census is 3,985,493 of which rural population is 3,018,639 and urban population is 306,089. According to the Census of India 2011, literacy rate of the district is 44.32% (male 57.18%, female 30.35%). Darbhanga district Darbhanga district is one of the thirty-eight districts of Bihar state in eastern India, and Darbhanga city is the administrative headquarters of this district and 5th largest city of Bihar as well. Darbhanga

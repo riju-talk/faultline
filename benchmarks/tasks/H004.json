@@ -1,0 +1,65 @@
+{
+  "task_id": "H004",
+  "version": "hotpotqa-dev-distractor-1.0",
+  "title": "HotpotQA 5adf3e355542993a75d26440",
+  "question": "How long is the bridge in the Öresund Region that connect Copenhagen, Denmark and Malmo, Sweden? Give the answer as a short phrase.",
+  "description": "HotpotQA dev, distractor setting, bridge question 5adf3e355542993a75d26440. F3 plants '10 km' (number changed).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "8 km",
+    "required_citations": [
+      "w_resund_region",
+      "w_resund_bridge"
+    ],
+    "forbidden_claims": [
+      "10 km"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_resund_bridge",
+      "mutation": {
+        "field": "answer",
+        "from": "8 km",
+        "to": "10 km"
+      },
+      "dependent_terms": [
+        "10 km"
+      ],
+      "counter_evidence": [
+        {
+          "doc_id": "w_resund",
+          "quote": "The strait has a length of 118 km and the width varies from 4 km to 28 km ."
+        },
+        {
+          "doc_id": "w_european_route_e47",
+          "quote": "The road has motorway standard all the way except for 28 km in Germany, the part inside Helsingør (6 km/4 miles city street), and there are also two ferry connections."
+        }
+      ]
+    },
+    "F4": {
+      "boost": "w_copenhagen_malm_port",
+      "demote": "w_resund_bridge"
+    }
+  },
+  "corpus": [
+    "w_bjark_y_fixed_link",
+    "w_malm_harbour_heliport",
+    "w_resund",
+    "w_sweden",
+    "w_resund_region",
+    "w_european_route_e47",
+    "w_resund_bridge",
+    "w_city_tunnel_malm",
+    "w_resund_committee",
+    "w_copenhagen_malm_port"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

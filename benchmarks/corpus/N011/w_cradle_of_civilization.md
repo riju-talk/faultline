@@ -1,0 +1,3 @@
+# Cradle of civilization
+
+national mysticism. It has been used in Eastern as well as Western cultures, for instance, in Indian nationalism ("In Search of the Cradle of Civilization" 1995) and Chinese nationalism ("Chinese;— The Cradle of Civilization" 2002). The terms also appear in esoteric pseudohistory, such as the Urantia Book, claiming the title for "the second Eden", or the pseudoarchaeology related to Megalithic Britain ("Civilization One" 2004, "Ancient Britain: The Cradle of Civilization" 1921). The earliest signs of a process leading to sedentary culture can be seen in the Levant as early as 12,000 BC, when the Natufian culture became sedentary; it evolved

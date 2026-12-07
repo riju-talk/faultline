@@ -1,0 +1,3 @@
+# Chlorine gas poisoning
+
+compared with 13,600 exposures to carbon monoxide, which was the most common poison gas exposure; the year before they reported about 5,500 cases of chlorine gas poisoning compared with around 14,300 cases of carbon monoxide poisoning. Chlorine gas was first used as a weapon in World War I. It was used several times by insurgents in the Iraqi insurgency (2003–11), and in Syria in the 2014 Kafr Zita chemical attack. There have been many instances of mass chlorine gas poisonings in industrial accidents. In the US, a freight train derailed in South Carolina in 2005, releasing an estimated 11,500 gallons

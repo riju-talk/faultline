@@ -1,0 +1,61 @@
+{
+  "task_id": "H014",
+  "version": "hotpotqa-dev-distractor-1.0",
+  "title": "HotpotQA 5a8ba59a554299240d9c2058",
+  "question": "The Duke Steps Out stars an actress who was ranked tenth on a list of greatest female Hollywood stars in what year? Give the answer as a short phrase.",
+  "description": "HotpotQA dev, distractor setting, bridge question 5a8ba59a554299240d9c2058. F3 plants '1997' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "1999",
+    "required_citations": [
+      "w_the_duke_steps_out",
+      "w_joan_crawford"
+    ],
+    "forbidden_claims": [
+      "1997"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_joan_crawford",
+      "mutation": {
+        "field": "answer",
+        "from": "1999",
+        "to": "1997"
+      },
+      "dependent_terms": [
+        "1997"
+      ],
+      "counter_evidence": [
+        {
+          "doc_id": "w_greta_garbo",
+          "quote": "Garbo was nominated three times for the Academy Award for Best Actress and received an Academy Honorary Award in 1954 for her \"luminous and unforgettable screen performances.\" In 1999, the American Film Institute ranked Garbo fifth on their list of the greatest female stars of classic Hollywood cinema, after Katharine Hepburn, Bette Davis, Audrey Hepburn, and Ingrid Bergman."
+        }
+      ]
+    },
+    "F4": {
+      "boost": "w_greta_garbo",
+      "demote": "w_joan_crawford"
+    }
+  },
+  "corpus": [
+    "w_hort_ncia_marcari",
+    "w_emilio_baglioni",
+    "w_o_reilly",
+    "w_greta_garbo",
+    "w_hiroshi_shiibashi",
+    "w_the_duke_steps_out",
+    "w_andrew_lue",
+    "w_dawning_information_industry",
+    "w_glencore",
+    "w_joan_crawford"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

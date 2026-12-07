@@ -1,0 +1,3 @@
+# Fredrikke Marie Qvam
+
+women should be able to vote in municipal elections at the same conditions as men could vote in national elections. This would give only rich women the right to vote, mainly in the cities. Qvam belonged to the minority in the Women Voting Rights Association that did not want to compromise about full voting rights as a human right. In 1898, they broke away from the mother association and formed the Countrywide Women Rights Association () where Qvam became leader. When women obtained a limited right to vote in municipal elections in 1901, the Countrywide Women Rights Association challenged women

@@ -144,6 +144,48 @@ export function OutcomeStack({ runs }: { runs: RunRow[] }) {
   );
 }
 
+/** One 100% stacked bar per experiment: how every run ended. Click a bar to open the experiment. */
+export function ExperimentStack({ rows, onPick }: {
+  rows: { id: string; label: string; group: string; counts: Record<string, number> }[]; onPick?: (id: string) => void;
+}) {
+  const { frame, show, hide, node } = useTip();
+  const W = 1000, L = 230, R = 70, H = 32, top = 6;
+  const h = top + rows.length * H + 4;
+  return (
+    <div>
+      <div className="viz-bar"><Legend items={OUTCOMES} /></div>
+      <div className="viz" ref={frame}>
+        <svg viewBox={`0 0 ${W} ${h}`} style={{ width: W }} role="img" aria-label="How every run ended, by experiment">
+          {rows.map((r, i) => {
+            const n = Object.values(r.counts).reduce((a, b) => a + b, 0) || 1;
+            const y = top + i * H;
+            let at = L;
+            return (
+              <g key={r.id} className="mark pick" onClick={() => onPick?.(r.id)} role="button" tabIndex={0}
+                onKeyDown={(e) => e.key === "Enter" && onPick?.(r.id)} aria-label={`${r.label}: ${r.counts.correct ?? 0} of ${n} correct`}>
+                <text x={L - 12} y={y + H / 2 - 2} className="cat" textAnchor="end">{r.label}</text>
+                <text x={L - 12} y={y + H / 2 + 11} className="tick" textAnchor="end">{r.group}</text>
+                {OUTCOMES.map((o) => {
+                  const c = r.counts[o.key] ?? 0;
+                  if (!c) return null;
+                  const w = (c / n) * (W - L - R);
+                  const x0 = at;
+                  at += w;
+                  const body = <><b>{c} of {n}</b> <span>{o.name}</span><small>{r.label} · {r.group}</small></>;
+                  return <rect key={o.key} x={x0 + 1} y={y + 6} width={Math.max(w - 2, 1)} height={H - 12} rx={3} fill={o.color}
+                    onPointerMove={(e) => show(e, body)} onPointerLeave={hide} />;
+                })}
+                <text x={W - R + 10} y={y + H / 2 + 4} className="val">{Math.round(((r.counts.correct ?? 0) / n) * 100)}%</text>
+              </g>
+            );
+          })}
+        </svg>
+        {node}
+      </div>
+    </div>
+  );
+}
+
 /** Every run as a cell: rows are tasks, columns are seeds (and conditions/agents when there are several).
  *  Click a cell to open its trace. */
 export function RunGrid({ runs }: { runs: RunRow[] }) {

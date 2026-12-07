@@ -1,0 +1,3 @@
+# Salary survey
+
+United States. The Society of Petroleum Engineers, a non-profit association, conducts an annual survey of professional members. The salary survey report provides petroleum engineer salary information by region, job category, years of experience, and more. In 2017, the average (base pay) was US$151,122. In 2016, the average was US$143,006. The average salary and bonus pay in 2017 was US$194,649 and was US$185,001 in 2016. The Economics Research Institute provides salary survey benchmark information which can be viewed by job title, location, and more. Basic, general data at the regional or industry-wide level issued by the national statistical office is now

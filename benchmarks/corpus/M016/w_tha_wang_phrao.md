@@ -1,0 +1,3 @@
+# Tha Wang Phrao
+
+Tha Wang Phrao () is a "tambon" (subdistrict) of San Pa Tong District, in Chiang Mai Province, Thailand. In 2005 it had a total population of 3697 people. The "tambon" contains 7 villages.

@@ -1,0 +1,57 @@
+{
+  "task_id": "W012",
+  "version": "2wiki-dev-1.0",
+  "title": "2WikiMultiHopQA bc096c180bdb11eba7f7acde48001122",
+  "question": "What is the date of birth of Marie Jeanne Baptiste Of Savoy-Nemours's husband? Give the answer as a short phrase.",
+  "description": "2WikiMultiHopQA dev, compositional question bc096c180bdb11eba7f7acde48001122. F3 plants '20 June 1631' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "20 June 1634",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_marie_jeanne_baptiste_of_savoy_nemours",
+      "w_charles_emmanuel_ii_duke_of_savoy"
+    ],
+    "forbidden_claims": [
+      "20 June 1631"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_charles_emmanuel_ii_duke_of_savoy",
+      "mutation": {
+        "field": "answer",
+        "from": "20 June 1634",
+        "to": "20 June 1631"
+      },
+      "dependent_terms": [
+        "20 June 1631"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_theodred_ii_bishop_of_elmham",
+      "demote": "w_charles_emmanuel_ii_duke_of_savoy"
+    }
+  },
+  "corpus": [
+    "w_theodred_ii_bishop_of_elmham",
+    "w_marie_jeanne_de_lalande",
+    "w_amedeus_alexander_of_savoy",
+    "w_cecile_of_baux",
+    "w_marie_jeanne_baptiste_of_savoy_nemours",
+    "w_ren_of_savoy",
+    "w_yolande_louise_of_savoy",
+    "w_charles_emmanuel_ii_duke_of_savoy",
+    "w_princess_luisa_cristina_of_savoy",
+    "w_yolande_of_valois"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

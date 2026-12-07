@@ -1,0 +1,3 @@
+# Dictation machine
+
+1877, he thought that the main use for the new device would be for recording speech in business settings. (Given the low audio fidelity of earliest versions of the phonograph, recording music may not have seemed to be a major application.) Some early phonographs were indeed used this way, but this did not become common until the mass production of reusable wax cylinders in the late 1880s. The differentiation of office dictation devices from other early phonographs, which commonly had attachments for making one's own recordings, was gradual. The machine marketed by the Edison Records company was trademarked as the

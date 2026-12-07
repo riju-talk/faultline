@@ -1,0 +1,3 @@
+# National Register of Historic Places listings in Rensselaer County, New York
+
+Rensselaer County sits east of the Hudson River in New York's Capital District and borders both Massachusetts and Vermont on the east. The area was originally inhabited by the Mohican Indian tribe until it was bought by the Dutch jeweler and merchant Kiliaen van Rensselaer in 1630 and incorporated into his patroonship Rensselaerswyck (which, in turn, was part of the Dutch colony New Netherland). The area now known as Rensselaer County passed into English hands in 1664, the Dutch regained control of it for a year in 1673, and the English resumed control in 1674. From 1674 until 1776 (the year of American independence), the area was under English or British control.

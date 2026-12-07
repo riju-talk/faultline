@@ -1,0 +1,3 @@
+# Chai Wan Mosque
+
+The Chai Wan Mosque () or Cape Collinson Mosque is a mosque in Chai Wan, Hong Kong, China. It is the fifth mosque built in Hong Kong.

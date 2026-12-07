@@ -1,0 +1,56 @@
+{
+  "task_id": "H007",
+  "version": "hotpotqa-dev-distractor-1.0",
+  "title": "HotpotQA 5a8672e4554299211dda2b39",
+  "question": "Which iPhone was the first to be completely developed by the Chief Executive Officer of Apple who was born in 1960? Give the answer as a short phrase.",
+  "description": "HotpotQA dev, distractor setting, bridge question 5a8672e4554299211dda2b39. F3 plants 'iPhone 6' (number changed).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "iPhone 5",
+    "required_citations": [
+      "w_tim_cook",
+      "w_iphone_5"
+    ],
+    "forbidden_claims": [
+      "iPhone 6"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_iphone_5",
+      "mutation": {
+        "field": "answer",
+        "from": "iPhone 5",
+        "to": "iPhone 6"
+      },
+      "dependent_terms": [
+        "iPhone 6"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_charles_bunch",
+      "demote": "w_iphone_5"
+    }
+  },
+  "corpus": [
+    "w_dan_rosensweig",
+    "w_khaled_bichara",
+    "w_mike_lunsford",
+    "w_charles_bunch",
+    "w_glen_post",
+    "w_tim_cook",
+    "w_jonathan_g_ornstein",
+    "w_b_wayne_hughes",
+    "w_bobby_mehta",
+    "w_iphone_5"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

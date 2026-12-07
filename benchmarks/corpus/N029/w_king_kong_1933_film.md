@@ -1,0 +1,3 @@
+# King Kong (1933 film)
+
+the film through the camera again by exposing the other part of the frame with a different image. The most complex shots, where the live-action actors interacted with the stop-motion animation, were achieved via two different techniques, the Dunning process and the Williams process, in order to produce the effect of a travelling matte. The Dunning process, invented by cinematographer Carroll H. Dunning, employed the use of blue and yellow lighting, filtered and photographed into black-and-white film. Bi packing of the camera was used for these types of effects. With it, the special effects crew could combine two strips of

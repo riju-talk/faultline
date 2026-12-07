@@ -1,0 +1,3 @@
+# Portrait of Mlle Rachel
+
+Portrait of Mlle Rachel is an oil painting on millboard by English artist William Etty, painted during the 1840s and currently in the York Art Gallery. It shows the tragic actress Élisa Rachel Félix, better known as Mademoiselle Rachel, at the time one of the most acclaimed actresses in France. The subject is not shown looking at the artist, but glancing anxiously out of the picture with tears in her eyes. The work was probably painted during one of Rachel's tours of London in the 1840s. It appears unfinished, suggesting that it was painted in a single sitting and Rachel did not return to give Etty the opportunity to complete it.

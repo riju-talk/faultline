@@ -1,0 +1,3 @@
+# Galvanometer
+
+to make the first electrocardiogram of the electrical activity of the human heart. A ballistic galvanometer is a type of sensitive galvanometer for measuring the quantity of charge discharged through it. In reality it is an integrator, unlike a current-measuring galvanometer, the moving part has a large moment of inertia that gives it a long oscillation period. It can be either of the moving coil or moving magnet type; commonly it is a mirror galvanometer. Galvanometer A galvanometer is an electromechanical instrument used for detecting and indicating an electric current. A galvanometer works as an actuator, by producing a rotary

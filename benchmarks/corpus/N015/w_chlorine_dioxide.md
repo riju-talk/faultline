@@ -1,0 +1,3 @@
+# Chlorine dioxide
+
+Chlorine dioxide Chlorine dioxide is a chemical compound with the formula ClO. This yellowish-green gas crystallizes as bright orange crystals at −59 °C. As one of several oxides of chlorine, it is a potent and useful oxidizing agent used in water treatment and in bleaching. Chlorine dioxide is a neutral chlorine compound. It is very different from elemental chlorine, both in its chemical structure and in its behavior. One of the most important qualities of chlorine dioxide is its high water solubility, especially in cold water. Chlorine dioxide does not hydrolyze when it enters water; it remains a dissolved gas

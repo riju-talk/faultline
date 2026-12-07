@@ -1,0 +1,3 @@
+# Council of Senior Scholars (Saudi Arabia)
+
+the Council prior to issuing legislation, while other believe that "more often than not", the government does "as it likes and then seeks approval after the fact". According to Christopher Boucek, the influence of the Council and ulema in general varies according to how "secure" the royal family feels. Great levels of royal confidence lead to less disregard shown to, and greater control over the religious establishment. Unlike other ulema, Saudi scholars do not have income-generating lands or endowments to fund them and are dependent on government salaries. In 1992 King Fahd pressured seven members of the Senior Ulema into

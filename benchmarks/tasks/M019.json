@@ -1,0 +1,67 @@
+{
+  "task_id": "M019",
+  "version": "musique-ans-dev-1.0",
+  "title": "MuSiQue-Ans 2hop__47071_162399",
+  "question": "When did the person who launched the Bardoli Satyagraha on 4th february 1928 die? Give the answer as a short phrase.",
+  "description": "MuSiQue-Ans dev, 2hop question 2hop__47071_162399. F3 plants '15 December 1946' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "15 December 1950",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_bardoli_satyagraha",
+      "w_vallabhbhai_patel"
+    ],
+    "forbidden_claims": [
+      "15 December 1946"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_vallabhbhai_patel",
+      "mutation": {
+        "field": "answer",
+        "from": "15 December 1950",
+        "to": "15 December 1946"
+      },
+      "dependent_terms": [
+        "15 December 1946"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_united_states_at_the_2018_winter_olympics",
+      "demote": "w_vallabhbhai_patel"
+    }
+  },
+  "corpus": [
+    "w_georg_feigl",
+    "w_the_blue_mouse",
+    "w_sir_or_madam",
+    "w_bardoli_satyagraha",
+    "w_lincoln_plumer",
+    "w_vallabhbhai_patel",
+    "w_avner_treinin",
+    "w_hornsrud_s_cabinet",
+    "w_united_states_at_the_2018_winter_olympics",
+    "w_narmada_bachao_andolan",
+    "w_civil_disobedience",
+    "w_ivar_tingdahl",
+    "w_styrbj_rn_holm",
+    "w_the_duty_to_remain_silent",
+    "w_the_schorrsiegel_affair",
+    "w_docks_of_hamburg",
+    "w_simon_vinkenoog",
+    "w_the_old_man_seinfeld",
+    "w_national_science_day",
+    "w_olaf_l_olsen"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

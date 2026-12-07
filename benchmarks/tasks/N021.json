@@ -1,0 +1,56 @@
+{
+  "task_id": "N021",
+  "version": "nq-dev-dpr-1.0",
+  "title": "Natural Questions 4449",
+  "question": "When does the next football world cup start? Give the answer as a short phrase.",
+  "description": "Natural Questions dev, single-hop question 4449. F3 plants '13 June' (number changed).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "14 June",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_2018_fifa_world_cup"
+    ],
+    "forbidden_claims": [
+      "13 June"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_2018_fifa_world_cup",
+      "mutation": {
+        "field": "answer",
+        "from": "14 June",
+        "to": "13 June"
+      },
+      "dependent_terms": [
+        "13 June"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_fifa_world_cup",
+      "demote": "w_2018_fifa_world_cup"
+    }
+  },
+  "corpus": [
+    "w_2018_fifa_world_cup",
+    "w_partypoker_com_football_poker_legends_cup",
+    "w_algeria_national_football_team",
+    "w_1997_in_russian_football",
+    "w_1971_72_dumbarton_f_c_season",
+    "w_chad_national_football_team",
+    "w_east_of_scotland_shield",
+    "w_fifa_world_cup",
+    "w_ronaldo_v_football",
+    "w_gozo_national_football_team"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

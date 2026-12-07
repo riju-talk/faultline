@@ -1,0 +1,3 @@
+# William Craven, 6th Baron Craven
+
+William Craven, 6th Baron Craven (11 September 1738 – 26 September 1791) was an English nobleman. He was the son of Rev John Craven of Staunton Lacy, Shropshire and succeeded his uncle, William Craven, as Baron Craven in 1769. In 1775, he built Benham Park at the site of Benham Valence in Speen, Berkshire where he lived with his wife, Lady Elizabeth Berkeley, until she left him in 1780 to travel in Europe. They had issue of three sons and four daughters. After his death on 27 September 1791 at age 53 in Lausanne, Switzerland, she married the Margrave of Anspach. It was Lord Craven who, in 1780, built the original Cottage at what is now an English Premier League stadium Craven Cottage, Fulham. His children were:

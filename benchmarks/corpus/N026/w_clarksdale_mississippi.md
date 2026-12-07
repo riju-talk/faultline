@@ -1,0 +1,3 @@
+# Clarksdale, Mississippi
+
+males. The median income for a household in the city was US$20,188, and the median income for a family was US$22,592. Males had a median income of US$23,881 versus US$18,918 for females. The per capita income for the city was US$11,611. About 32.7% of families and 39.2% of the population were below the poverty line, including 46.1% of those under age 18 and 31.4% of those age 65 or over. In late 1979 Carnegie Public Library Director Sid Graves began a nascent display series which later became the nucleus of the Delta Blues Museum. Graves single-handedly nurtured the beginnings of

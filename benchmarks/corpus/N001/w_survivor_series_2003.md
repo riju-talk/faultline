@@ -1,0 +1,3 @@
+# Survivor Series (2003)
+
+Vince won after Kane interfered and helped Vince bury Undertaker. This would also be marked as The Undertaker's last appearance portraying The American Badass/Big Evil, as he would return four months later at WrestleMania XX in his Deadman persona for the first time since mid-1999. The predominant match on the Raw brand was a traditional 5-on-5 Survivor Series match between Team Bischoff (Chris Jericho, Christian, Randy Orton, Scott Steiner and Mark Henry) and Team Austin (Shawn Michaels, Rob Van Dam, Booker T, Bubba Ray Dudley, and D-Von Dudley). Team Bischoff won the match after Orton last eliminated Michaels, following interference

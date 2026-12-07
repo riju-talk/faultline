@@ -1,0 +1,57 @@
+{
+  "task_id": "W024",
+  "version": "2wiki-dev-1.0",
+  "title": "2WikiMultiHopQA 00c727580bde11eba7f7acde48001122",
+  "question": "What is the date of death of Henry St John, 18Th Baron St John Of Bletso's father? Give the answer as a short phrase.",
+  "description": "2WikiMultiHopQA dev, compositional question 00c727580bde11eba7f7acde48001122. F3 plants '10 May 1914' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "10 May 1912",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_henry_st_john_18th_baron_st_john_of_bletso",
+      "w_beauchamp_st_john_17th_baron_st_john_of_bletso"
+    ],
+    "forbidden_claims": [
+      "10 May 1914"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_beauchamp_st_john_17th_baron_st_john_of_bletso",
+      "mutation": {
+        "field": "answer",
+        "from": "10 May 1912",
+        "to": "10 May 1914"
+      },
+      "dependent_terms": [
+        "10 May 1914"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_john_st_john_12th_baron_st_john_of_bletso",
+      "demote": "w_beauchamp_st_john_17th_baron_st_john_of_bletso"
+    }
+  },
+  "corpus": [
+    "w_henry_st_john_18th_baron_st_john_of_bletso",
+    "w_st_andrew_st_john_15th_baron_st_john_of_bletso",
+    "w_john_st_john_12th_baron_st_john_of_bletso",
+    "w_oliver_st_john_3rd_baron_st_john_of_bletso",
+    "w_henry_st_john_13th_baron_st_john_of_bletso",
+    "w_beauchamp_st_john_17th_baron_st_john_of_bletso",
+    "w_oliver_st_john_1st_baron_st_john_of_bletso",
+    "w_andrew_st_john_21st_baron_st_john_of_bletso",
+    "w_john_st_john_11th_baron_st_john_of_bletso",
+    "w_john_st_john_20th_baron_st_john_of_bletso"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

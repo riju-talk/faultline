@@ -1,0 +1,3 @@
+# Tudors of Penmynydd
+
+Tudors of Penmynydd The Tudors of Penmynydd (in Welsh: "Tuduriaid Penmynydd") were the senior line of a noble and aristocratic family, connected with the village of Penmynydd in Anglesey, North Wales, who were very influential in Welsh (and later English) politics. From this family arose Owen Tudor and thereby the Tudor dynasty, that ruled England from 1485 to 1603. The Tudor dynasty came to an end in the 17th century. The family descended from one of the sons of Ednyfed Fychan (died in 1246), the Welsh warrior who became seneschal to the Kingdom of Gwynedd in north Wales, serving Llywelyn

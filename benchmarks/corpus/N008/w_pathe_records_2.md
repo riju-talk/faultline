@@ -1,0 +1,3 @@
+# Pathé Records
+
+formed American Record Corporation. The Pathé and Pathé-Marconi labels and catalogue still survive, first as imprints of EMI and now currently EMI's successor Parlophone Records. The film division of Pathé Frères still survives in France. Pathé Records Pathé Records was a France-based international record company and label and producer of phonographs, active from the 1890s through the 1930s. The Pathé record business was founded by brothers Charles and Émile Pathé, then owners of a successful bistro in Paris. In the mid-1890s they began selling Edison and Columbia phonographs and accompanying cylinder records. Shortly thereafter, the brothers designed and sold their

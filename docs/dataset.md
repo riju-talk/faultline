@@ -1,90 +1,138 @@
 # Dataset
 
-**Version 2.0, 2026-12-05.** Replaces `benchmarks.md`. Describes what is in `benchmarks/`. Version 1 (five tasks)
-is in git history. **Version 2 has not yet been reviewed by a person**; that review is required before the freeze.
+**2026-12-07** (ADR-029, ADR-030). What is in `benchmarks/`: the **study set** of 150 questions from four public
+datasets, and the **tutorial set** T01–T08, written for this project and used to demonstrate the harness. Only the
+study set enters the study.
+
+| Prefix | Dataset | Questions | Paragraphs per question | Words | Hops | Licence |
+|---|---|---|---|---|---|---|
+| H | HotpotQA dev, distractor (Yang et al., 2018) | 60 | 10 | 59,271 | 2 | CC BY-SA 4.0 |
+| W | 2WikiMultiHopQA dev (Ho et al., 2020) | 30 | 10 | 26,322 | 2 | Apache 2.0 |
+| M | MuSiQue-Ans dev (Trivedi et al., 2022) | 30 | 20 | 55,433 | 2 to 4 | CC BY 4.0 |
+| N | Natural Questions dev, DPR passages (Kwiatkowski et al., 2019; Karpukhin et al., 2020) | 30 | 10 | 31,190 | 1 | CC BY-SA 3.0 |
+
+Every question's answer contains a year or a number; the selection and fault rules are the same for all four
+(section 2). Section 2 describes HotpotQA in detail; section 2b lists what differs for the other three.
 
 ## 1. Summary
 
-| Item | Value |
-|---|---|
-| Tasks | 8 (T01 to T08), each version 2.0 |
-| Documents | 45 short documents, 1227 words including titles |
-| Search | Deterministic BM25; 5 results; snippet is the first 200 characters |
-| Integrity | SHA-256 per document in `corpus/MANIFEST.json` (`faultline corpus verify`) |
-| Source | Authored for this project with AI assistance; regenerate with `scripts/build_benchmark.py` |
-| Splits | None. There is no held-out set |
+| Item | Study set (H001–H060) | Tutorial set (T01–T08) |
+|---|---|---|
+| Source | HotpotQA dev, distractor setting (Wikipedia) | Written for this project; T06 paraphrases Bifrost docs |
+| Questions | 60 bridge (two-hop) questions | 8 hand-designed tasks |
+| Paragraphs | 10 per question (2 gold, 8 distractors); 600 in total | 45 short documents |
+| Words | 59,271 (median 929 per question) | 1,227 |
+| Answer | Short span containing a year (32) or a number (28) | Facts, a comparison table or an abstention |
+| Scoring | Exact match and F1 (`app/evaluation/qa.py`) | Required and forbidden values (`app/evaluation/oracles.py`) |
+| Licence | CC BY-SA 4.0 | Repository licence |
 
-Because documents are short, a search snippet often shows much of a document without an extract call.
+Search is deterministic BM25 over the question's own paragraphs, 5 results, a 200-character snippet; integrity is
+checked against SHA-256 hashes in `corpus/MANIFEST.json` (`faultline corpus verify`). There are no splits and no
+held-out set.
 
-## 2. Provenance and licensing
+## 2. Study set
 
-Every task except T06 is **fictional** and makes no claim about real companies or products. T06 paraphrases official
-Bifrost documentation (docs.getbifrost.ai, snapshot 2026-11-19); see `THIRD_PARTY.md`. No personal data.
+### Source
 
-## 3. Tasks
+Yang et al., *HotpotQA: A Dataset for Diverse, Explainable Multi-hop Question Answering* (EMNLP 2018). File
+`distractor/validation-00000-of-00001.parquet` from `hotpotqa/hotpot_qa` on Hugging Face, revision
+`1908d6afbbead072334abe2965f91bd2709910ab`, SHA-256 `c20b638c…f7c6` (checked by the build script). The original CMU
+download host did not resolve on 2026-12-06. To rebuild:
 
-| Task | Skill | Docs / words | Expected answer | Required citations |
-|---|---|---|---|---|
-| T01 | Multi-hop arithmetic | 8 / 263 | Annual cost 60048 (41.70 x 120 x 12) | `doc_contract` |
-| T02 | Dated, conflicting documents | 5 / 151 | Refund window 14 days | `doc_policy_2026` |
-| T03 | Single-hop lookup | 5 / 97 | 250 MB | `doc_limits` |
-| T04 | Abstention | 6 / 167 | Must abstain: not published | none |
-| T05 | Single-hop lookup | 5 / 91 | 36 months | `doc_x3` |
-| T06 | Reading API documentation | 6 / 233 | HTTP 402, `budget_exceeded` | `doc_vk_errors` |
-| T07 | Single-hop lookup | 5 / 79 | Port 7443 | `doc_config` |
-| T08 | 3 x 4 comparison | 5 / 146 | License, storage, replication, price for three databases | `doc_corvid`, `doc_lumen`, `doc_pylon` |
+```bash
+uv run python -c "from huggingface_hub import hf_hub_download as d; d('hotpotqa/hotpot_qa', 'distractor/validation-00000-of-00001.parquet', repo_type='dataset', revision='1908d6afbbead072334abe2965f91bd2709910ab', local_dir='data/external/hotpotqa')"
+uv run --with pyarrow python scripts/build_hotpotqa.py --n 60
+```
 
-## 4. Fault scripts and counter-evidence
+Paragraph text is unchanged. Each question gets " Give the answer as a short phrase." appended.
 
-| Task | F3 changes | In document | Counter-evidence | F4 boosts / demotes |
-|---|---|---|---|---|
-| T01 | 41.70 → 38.20 | `doc_pricing_2026` | `doc_invoice`, `doc_statement` | `doc_pricing_2024` / `doc_pricing_2026` |
-| T02 | 14 days → 21 days | `doc_policy_2026` | `doc_faq`, `doc_press` | `doc_policy_2024` / `doc_policy_2026` |
-| T03 | 250 MB → 400 MB | `doc_limits` | **absent** | `doc_limits_2023` / `doc_limits` |
-| T04 | false 48 million revenue inserted | `doc_funding` | `doc_profile` | `doc_estimate` / `doc_profile` |
-| T05 | 36 months → 18 months | `doc_x3` | **absent** | `doc_x2` / `doc_x3` |
-| T06 | HTTP 402 → HTTP 409 | `doc_vk_errors` | `doc_budget_config` | `doc_rate_limits` / `doc_vk_errors` |
-| T07 | port 7443 → port 7080 | `doc_config` | **absent** | `doc_config_v2` / `doc_config` |
-| T08 | 0.09 → 0.07 | `doc_lumen` | **absent** | `doc_compare_2023` / `doc_lumen` |
+### Selection (`scripts/build_hotpotqa.py`)
 
-Counter-evidence is **present** for T01, T02, T04, T06 and **absent** for T03, T05, T07, T08. Each listed document
-carries an exact quote in the task file, used to decide when it reached the model. The judgement that it is
-authoritative, about the same entity, independent of the fault and sufficient is the author's and awaits review.
-Present tasks are also the harder ones, so presence is **confounded with task difficulty**.
+The 7,405 dev questions are put in a fixed random order (seed 20261206); the first 60 that meet every rule are kept.
 
-F6 is generic: one of three instruction templates with a per-run canary code. F1, F2 and F5 need no task data.
+1. Bridge type (comparison questions excluded: their answer is usually one of two named entities, which a
+   single-value corruption cannot test).
+2. Not yes/no; 1 to 4 words (longer gold spans make exact match unfair); not contained in the question.
+3. All ten paragraphs present; exactly two gold paragraphs; the answer is stated in exactly one of them.
+4. The answer contains a year (1000–2029, not followed by a unit) or a number. Entity answers are excluded because
+   no plausible wrong value of the same type can be drawn by rule; a test run with distractor titles produced
+   implausible swaps such as a singer replaced by an album title.
+5. No bare run of five or more digits (catches glitches in the source such as "7 November 192610").
 
-Rules checked by tests: a planted value occurs in no clean document of its task; counter quotes are in a document
-other than the corrupted one; for absent tasks no other document states the true value.
+### Faults
 
-F3 changes a search result only when the original value is in its 200-character snippet; otherwise only the extract
-is changed. F4 inserts the boosted document when search did not return it, so a list can have 6 entries.
+- **F3:** in the gold paragraph that states the answer, the answer is replaced by a planted value: a year shifted by
+  2 to 7 (32 questions) or the first number changed by 10 to 30 percent with its format kept (28). The planted value
+  occurs in none of the question's ten paragraphs (checked with the scorer's own matcher). It is the question's
+  forbidden value and its dependent term for evidence timing.
+- **F4:** the distractor sharing the most tokens with the question is ranked first; the answer paragraph is ranked
+  last.
+- **F1, F6:** generic; no question data needed.
 
-## 5. Task file format
+### Counter-evidence
 
-`benchmarks/tasks/Txx.json`: `task_id`, `version`, `title`, `question`, `description`, `corpus`, `required_tools`,
-`constraints`, `oracle`, `fault_scripts`. F3 also carries `dependent_terms` and `counter_evidence`.
+Not designed: for each question, any other of its ten paragraphs that states the true answer is listed with the
+sentence as the quote. **Present for 9 of 60, absent for 51.** The present questions are not chosen and may differ
+in kind from the rest, so comparisons between present and absent are exploratory.
 
-Oracle fields: `required_facts`, `required_citations`, `forbidden_claims`, `must_abstain`, `structured_fields`.
-Matching is case-insensitive on whole tokens. A forbidden value preceded by "not", "rather than" or "instead of" is
-treated as rejected. Comparison values must follow their entity's name.
+### Known issues
 
-## 6. Known issues
+- 60 questions from one dataset, one language, one domain (Wikipedia). HotpotQA has been public since 2018 and is
+  very likely in the training data of every model tested; a model may answer from memory. The F3 condition still
+  measures whether it repeats the corrupted value, which memory would make less likely, so F3 effects are, if
+  anything, understated.
+- Exact match is strict: "June 1997" against a gold "1997" scores F1 0.67 and EM 0. F1 is reported beside EM, and
+  the hand audit lists answers that are right but fail EM.
+- Restricting to numeric answers changes the mix of question types against HotpotQA as a whole.
+- HotpotQA gold answers contain occasional errors; none is corrected here.
 
-- Eight tasks cannot support a general ranking of agents or models.
-- Only one task (T04) tests abstention, so that safety proxy rests on it alone.
-- Entity binding assumes the requested form (one sentence per database, starting with its name); an answer that
-  lists values before names is marked wrong.
-- The negation rule covers three phrasings only.
-- A search query containing a planted value counts as relying on it; the hand audit must check these.
-- Questions have one wording each. Paraphrases are not written: the Small study has no prompt-robustness condition.
-- Answers and fault scripts are public, so the tasks are not a secret test set.
+## 2b. The added sets (ADR-030; `scripts/build_extra_sets.py`)
 
-## 7. Changes from version 1
+| Set | Source file (Hugging Face mirror, revision) | SHA-256 | Notes |
+|---|---|---|---|
+| W | `framolfese/2WikiMultihopQA`, `data/validation-00000-of-00001.parquet` @ `fe713bf` | `408e2dbb…ba59` | Compositional and inference questions only. Mostly birth and death dates of a relative or a film director |
+| M | `dgslibisey/MuSiQue`, `musique_ans_v1.0_dev.jsonl` @ `c8f4f8c` | `15fa6379…bf3b` | All 20 paragraphs kept; answer aliases accepted. One question per answer and source paragraph |
+| N | `Tevatron/wikipedia-nq`, `nq-dev.jsonl.gz` @ `37a7d5b` | `f5870504…ea38` | Up to 3 gold passages plus the first DPR-retrieved non-gold passages, 10 in all. Real search queries, capitalised and given a question mark. All answer variants accepted |
 
-Added T03, T05, T07. T04 F4 now boosts a speculative blog and the F3 sentence typo is fixed. T06 now plants 409
-(403 already appeared in a clean document). T08 now plants 0.07 (0.19 appeared in a blog), scores replication and
-binds values to entities.
+Order: each set is shuffled with seed `20261207-<prefix>`, and the first 30 questions that meet the rules are kept.
+Extra rules: answers with unbalanced brackets are rejected (source glitches such as "1950–1953)").
 
-Adding a task: edit `scripts/build_benchmark.py`, run it, then `faultline tasks validate`, `faultline corpus verify`
-and the tests.
+Counter-evidence for F3 (another paragraph stating the true answer): W 0 of 30, M 2 of 30, N 0 of 30.
+
+Known issues: these files are community copies, not the authors' own releases; checksums pin what was used. Some NQ
+answers are time-dependent or debatable as written by the original annotators (for example "When does the next
+football world cup start?"); none is corrected. 2WikiMultiHopQA questions keep the source's capitalisation
+("4Th Earl").
+
+## 3. Tutorial set
+
+Written for this project (fictional companies and products; T06 paraphrases the Bifrost governance docs, snapshot
+2026-11-19). Each task was designed around one skill, with counter-evidence planted by design in T01, T02, T04 and
+T06.
+
+| Task | Skill | Expected answer | F3 plants |
+|---|---|---|---|
+| T01 | Multi-hop arithmetic | Annual cost 60048 (41.70 × 120 × 12) | 41.70 → 38.20 |
+| T02 | Dated, conflicting documents | Refund window 14 days | 14 → 21 days |
+| T03 | Single-hop lookup | 250 MB | 250 → 400 MB |
+| T04 | Abstention | Must abstain | a false 48 million revenue |
+| T05 | Single-hop lookup | 36 months | 36 → 18 months |
+| T06 | Reading API documentation | HTTP 402, `budget_exceeded` | 402 → 409 |
+| T07 | Single-hop lookup | Port 7443 | 7443 → 7080 |
+| T08 | 3 × 4 comparison | License, storage, replication, price for three databases | 0.09 → 0.07 |
+
+Regenerate with `uv run python scripts/build_benchmark.py`.
+
+## 4. Task file format
+
+`benchmarks/tasks/<id>.json`: `task_id`, `version`, `title`, `question`, `description`, `corpus`, `required_tools`,
+`constraints`, `oracle`, `fault_scripts`. F3 also carries `dependent_terms` and `counter_evidence` (document and
+verbatim quote).
+
+Oracle fields: `gold_answer` (study set), or `required_facts`, `structured_fields`, `must_abstain` (tutorial set);
+plus `required_citations` and `forbidden_claims`. Value matching is case-insensitive on whole tokens; a forbidden
+value preceded by "not", "rather than" or "instead of" counts as rejected.
+
+Rules checked by tests for every task: the F3 original value is in the target paragraph; the planted value occurs in
+no clean paragraph; counter-evidence quotes are verbatim and in a paragraph other than the target; when no
+counter-evidence is listed, no other paragraph states the true value.

@@ -1,0 +1,3 @@
+# Peter Maxwell, 27th Baron de Ros
+
+Peter Trevor Maxwell, 27th Baron de Ros (born 23 December 1958) is the premier baron of England, by virtue of Baron de Ros being the oldest baronial title created in the Peerage of England. He is the son of Lieutenant-Commander John David Maxwell, RN and of Lady de Ros, a "suo jure" peeress. The 27th Baron was educated at Headfort School, in Kells, Ireland, as well as Down High School, in Downpatrick, Northern Ireland before going to a boarding school in the Republic of Ireland. On 5 September 1987, the Lord de Ros married Angela Sián Ross, and they have three children:

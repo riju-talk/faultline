@@ -1,0 +1,3 @@
+# Etiquette in technology
+
+a debate for several years, but finally passed legislature in 2008. "Most schools allow students to have cell phones for safety purposes"—a reaction to the Littleton, Colorado, high school shooting incident of 1999 (Lipscomb 2007: 50). Apart from emergency situations, most schools don't officially allow students to use cell phones during class time. Talking or texting on a cell phone in public may seem a distraction for many individuals. When in public there are two times when one uses a phone. The first is when someone is alone and the other is when he/she is in a group. The main

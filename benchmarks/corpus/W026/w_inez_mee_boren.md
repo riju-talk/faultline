@@ -1,0 +1,3 @@
+# Inez Mee Boren
+
+Inez Mee Boren( born November 2, 1880) was the director of the Woman's City Club of Oakland.

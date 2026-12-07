@@ -1,0 +1,3 @@
+# Politics of Saudi Arabia
+
+use of middlemen, ‘wasta’, to do business as well as patronage systems. The Saudi government and the royal family have often, and over many years, been accused of corruption. In a country that is said to "belong" to the royal family and is named after it, the lines between state assets and the personal wealth of senior princes are blurred. The corruption has been described as systemic and endemic, and its existence was acknowledged and defended by Prince Bandar bin Sultan (a senior member of the royal family) in an interview in 2001. Although corruption allegations have often been limited

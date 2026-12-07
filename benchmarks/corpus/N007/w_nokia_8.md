@@ -1,0 +1,3 @@
+# Nokia 8
+
+Blue, and Steel. The device features a full-length graphite-shielded copper cooling pipe that is designed to pull the heat away from the Snapdragon 835 chip and dissipate it across the full length and breadth of the smartphone. The phone is not water-resistant, but is IP54 splash-resistant. Nokia 8 comes with the Qualcomm Snapdragon 835 CPU, backed by either 4 or 6 GB of RAM and 64 GB of internal storage (Tempered Blue, Steel, and Polished Copper-coloured models), or 6 GB of RAM and 128 GB of internal storage (Polished Blue). Both are expandable with microSD cards. The QHD display is

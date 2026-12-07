@@ -1,0 +1,56 @@
+{
+  "task_id": "H002",
+  "version": "hotpotqa-dev-distractor-1.0",
+  "title": "HotpotQA 5ac2070755429964131be2bd",
+  "question": "How many episodes were there of the TV series where Julianna Margulies had the role of Carol Hathaway ? Give the answer as a short phrase.",
+  "description": "HotpotQA dev, distractor setting, bridge question 5ac2070755429964131be2bd. F3 plants '430 episodes' (number changed).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "331 episodes",
+    "required_citations": [
+      "w_er_tv_series",
+      "w_julianna_margulies"
+    ],
+    "forbidden_claims": [
+      "430 episodes"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_er_tv_series",
+      "mutation": {
+        "field": "answer",
+        "from": "331 episodes",
+        "to": "430 episodes"
+      },
+      "dependent_terms": [
+        "430 episodes"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_the_good_wife",
+      "demote": "w_er_tv_series"
+    }
+  },
+  "corpus": [
+    "w_the_good_wife",
+    "w_er_tv_series",
+    "w_canterbury_s_law",
+    "w_evelyn_film",
+    "w_julianna_margulies",
+    "w_the_grid_miniseries",
+    "w_carol_hathaway",
+    "w_bang_the_good_wife",
+    "w_alicia_florrick",
+    "w_list_of_the_good_wife_episodes"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

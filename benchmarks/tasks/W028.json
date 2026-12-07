@@ -1,0 +1,57 @@
+{
+  "task_id": "W028",
+  "version": "2wiki-dev-1.0",
+  "title": "2WikiMultiHopQA a520ee480bdd11eba7f7acde48001122",
+  "question": "When is Aaron Naparstek's mother's birthday? Give the answer as a short phrase.",
+  "description": "2WikiMultiHopQA dev, compositional question a520ee480bdd11eba7f7acde48001122. F3 plants '1946' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "1942",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_aaron_naparstek",
+      "w_belleruth_naparstek"
+    ],
+    "forbidden_claims": [
+      "1946"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_belleruth_naparstek",
+      "mutation": {
+        "field": "answer",
+        "from": "1942",
+        "to": "1946"
+      },
+      "dependent_terms": [
+        "1946"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_theodred_ii_bishop_of_elmham",
+      "demote": "w_belleruth_naparstek"
+    }
+  },
+  "corpus": [
+    "w_moffat_sinkala",
+    "w_etan_boritzer",
+    "w_brian_saunders_weightlifter",
+    "w_pamela_jain",
+    "w_aaron_naparstek",
+    "w_les_richards",
+    "w_belleruth_naparstek",
+    "w_mark_kenneth_woods",
+    "w_terence_robinson",
+    "w_theodred_ii_bishop_of_elmham"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

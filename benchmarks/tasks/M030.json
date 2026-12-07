@@ -1,0 +1,67 @@
+{
+  "task_id": "M030",
+  "version": "musique-ans-dev-1.0",
+  "title": "MuSiQue-Ans 2hop__24976_25002",
+  "question": "how long lasting was the pact between Kravchuk and the person organizers wanted to arrest? Give the answer as a short phrase.",
+  "description": "MuSiQue-Ans dev, 2hop question 2hop__24976_25002. F3 plants '7-year' (number changed).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "10-year",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_dissolution_of_the_soviet_union",
+      "w_dissolution_of_the_soviet_union_2"
+    ],
+    "forbidden_claims": [
+      "7-year"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_dissolution_of_the_soviet_union",
+      "mutation": {
+        "field": "answer",
+        "from": "10-year",
+        "to": "7-year"
+      },
+      "dependent_terms": [
+        "7-year"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_umayyad_caliphate",
+      "demote": "w_dissolution_of_the_soviet_union"
+    }
+  },
+  "corpus": [
+    "w_dissolution_of_the_soviet_union",
+    "w_mark_hobson",
+    "w_molotov_ribbentrop_pact",
+    "w_dissolution_of_the_soviet_union_2",
+    "w_mud_and_sand",
+    "w_houshang_montazeralzohour",
+    "w_warsaw_pact",
+    "w_dwight_d_eisenhower",
+    "w_jean_baptiste_clauzel",
+    "w_warsaw_pact_2",
+    "w_list_of_switched_at_birth_characters",
+    "w_warsaw_pact_3",
+    "w_central_intelligence_agency",
+    "w_mahdi_tajik",
+    "w_we_sammarinese",
+    "w_paul_paillole",
+    "w_umayyad_caliphate",
+    "w_just_say_no",
+    "w_ernest_rides_again",
+    "w_chicago_2002_film"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

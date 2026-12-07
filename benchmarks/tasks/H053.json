@@ -1,0 +1,56 @@
+{
+  "task_id": "H053",
+  "version": "hotpotqa-dev-distractor-1.0",
+  "title": "HotpotQA 5ab3ddbc55429969a97a81dc",
+  "question": "The 2017 European Short Course Swimming Championships will be held in an Arena which began construction when? Give the answer as a short phrase.",
+  "description": "HotpotQA dev, distractor setting, bridge question 5ab3ddbc55429969a97a81dc. F3 plants '26 June 2009' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "26 June 2013",
+    "required_citations": [
+      "w_royal_arena",
+      "w_2017_european_short_course_swimming_championship"
+    ],
+    "forbidden_claims": [
+      "26 June 2009"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_royal_arena",
+      "mutation": {
+        "field": "answer",
+        "from": "26 June 2013",
+        "to": "26 June 2009"
+      },
+      "dependent_terms": [
+        "26 June 2009"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_2004_european_short_course_swimming_championship",
+      "demote": "w_royal_arena"
+    }
+  },
+  "corpus": [
+    "w_iryna_amshennikova",
+    "w_jenna_laukkanen",
+    "w_2004_european_short_course_swimming_championship",
+    "w_european_short_course_swimming_championships",
+    "w_swedish_short_course_swimming_championships",
+    "w_royal_arena",
+    "w_2010_european_short_course_swimming_championship",
+    "w_2007_european_short_course_swimming_championship",
+    "w_2017_european_short_course_swimming_championship",
+    "w_esther_baron"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

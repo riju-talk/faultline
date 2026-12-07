@@ -1,0 +1,3 @@
+# Obstetrical dilemma
+
+transversely when entering the small pelvis (internal rotation) and then longitudinally to exit the birth canal (external rotation). This is an important mechanism because growth in the size of the cranium as well as the width of the shoulders makes it more difficult for the infant to fit through the pelvis. This differs in non-human primates as there is no need for neonatal rotation in non-human primates because the birth canal is wide enough to accommodate the infant. Gestation length in humans is shorter than most other primates. It is thought that this shorter gestation period is an adaptation to

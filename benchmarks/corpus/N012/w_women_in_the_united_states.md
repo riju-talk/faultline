@@ -1,0 +1,3 @@
+# Women in the United States
+
+outlawed in non-ministerial employment in the United States since 1964 nationwide; however, under a judicially created doctrine called the "ministerial exemption," religious organizations are immune from sex discrimination suits brought by "ministerial employees," a category that includes such religious roles as priests, imams or kosher supervisors. A woman's median salary in the United States has increased over time, although as of 2014 it is only 77% of man's median salary, a phenomenon often referred to as the Gender Pay Gap. (A woman's average salary is reported as 84% of a man's average salary.) Whether this is due to discrimination is

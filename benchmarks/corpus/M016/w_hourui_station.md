@@ -1,0 +1,3 @@
+# Hourui station
+
+Hourui station () is an elevated station on Line 1 of the Shenzhen Metro in Shenzhen, Guangdong Province, China. The station opened on 15 June 2011.

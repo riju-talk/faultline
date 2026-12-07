@@ -1,0 +1,56 @@
+{
+  "task_id": "H028",
+  "version": "hotpotqa-dev-distractor-1.0",
+  "title": "HotpotQA 5ae0593855429945ae959333",
+  "question": "Matthew Wright was selected with pick #33 in the AFL draft that took place during what date in 2009? Give the answer as a short phrase.",
+  "description": "HotpotQA dev, distractor setting, bridge question 5ae0593855429945ae959333. F3 plants '20 November' (number changed).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "26 November",
+    "required_citations": [
+      "w_2009_afl_draft",
+      "w_matthew_wright_australian_footballer"
+    ],
+    "forbidden_claims": [
+      "20 November"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_2009_afl_draft",
+      "mutation": {
+        "field": "answer",
+        "from": "26 November",
+        "to": "20 November"
+      },
+      "dependent_terms": [
+        "20 November"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_christian_salem",
+      "demote": "w_2009_afl_draft"
+    }
+  },
+  "corpus": [
+    "w_2009_afl_draft",
+    "w_matthew_wright_australian_footballer",
+    "w_jack_trengove",
+    "w_afl_pre_season_draft",
+    "w_emma_quayle",
+    "w_afl_draft_combine",
+    "w_james_mulligan_australian_footballer",
+    "w_robert_mcmahon",
+    "w_christian_salem",
+    "w_priority_draft_pick"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}

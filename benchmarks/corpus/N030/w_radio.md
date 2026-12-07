@@ -1,0 +1,3 @@
+# Radio
+
+phone system for military, police and ambulances. Commercial services such as XM, WorldSpace and Sirius offer encrypted digital satellite radio. Mobile phones transmit to a local cell site (transmitter/receiver) that ultimately connects to the public switched telephone network (PSTN) through an optic fiber or microwave radio and other network elements. When the mobile phone nears the edge of the cell site's radio coverage area, the central computer switches the phone to a new cell. Cell phones originally used FM, but now most use either GSM or CDMA digital modulation schemes. Satellite phones use satellites rather than cell towers to communicate.

@@ -1,0 +1,3 @@
+# Washburn Tunnel
+
+of the tunnel. Every twelfth light is powered by a generator. The light intensity at the portals is three times brighter than the interior. This prevents temporary blindness when entering the tunnel. Pumps located under the road surface counter accumulation of water by draining it back into the ship channel. Before Hurricane Ike in 2008, the tunnel had never been flooded. The tunnel is one of five vehicular crossings of the Ship Channel. The other four are the Sidney Sherman Bridge, popularly known as the (Interstate) 610 or Ship Channel bridge; the Sam Houston Ship Channel Bridge, formerly the Jesse

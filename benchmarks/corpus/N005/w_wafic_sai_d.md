@@ -1,0 +1,3 @@
+# Wafic Saïd
+
+a recipient of money from BAE. An investigation into the al-Yamamah deal was opened by the British Serious Fraud Office (SFO) and later closed for reasons of national security after the Saudi Arabian government had threatened to withhold cooperation on anti-terrorist issues. In a 2007 statement issued by Saïd on the al-Yamamah deal said that he had "...never been the 'business manager' for anybody, let alone any member of the Saudi Royal Family, nor has he ever 'distributed commissions' to any member of the Saudi Royal Family". Saïd's role in al-Yamamah has led to him being described as an arms

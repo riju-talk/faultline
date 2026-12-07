@@ -1,0 +1,3 @@
+# Cross-platform interchange
+
+lines terminate there alternating on both East/West Rail platforms to offer cross-platform interchanges. At Sunny Bay Station, passengers on the Tung Chung Line from the city can make a cross-platform interchange to a Disneyland Resort Line Train. However, the inverse is not the case, as passengers returning to the city from Hong Kong Disneyland need to use an overpass to catch a Hong Kong-bound train. The PATH system, serving the New York metropolitan area, contains two cross-platform interchanges in Jersey City and Newark, New Jersey. At Journal Square Transportation Center in Jersey City, there is a cross-platform transfer between terminating

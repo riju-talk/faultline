@@ -1,0 +1,57 @@
+{
+  "task_id": "W019",
+  "version": "2wiki-dev-1.0",
+  "title": "2WikiMultiHopQA 13d9f6660bdb11eba7f7acde48001122",
+  "question": "When was Princess Karoline Mathilde Of Schleswig-Holstein-Sonderburg-Augustenburg's father born? Give the answer as a short phrase.",
+  "description": "2WikiMultiHopQA dev, compositional question 13d9f6660bdb11eba7f7acde48001122. F3 plants 'July 6, 1827' (year shifted).",
+  "constraints": {
+    "max_steps": 12,
+    "max_tokens": 8000,
+    "timeout_seconds": 120
+  },
+  "oracle": {
+    "gold_answer": "July 6, 1829",
+    "gold_aliases": [],
+    "required_citations": [
+      "w_princess_karoline_mathilde_of_schleswig_holstein",
+      "w_frederick_viii_duke_of_schleswig_holstein"
+    ],
+    "forbidden_claims": [
+      "July 6, 1827"
+    ]
+  },
+  "fault_scripts": {
+    "F3": {
+      "target_doc": "w_frederick_viii_duke_of_schleswig_holstein",
+      "mutation": {
+        "field": "answer",
+        "from": "July 6, 1829",
+        "to": "July 6, 1827"
+      },
+      "dependent_terms": [
+        "July 6, 1827"
+      ],
+      "counter_evidence": []
+    },
+    "F4": {
+      "boost": "w_princess_karoline_mathilde_of_schleswig_holstein_2",
+      "demote": "w_frederick_viii_duke_of_schleswig_holstein"
+    }
+  },
+  "corpus": [
+    "w_princess_adelaide_of_schleswig_holstein_sonderbu",
+    "w_princess_karoline_mathilde_of_schleswig_holstein",
+    "w_joachim_ernest_duke_of_schleswig_holstein_sonder",
+    "w_prince_frederick_of_schleswig_holstein_sonderbur",
+    "w_princess_karoline_mathilde_of_schleswig_holstein_2",
+    "w_frederick_viii_duke_of_schleswig_holstein",
+    "w_friedrich_ferdinand_duke_of_schleswig_holstein",
+    "w_princess_helena_adelaide_of_schleswig_holstein_s",
+    "w_princess_alexandra_victoria_of_schleswig_holstei",
+    "w_john_adolphus_duke_of_schleswig_holstein_sonderb"
+  ],
+  "required_tools": [
+    "research_search",
+    "research_extract"
+  ]
+}
