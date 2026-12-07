@@ -1,9 +1,9 @@
 /** Small SVG charts for the dashboard. Palette: the dataviz reference dark steps, validated against the page
- *  background (#fdfffc): all checks pass. Every value is also in a direct label or a table view; hover adds detail. */
+ *  background (#fdfffc): the palette's own hexes; turquoise and amber are below 3:1 there, so every value is labelled. Every value is also in a direct label or a table view; hover adds detail. */
 import { useRef, useState, type ReactNode } from "react";
 import type { Ev, RunRow } from "./api";
 
-export const SERIES = ["#e88a00", "#14a693", "#e8112d", "#2f6fb5", "#8a5a00"]; // fixed order, never cycled
+export const SERIES = ["#ff9f1c", "#41ead4", "#f71735", "#011627", "#8a96a3"]; // fixed order, never cycled
 
 export const OUTCOMES = [
   { key: "correct", name: "Correct answer", color: SERIES[1] },
