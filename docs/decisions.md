@@ -123,6 +123,12 @@ ten in all. Files come from community mirrors on Hugging Face, pinned by revisio
 gate stays on the 60 HotpotQA questions, already running when the sets were added; the pre-registration is not yet
 frozen, so the main grid includes all 150 questions.
 
+### ADR-031 — One model in the main run (2026-12-07)
+**Context:** of five gated models only Qwen2.5-7B cleared the 40% bar; the Mistral-7B fallback gate ran at about
+9 minutes per run on the 8 GB GPU. **Decision (maintainer):** stop the Mistral gate, record it as not gated, and run
+the study with Qwen2.5-7B alone. **Consequence:** results describe one model; no claim is made about models in
+general, and the second-model slot in the design stays empty.
+
 ## Deviations from the first specification
 
 | First spec | Now | Why |

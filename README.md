@@ -4,8 +4,8 @@ FaultLine measures how research agents behave when their tools fail or mislead. 
 local tool servers, injects one seeded fault per run at the tool boundary, pairs every faulted run with the same run
 fault-free, and scores answers deterministically. Every run is stored as an event trace that can be browsed.
 
-**Status (2026-12-07):** the harness is built and tested (433 tests). The first study is **in progress**: models are
-being gated, and the pre-registration is drafted but not yet frozen. No study result exists yet.
+**Status (2026-12-07):** the harness is built and tested (433 tests). The gate is done and the pre-registration is
+frozen; the main run (Qwen2.5-7B, 6,750 runs) is **in progress**. No study result exists yet.
 Site with every real run and trace: **https://faultline-demo-beta.vercel.app**
 
 ## Study design
@@ -36,14 +36,16 @@ Full design, metrics and analysis plan: [docs/experiments.md](docs/experiments.m
 
 | Model | Answer correct | Mean F1 | Valid answer format | Admitted |
 |---|---|---|---|---|
+| Qwen2.5-7B-Instruct (4-bit) | 76 / 180 (42.2%) | 0.53 | 176 / 180 | **Yes** |
 | Granite-3.3-8B-Instruct (4-bit) | 54 / 180 (30.0%) | 0.45 | 31 / 180 | No |
 | Qwen2.5-1.5B-Instruct | 21 / 180 (11.7%) | 0.18 | 70 / 180 | No |
-| Phi-3.5-mini-instruct | running | | | |
-| Qwen2.5-7B-Instruct (4-bit) | queued | | | |
+| Phi-3.5-mini-instruct | 10 / 180 (5.6%) | 0.12 | 73 / 180 | No |
+| Mistral-7B-Instruct-v0.3 (4-bit, fallback) | stopped after 5 runs | | | Not gated |
 
 Granite-3.3-8B breaks the answer contract in 149 of 180 final answers; the gate scores content, not shape, so its
-30% is a content score. Qwen2.5-1.5B runs out of steps without answering in about half its runs. If fewer
-than two models pass, Mistral-7B-Instruct-v0.3 is gated next.
+30% is a content score. Qwen2.5-1.5B and Phi-3.5-mini run out of steps without answering in about half their
+runs. The Mistral-7B gate was stopped because it ran at about 9 minutes per run on the 8 GB GPU; the study therefore
+has one model (ADR-031).
 
 **Gate on the tutorial set (superseded).** Before the study set existed, five models were gated on the eight
 hand-written tutorial tasks with strict format scoring (40 clean runs each). Qwen2.5-7B-Instruct answered 26

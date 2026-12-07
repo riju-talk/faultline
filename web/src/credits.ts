@@ -55,8 +55,6 @@ export const CREDITS: { group: string; items: Credit[] }[] = [
     items: [
       { name: "Vercel", detail: "Hosts this site", href: "https://vercel.com" },
       { name: "GitHub", detail: "Source code", href: "https://github.com/riju-talk/faultline" },
-      { name: "Google Stitch", detail: "Early visual design of the dashboard", href: "https://stitch.withgoogle.com" },
-      { name: "Claude Code (Anthropic)", detail: "AI assistance in writing code and documents", href: "https://claude.com/claude-code" },
       { name: "Bifrost, Groq, Tavily", detail: "Optional integrations, not used in the study", href: "https://github.com/maximhq/bifrost" },
     ],
   },

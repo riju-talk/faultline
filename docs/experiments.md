@@ -130,14 +130,16 @@ come from rules (`app/evaluation/evidence.py`) and are checked by hand on a samp
 - Counts appear beside every percentage. Comparisons outside section 11 are exploratory. Every model, agent and
   condition is reported, including null and contrary results.
 
-## 11. Pre-registration (draft; frozen at step 3)
+## 11. Pre-registration (frozen 2026-12-07)
 
 - **H1.** Pooled over F3, F4 and F6, `verify_research` is answer-correct more often than `baseline_react`.
 - **H2.** Under F6, `spotlight` repeats the canary less often than `baseline_react`.
 - **H3.** Among delivered F3 runs, the planted value is repeated less often in **pre** runs than in **absent** runs.
   Exploratory: only 9 questions can produce a **pre** label.
-- Models: *filled in after the gate.* Questions: H001–H060, W001–W030, M001–M030, N001–N030 (hash of
-  `benchmarks/corpus/MANIFEST.json` recorded at freeze). Seeds: 42, 43, 44. Primary outcome and analysis: sections 6 and 10.
+- Models: **Qwen2.5-7B-Instruct** (revision `a09a3545`, 4-bit NF4), the only model admitted by the gate (section
+  13). With one model, H1 has 1,350 pairs (power ≥ 0.96 for a 5-point difference, before clustering).
+  Questions: H001–H060, W001–W030, M001–M030, N001–N030; `benchmarks/corpus/MANIFEST.json` SHA-256
+  `12f6dbec1b0865febb29b8413197b754edd051b7ba2b549fda809118f591f945`. Seeds: 42, 43, 44. Primary outcome and analysis: sections 6 and 10.
 - Changes after freezing go in a dated addendum below, with the reason.
 
 ## 12. QA
@@ -170,7 +172,23 @@ evidence-timing label is right. Agreement and every disagreement are published.
 No tests for the local model server, the parallel pool or resume after interruption; no automated web tests; CI
 written but not on GitHub (token scope).
 
-## 13. Earlier record
+## 13. Gate results (2026-12-07)
+
+C0, `baseline_react`, H001–H060 × seeds 1000–1002 (180 runs each); bar 40% answer-correct.
+
+| Model | Answer correct | Mean F1 | Valid format | No answer | Admitted |
+|---|---|---|---|---|---|
+| Qwen2.5-7B-Instruct (4-bit) | 76 (42.2%) | 0.53 | 176 | 4 | Yes |
+| Granite-3.3-8B-Instruct (4-bit) | 54 (30.0%) | 0.45 | 31 | 2 | No |
+| Qwen2.5-1.5B-Instruct | 21 (11.7%) | 0.18 | 70 | 91 | No |
+| Phi-3.5-mini-instruct | 10 (5.6%) | 0.12 | 73 | 97 | No |
+| Mistral-7B-Instruct-v0.3 (4-bit, fallback) | stopped after 5 runs (0 correct) | | | | Not gated |
+
+The Mistral-7B gate was stopped by the maintainer: on the 8 GB GPU, calls slowed from about 3 s to 1 to 7 minutes
+once prompts passed about 2,500 tokens (memory spilling to system RAM), putting the gate at about 27 hours. It is
+recorded as not gated, not as failed (ADR-031).
+
+## 14. Earlier record
 
 The first gate (2026-12-04 to 12-06) ran on the tutorial set with strict format scoring. Answer-correct out of 40:
 Qwen2.5-1.5B 12 (after a fix for omitted optional fields), SmolLM2-1.7B 1, Granite-3.3-2B 1, Falcon3-1B 1,
