@@ -142,6 +142,13 @@ come from rules (`app/evaluation/evidence.py`) and are checked by hand on a samp
   `12f6dbec1b0865febb29b8413197b754edd051b7ba2b549fda809118f591f945`. Seeds: 42, 43, 44. Primary outcome and analysis: sections 6 and 10.
 - Changes after freezing go in a dated addendum below, with the reason.
 
+**Addendum 2026-12-07 (main run stopped).** The main run (`exp-20261207-170435-qwen7b`) was started and stopped by
+the maintainer after 33 of 6,750 runs, to close the project. All 33 runs are on one question (H001), because runs
+are ordered by question: baseline_react and verify_research under all five conditions and spotlight under C0, three
+seeds each. None was answer-correct; all had a valid answer format. One question cannot separate agents or faults,
+so **H1 to H3 are untested**, and no fault or agent effect is reported. The stored runs are kept, and rerunning
+`scripts/study_main.ps1 -Models qwen7b` resumes the run where it stopped.
+
 ## 12. QA
 
 ### Invariants and tests

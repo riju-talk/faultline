@@ -73,7 +73,7 @@ export function Home() {
         <div className="banner real" role="note">
           {study.length
             ? <>Study results: {study.length} model{study.length > 1 ? "s" : ""}, 150 questions from four datasets, five conditions, three agents. Exploratory beyond the three pre-registered hypotheses.</>
-            : <>Real runs only. Study gate: {passed.length} of {studyGate.length} model{studyGate.length === 1 ? "" : "s"} gated so far clear the 40% bar on the 60 study questions. The fault study has not run yet.</>}
+            : <>Real runs only. Study gate: {passed.length} of {studyGate.length} model{studyGate.length === 1 ? "" : "s"} cleared the 40% bar. The fault study was stopped after 33 of 6,750 runs, so its hypotheses are untested.</>}
         </div>
       )}
       <section className="hero">

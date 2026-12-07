@@ -4,8 +4,10 @@ FaultLine measures how research agents behave when their tools fail or mislead. 
 local tool servers, injects one seeded fault per run at the tool boundary, pairs every faulted run with the same run
 fault-free, and scores answers deterministically. Every run is stored as an event trace that can be browsed.
 
-**Status (2026-12-07):** the harness is built and tested (433 tests). The gate is done and the pre-registration is
-frozen; the main run (Qwen2.5-7B, 6,750 runs) is **in progress**. No study result exists yet.
+**Status (2026-12-07, project paused):** the harness is built and tested (433 tests); the study set (150 questions
+from four datasets) and the pre-registration are frozen; five models were gated and one (Qwen2.5-7B) was admitted.
+The main run was **stopped after 33 of 6,750 runs** (one question), so the three hypotheses are **untested** and
+there is no fault-effect result. What exists is the gate: 920 real runs, reported below.
 Site with every real run and trace: **https://faultline-demo-beta.vercel.app**
 
 ## Study design
@@ -52,6 +54,11 @@ hand-written tutorial tasks with strict format scoring (40 clean runs each). Qwe
 correctly; Qwen2.5-1.5B 12; SmolLM2-1.7B, Granite-3.3-2B and Falcon3-1B 1 each. Most failures were answer-format
 errors rather than wrong facts, which is why the study scores the answer and reports format separately. These runs
 are on the site as a record and are not study results.
+
+**Main run (stopped).** 33 runs on question H001 (two agents under all five conditions, one under C0; 3 seeds):
+none answer-correct, all with valid format. Too little to compare agents or faults; reported for completeness
+(addendum in [docs/experiments.md](docs/experiments.md) section 11). Resume with
+`scripts/study_main.ps1 -Models qwen7b`.
 
 ## Run it
 
