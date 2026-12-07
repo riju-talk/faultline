@@ -10,6 +10,16 @@ The main run was **stopped after 33 of 6,750 runs** (one question), so the three
 there is no fault-effect result. What exists is the gate: 920 real runs, reported below.
 Site with every real run and trace: **https://faultline-demo-beta.vercel.app**
 
+## Screenshots
+
+Taken from the live site on 2026-12-07; every number shown comes from real runs.
+
+![Home page: summary statistics and how every run ended, one bar per experiment](docs/images/home.png)
+
+| Experiment: how each question's runs ended | Trace: one run, step by step, with its oracle checks |
+|---|---|
+| ![Experiment page for the Qwen2.5-7B gate](docs/images/experiment.png) | ![Trace of a correct Qwen2.5-7B run on question H025](docs/images/trace.png) |
+
 ## Study design
 
 Full design, metrics and analysis plan: [docs/experiments.md](docs/experiments.md).
